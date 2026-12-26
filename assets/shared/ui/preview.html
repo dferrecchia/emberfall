@@ -1,0 +1,56 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMBERFALL — HUD della luce</title><link rel="stylesheet" href="hud.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101221;color:#f2ecdc;font:15px system-ui,sans-serif;padding:clamp(12px,3vw,34px)}main{max-width:1180px;margin:auto}header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.045em;margin:0}header p{margin:5px 0 0;color:#9daac0}small{color:#a7afc1}.stage{position:relative;overflow:hidden;border:1px solid #44445b;border-radius:14px;aspect-ratio:16/9;background:#152034}.stage canvas{display:block;width:100%;height:100%}.stage .paused{position:absolute;inset:0;display:grid;place-items:center;background:#11142675;color:#ffe1a3;font-size:clamp(18px,4vw,36px);letter-spacing:.14em;font-weight:700;pointer-events:none}.stage [hidden]{display:none}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:16px}.control{padding:16px;border:1px solid #343b51;border-radius:12px;background:#171c2e}h2{font-size:16px;margin:0 0 12px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}label{color:#daceb5;display:block;font-size:13px;margin-bottom:6px}input[type=range]{width:100%;accent-color:#e4b46a}button{border:1px solid #655c49;background:#2c2936;padding:10px 12px;border-radius:7px;color:#ffe6bb;font:inherit;cursor:pointer}button:hover{background:#45404b}button.primary{background:#745b31;border-color:#e5b870;touch-action:none}input:focus-visible,button:focus-visible{outline:2px solid #f4d396;outline-offset:3px}output{color:#ffe1a6;font-variant-numeric:tabular-nums}.note{font-size:13px;line-height:1.55;color:#a6afc0}
+</style></head>
+<body><main><header><div><h1>EMBERFALL — HUD della luce</h1><p>Foresta dei Sussurri · Anteprima dell'interfaccia durante il gioco</p></div><small>Demo autonoma</small></header>
+<div class="stage" id="stage"><canvas id="scene"></canvas><div id="paused" class="paused" hidden>PAUSA</div><div id="hud"></div></div>
+<div class="controls">
+  <section class="control"><h2>Energia e forme</h2><label for="energy">Energia totale: <output id="energyOut">50 / 400</output></label><input id="energy" type="range" min="0" max="400" value="50" step="1"><div class="row"><button id="collect">+25 luce</button><button id="damage">−30 luce</button><button id="reset">Reset</button></div></section>
+  <section class="control"><h2>Fiammelle dello schema</h2><label for="total">Fiammelle totali: <output id="totalOut">5</output></label><input id="total" type="range" min="1" max="12" value="5"><div class="row"><button id="light">Accendi fiammella</button><button id="dark">Spegni</button></div></section>
+  <section class="control"><h2>Attacchi luminosi</h2><div class="row"><button id="charge" class="primary">Tieni premuto X / qui</button><button id="beam">Raggio · C</button></div><p class="note">La carica rispetta il limite dell'energia. La barra compare sopra il nucleo soltanto mentre tieni premuto.</p></section>
+</div><p class="note">Il fondale utilizza i due PNG della foresta già prodotti. La fiamma al centro è una sagoma dimostrativa dell'icona HUD, non il personaggio definitivo. I comandi simulano le soglie del GDD esclusivamente per provare l'interfaccia.</p></main>
+<script src="hud.js"></script><script>
+const stage=document.getElementById("stage"),canvas=document.getElementById("scene"),ctx=canvas.getContext("2d"),energyControl=document.getElementById("energy"),totalControl=document.getElementById("total"),energyOut=document.getElementById("energyOut"),totalOut=document.getElementById("totalOut"),chargeBtn=document.getElementById("charge");
+let energy=50,total=5,lit=0,charging=false,chargeTime=0,cooldown=0,paused=false,clock=0,ambient=0,last=0;
+const hud=EmberHUD.mount(document.getElementById("hud"),{base:"./",onPause:togglePause});
+const sky=new Image(),trees=new Image(),icons=new Image();sky.src="preview-assets/sky.png";trees.src="preview-assets/mid-trees.png";icons.src="hud-icons.png";
+const W=960,H=540;
+function resize(){const r=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);hud.setAnchor(r.width*.5,r.height*.55)}
+addEventListener("resize",resize);resize();
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const points=[[0,10],[.25,25],[.5,45],[.75,65],[1,80]];
+function cost(q){for(let i=1;i<points.length;i++){if(q<=points[i][0]){const[a,x]=points[i-1],[b,y]=points[i];return Math.round(x+(y-x)*(q-a)/(b-a))}}return 80}
+function chargeLimit(){if(energy<10)return 0;if(energy>=80)return 1;let lo=0,hi=1;for(let i=0;i<20;i++){const m=(lo+hi)/2;if(cost(m)<=energy)lo=m;else hi=m}return lo}
+function level(){return Math.min(4,Math.floor(energy/100)+1)}
+function setEnergy(n){const before=level();energy=clamp(Math.round(n),0,400);energyControl.value=energy;energyOut.value=energy+" / 400";if(level()>before)hud.notify("Nuova forma: "+EmberHUD.manifest.forms[level()-1].name);else if(level()<before)hud.notify("Retrocessione luminosa");if(energy<10&&charging){charging=false;chargeTime=0;hud.notify("Energia insufficiente")}}
+function start(){if(paused||charging)return;if(energy<10){hud.notify("Energia insufficiente");return}charging=true;chargeTime=0}
+function stop(){if(!charging)return;const q=Math.min(chargeTime/2,chargeLimit(),1);charging=false;chargeTime=0;if(energy>=cost(q)){setEnergy(energy-cost(q));hud.notify(q===1?"Mega onda":"Onda rilasciata")}}
+function cancel(){charging=false;chargeTime=0}
+function fire(){if(paused)return;if(charging){hud.notify("Rilascia prima l’onda");return}if(cooldown>0){hud.notify("Raggio in ricarica");return}if(energy<40){hud.notify("Energia insufficiente");return}setEnergy(energy-40);cooldown=.6;hud.notify("Raggio solare")}
+function togglePause(){paused=!paused;cancel();document.getElementById("paused").hidden=!paused}
+chargeBtn.addEventListener("pointerdown",e=>{e.preventDefault();chargeBtn.setPointerCapture(e.pointerId);start()});chargeBtn.addEventListener("pointerup",stop);chargeBtn.addEventListener("pointercancel",cancel);
+addEventListener("keydown",e=>{if(e.code==="KeyX"){e.preventDefault();start()}if(e.code==="KeyC"&&!e.repeat)fire();if((e.code==="Escape"||e.code==="KeyP")&&!e.repeat)togglePause()});addEventListener("keyup",e=>{if(e.code==="KeyX")stop()});addEventListener("blur",cancel);
+energyControl.oninput=()=>setEnergy(Number(energyControl.value));totalControl.oninput=()=>{total=Number(totalControl.value);totalOut.value=total;lit=Math.min(lit,total)};
+document.getElementById("collect").onclick=()=>setEnergy(energy+25);document.getElementById("damage").onclick=()=>setEnergy(energy-30);document.getElementById("reset").onclick=()=>{cancel();setEnergy(50);lit=0;cooldown=0;paused=false;document.getElementById("paused").hidden=true};
+document.getElementById("light").onclick=()=>{if(lit<total){lit++;hud.notify(lit===total?"Tutte le fiammelle accese":"Fiammella accesa")}};
+document.getElementById("dark").onclick=()=>{lit=Math.max(0,lit-1)};
+document.getElementById("beam").onclick=fire;
+function bg(img,opacity){if(!img.naturalWidth)return;const k=Math.max(W/img.naturalWidth,H/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k;ctx.save();ctx.globalAlpha=opacity;ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);ctx.restore()}
+function sprite(id,x,y,w,h){if(!icons.naturalWidth)return;const [sx,sy,sw,sh]=EmberHUD.manifest.frames[id].rect;ctx.drawImage(icons,sx,sy,sw,sh,x-w/2,y-h/2,w,h)}
+function scene(){
+  ctx.fillStyle="#15162a";ctx.fillRect(0,0,W,H);bg(sky,1);bg(trees,.92);
+  ctx.fillStyle="rgba(8,10,26,"+(.25-.22*ambient)+")";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#15242c";ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,384);for(let x=0;x<=W;x+=16)ctx.lineTo(x,390+Math.sin(x*.038)*4+Math.sin(x*.01)*6);ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#425e53";ctx.lineWidth=3;ctx.beginPath();for(let x=0;x<=W;x+=16){let y=390+Math.sin(x*.038)*4+Math.sin(x*.01)*6;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+  for(let i=0;i<5;i++){const x=120+180*i,litHere=i<Math.ceil(lit/total*5),y=367;if(litHere){let g=ctx.createRadialGradient(x,y-10,0,x,y-10,65);g.addColorStop(0,"#ffcf6880");g.addColorStop(1,"rgba(255,195,100,0)");ctx.fillStyle=g;ctx.fillRect(x-65,y-75,130,130)}sprite(litHere?"shrineLit":"shrineDark",x,y,38,41)}
+  const f=EmberHUD.manifest.forms[level()-1],r=energy?68+level()*8:18,g=ctx.createRadialGradient(W/2,346,0,W/2,346,r);g.addColorStop(0,f.color+"70");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(W/2-r,346-r,r*2,r*2);
+  ctx.save();ctx.globalAlpha=energy===0?.45:1;sprite("flame"+level(),W/2,350+Math.sin(clock*3)*1.5,46+level()*5,58+level()*5);ctx.restore();
+}
+function frame(ms){
+  const dt=last?Math.min(.075,(ms-last)/1000):0;last=ms;if(!paused){clock+=dt;cooldown=Math.max(0,cooldown-dt);if(charging)chargeTime+=dt;ambient+=(lit/total-ambient)*(1-Math.exp(-dt*2))}
+  const limit=chargeLimit(),q=charging?Math.min(chargeTime/2,limit,1):0,lv=level();
+  hud.setState({lightLevel:lv,energyInLevel:energy-(lv-1)*100,levelCapacity:100,zeroEnergy:energy===0,litFlames:lit,totalFlames:total,isCharging:charging,chargeRatio:q,chargeLimit:limit,chargeCost:cost(q),megaReady:charging&&q===1&&energy>=80,beamReady:energy>=40&&cooldown===0&&!charging&&!paused,beamCooldownRatio:energy>=40?1-cooldown/.6:0,beamLabel:charging?"Carica attiva":energy<40?"Energia insufficiente":cooldown>0?"Raggio in ricarica":paused?"In pausa":"Raggio pronto (C)",paused});
+  scene();requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

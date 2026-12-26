@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERFALL — Foresta dei Sussurri</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1021;color:#e8eefa;font:15px system-ui,sans-serif;min-height:100vh;padding:clamp(16px,4vw,48px)}
+main{max-width:1280px;margin:auto}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}h1{font-size:clamp(26px,4vw,46px);margin:0;letter-spacing:-.04em}header p{margin:6px 0 0;color:#9daaca}small{color:#9daaca}
+.screen{overflow:hidden;position:relative;border:1px solid #38415e;border-radius:16px;background:#111629;aspect-ratio:16/9}canvas{display:block;width:100%;height:100%}.status{position:absolute;top:14px;left:16px;color:#c1d9e8;background:#0c1323b5;padding:6px 10px;border-radius:7px;pointer-events:none}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}.control{padding:18px;border:1px solid #29334b;border-radius:12px;background:#151a2e}label{display:block;margin-bottom:10px;font-weight:600}.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}input[type=range]{width:100%;accent-color:#74d7c3}button{border:1px solid #718b9b;background:#24453f;color:white;padding:9px 16px;border-radius:7px;cursor:pointer;font:inherit;white-space:nowrap}button:hover{background:#356158}.layers{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px}.layers label{font-size:13px;font-weight:400;display:flex;gap:5px;margin:0;align-items:center}input[type=checkbox]{accent-color:#74d7c3}output{color:#9ff4d9;font-variant-numeric:tabular-nums}.note{color:#8693ac;font-size:13px;line-height:1.55;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>EMBERFALL</h1><p>Foresta dei Sussurri · Fondali in parallasse</p></div><small>Anteprima indipendente del gioco</small></header>
+<div class="screen" id="screen"><canvas id="canvas"></canvas><div class="status" id="status">Caricamento dei fondali…</div></div>
+<div class="panel">
+  <div class="control"><label for="camera">Posizione camera <output id="camOut">0 px</output></label><div class="flex"><input type="range" id="camera" min="-2500" max="12000" value="0" step="1"><button id="play" aria-pressed="true">Pausa</button></div></div>
+  <div class="control"><label for="light">Fiammelle accese <output id="lightOut">0 / 4</output></label><input id="light" type="range" min="0" max="4" value="0" step="1"><small>Da foresta dormiente a foresta risvegliata</small></div>
+  <div class="control"><label>Strati visibili</label><div class="layers" id="layers"></div><small>Disattiva uno strato per osservarne il contributo.</small></div>
+</div>
+<p class="note">Scorrimento a specchio, velocità differenziate, transizione luminosa e pulviscolo atmosferico. Le quattro immagini sono quelle incluse nel pacchetto. Nessuna piattaforma o personaggio è simulato in questa anteprima.</p>
+</main>
+<script>
+const manifest={layers:[{id:"sky",file:"sky.png",speed:.10,opacity:1,name:"Cielo"},{id:"far-trees",file:"far-trees.png",speed:.25,opacity:.83,name:"Alberi lontani"},{id:"mid-trees",file:"mid-trees.png",speed:.50,opacity:.90,name:"Alberi medi"},{id:"foreground",file:"foreground.png",speed:1.20,opacity:.72,name:"Primo piano"}]};
+const canvas=document.querySelector("#canvas"),ctx=canvas.getContext("2d"),screen=document.querySelector("#screen"),camera=document.querySelector("#camera"),light=document.querySelector("#light"),camOut=document.querySelector("#camOut"),lightOut=document.querySelector("#lightOut"),play=document.querySelector("#play"),status=document.querySelector("#status");
+let W=0,H=0,dpr=1,cam=0,running=true,ambient=0,last=0,clock=0,loaded=0,failed=0;
+const layers=manifest.layers.map(l=>{
+  const img=new Image(), item={...l,img,enabled:true};
+  img.onload=()=>{loaded++;updateStatus()};
+  img.onerror=()=>{failed++;updateStatus()};img.src=l.file;
+  const label=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=true;check.addEventListener("change",()=>item.enabled=check.checked);label.append(check,document.createTextNode(l.name));document.querySelector("#layers").append(label);return item;
+});
+function updateStatus(){status.textContent=failed?"Impossibile caricare "+failed+" immagine/i":loaded===4?"Parallasse · 4 strati":loaded+" / 4 fondali caricati"}
+function resize(){const r=screen.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));ctx.setTransform(dpr,0,0,dpr,0,0)}
+window.addEventListener("resize",resize);resize();
+function drawLayer(l){
+  if(!l.enabled||!l.img.naturalWidth)return;
+  const scale=H/l.img.naturalHeight,tw=l.img.naturalWidth*scale,off=cam*l.speed,start=Math.floor(off/tw),end=Math.ceil((off+W)/tw);
+  ctx.save();ctx.globalAlpha=l.opacity;
+  for(let i=start;i<end;i++){const x=i*tw-off;ctx.save();if(Math.abs(i%2)===1){ctx.translate(x+tw,0);ctx.scale(-1,1);ctx.drawImage(l.img,0,0,tw,H)}else ctx.drawImage(l.img,x,0,tw,H);ctx.restore()}
+  ctx.restore();
+}
+const particles=Array.from({length:42},(_,i)=>({x:((i*73.481)%100)/100,y:((i*33.9+19)%100)/100,phase:i*2.39,r:0.7+(i%5)*.24}));
+function effects(){
+  const mist=ctx.createLinearGradient(0,H*.48,0,H);mist.addColorStop(0,"rgba(92,167,172,0)");mist.addColorStop(.65,"rgba(92,167,172,"+(.045+ambient*.075)+")");mist.addColorStop(1,"rgba(92,167,172,0)");ctx.fillStyle=mist;ctx.fillRect(0,H*.48,W,H*.52);
+  ctx.save();for(const p of particles){const x=((p.x*W-cam*.13+clock*(5+p.r)+W*1000)%W+W)%W,y=(p.y*.83+.08)*H+Math.sin(clock*.7+p.phase)*10;const a=(.14+ambient*.34)*(.6+.4*Math.sin(clock*1.4+p.phase));ctx.globalAlpha=a;ctx.fillStyle=ambient>.55?"#ffe6a9":"#9de9d9";ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fill()}ctx.restore();
+}
+function frame(t){
+  const dt=last?Math.min((t-last)/1000,.05):0;last=t;clock+=dt;
+  if(running){cam+=dt*95;if(cam>12000)cam=-2500;camera.value=cam}
+  const target=Number(light.value)/4;ambient+=(target-ambient)*(1-Math.exp(-dt*2.2));camOut.value=Math.round(cam)+" px";lightOut.value=light.value+" / 4";
+  ctx.fillStyle="#101329";ctx.fillRect(0,0,W,H);
+  for(const l of layers.slice(0,3))drawLayer(l);
+  effects();drawLayer(layers[3]);
+  ctx.fillStyle="rgba(9,8,33,"+(.26-.24*ambient)+")";ctx.fillRect(0,0,W,H);
+  if(ambient>0){const glow=ctx.createRadialGradient(W*.5,H*.75,0,W*.5,H*.75,W*.7);glow.addColorStop(0,"rgba(145,218,202,"+(.13*ambient)+")");glow.addColorStop(1,"rgba(145,218,202,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,W,H)}
+  requestAnimationFrame(frame);
+}
+function changeRunning(v){running=v;play.textContent=v?"Pausa":"Avvia";play.setAttribute("aria-pressed",String(v))}
+camera.addEventListener("input",()=>{changeRunning(false);cam=Number(camera.value)});play.addEventListener("click",()=>changeRunning(!running));requestAnimationFrame(frame);
+</script>
+</body>
+</html>

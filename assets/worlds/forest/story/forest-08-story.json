@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "worldId": "forest",
+  "levelId": "forest-08",
+  "language": "it",
+  "narrativePresentation": {
+    "blocking": false,
+    "startDelayMs": 900,
+    "durationMs": 3800,
+    "fadeMs": 250,
+    "avoidHud": true,
+    "oneMessageAtATime": true
+  },
+  "events": [
+    {
+      "id": "arrival",
+      "event": "levelEnter",
+      "condition": {
+        "freshEntry": true
+      },
+      "oncePerRun": true,
+      "text": "Foresta dei Sussurri - La Selva Spezzata."
+    },
+    {
+      "id": "first-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 1,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "La luce rivelò le fratture delle vecchie radici."
+    },
+    {
+      "id": "second-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 2,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Ogni passo riportava in vita il sentiero spezzato."
+    },
+    {
+      "id": "third-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 3,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Un bagliore pulsava tra le radici più profonde."
+    },
+    {
+      "id": "fourth-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 4,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Le quattro fiammelle indicarono una via oltre la selva."
+    },
+    {
+      "id": "forest-clear",
+      "event": "levelComplete",
+      "condition": {
+        "portalCrossed": true,
+        "litCount": 4
+      },
+      "oncePerRun": true,
+      "text": "Da lontano, qualcosa sembrava rispondere alla sua luce."
+    }
+  ]
+}

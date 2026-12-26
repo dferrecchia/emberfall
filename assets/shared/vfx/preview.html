@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMBERFALL — Laboratorio VFX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101222;color:#eef3f8;font:15px system-ui,sans-serif;padding:clamp(12px,4vw,36px)}main{max-width:1120px;margin:auto}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.05em;margin:0}p{color:#a7b0cb;line-height:1.55}.stage{position:relative;overflow:hidden;border:1px solid #3b415b;border-radius:16px;aspect-ratio:16/9;background:#19172e}canvas{width:100%;height:100%;display:block}.tag{position:absolute;top:14px;left:15px;background:#0d1020a8;padding:8px 11px;border-radius:7px;pointer-events:none}.tag strong{color:#ffe2a1}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}.control{padding:16px;border:1px solid #333950;border-radius:12px;background:#171c31}h2{font-size:16px;margin:0 0 12px}.row{display:flex;gap:8px;flex-wrap:wrap}button,select{background:#242b43;border:1px solid #4f5978;color:#f1f3fb;padding:10px 13px;border-radius:8px;cursor:pointer;font:inherit}button:hover,select:hover{background:#36405c}button.primary{background:#8c6028;border-color:#ffc45d;touch-action:none}input[type=range]{width:100%;accent-color:#ffc45d}progress{width:100%;height:14px;accent-color:#ffc45d;display:block;margin:10px 0}label{font-size:14px;color:#c1cae0}small{color:#9aa8c2}output{color:#ffe1a3}button:focus-visible,select:focus-visible{outline:2px solid #f6cf84;outline-offset:3px}
+</style></head>
+<body><main>
+<h1>EMBERFALL — Laboratorio VFX</h1><p>Anteprima delle texture magiche animate tramite Canvas 2D. Il nucleo e i bersagli sono sagome dimostrative, non gli sprite definitivi di Ember.</p>
+<div class="stage"><canvas id="canvas"></canvas><div class="tag"><strong id="levelLabel">I · Scintilla</strong> <span id="status">· caricamento…</span></div></div>
+<section>
+<div class="control"><h2>Onda di luce</h2><button class="primary" id="charge">Tieni premuto X / qui</button><progress id="progress" max="1" value="0"></progress><small>Rilascia per l'onda. A 100%: mega onda a tutto schermo.</small><div class="row" style="margin-top:9px"><button data-pulse=".15">Piccola</button><button data-pulse=".55">Media</button><button data-pulse="1">Mega</button></div></div>
+<div class="control"><h2>Raggio e livello luminoso</h2><div class="row"><button id="beam">Raggio · C</button><button id="direction">Direzione →</button></div><div style="margin-top:12px"><label for="level">Forma di Ember</label><select id="level"><option value="1">I · Scintilla</option><option value="2">II · Brace</option><option value="3">III · Fiamma</option><option value="4">IV · Nova</option></select></div><div class="row" style="margin-top:9px"><button id="up">Evoluzione</button><button id="down">Retrocessione</button></div></div>
+<div class="control"><h2>Altri effetti</h2><div class="row"><button data-fx="enemyDissolve">Nemico dissolto</button><button data-fx="pickup">Frammento</button><button data-fx="sanctuary">Fiammella accesa</button><button data-fx="hurt">Danno</button><button data-fx="land">Atterraggio</button><button data-fx="extinguish">Spegnimento</button></div><label style="display:block;margin-top:14px"><input type="checkbox" id="reduced"> Riduci bagliori e particelle</label></div>
+</section><p><small>La demo non consuma energia e non simula collisioni. Nel gioco vero tutti i raggi, i costi e gli esiti vengono forniti dall'engine.</small></p>
+</main><script type="module">
+import { EmberVFX } from "./ember-vfx.js";
+const canvas=document.querySelector("#canvas"),ctx=canvas.getContext("2d"),vfx=new EmberVFX({base:"./",reducedMotion:matchMedia("(prefers-reduced-motion: reduce)").matches});
+const levelSelect=document.querySelector("#level"),progress=document.querySelector("#progress"),chargeButton=document.querySelector("#charge");
+let W=960,H=540,dpr=1,level=1,dir=1,held=false,q=0,t=0,last=0;
+const origin={x:480,y:267},names=["I · Scintilla","II · Brace","III · Fiamma","IV · Nova"];
+const targets=[{x:160,y:262},{x:280,y:336},{x:650,y:267},{x:803,y:192},{x:825,y:342}];
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)}
+addEventListener("resize",resize);resize();
+vfx.ready.then(ok=>document.querySelector("#status").textContent=ok.every(Boolean)?" · texture caricate":" · texture mancanti: fallback");
+function setLevel(n){level=Math.min(4,Math.max(1,n));levelSelect.value=String(level);document.querySelector("#levelLabel").textContent=names[level-1]}
+function pulse(ratio){if(ratio<=0)return;const mega=ratio>=1,r=mega?Math.hypot(W/2,H/2)+45:70+ratio*360;vfx.emit(mega?"mega":"pulse",{...origin,level,radius:r});for(const target of targets){if(mega||Math.hypot(target.x-origin.x,target.y-origin.y)<=r)vfx.emit("enemyDissolve",{...target,level})}}
+function start(){if(held)return;held=true;q=0}
+function release(){if(!held)return;held=false;vfx.setCharge(null);pulse(Math.max(.10,q));q=0;progress.value=0}
+function beam(){const end=dir>0?W:0;vfx.emit("beam",{...origin,x:origin.x+dir*25,xEnd:end,height:24,level});for(const target of targets){if((target.x-origin.x)*dir>0&&Math.abs(target.y-origin.y)<33)vfx.emit("enemyDissolve",{...target,level})}}
+function up(){if(level<4){setLevel(level+1);vfx.emit("levelUp",{...origin,level})}}
+function down(){if(level>1){setLevel(level-1);vfx.emit("levelDown",{...origin,level});vfx.emit("pulse",{...origin,level,radius:110,duration:.4})}}
+chargeButton.addEventListener("pointerdown",e=>{e.preventDefault();chargeButton.setPointerCapture(e.pointerId);start()});
+chargeButton.addEventListener("pointerup",release);chargeButton.addEventListener("pointercancel",()=>{held=false;q=0;vfx.setCharge(null);progress.value=0});
+addEventListener("keydown",e=>{if(e.code==="KeyX"){e.preventDefault();start()}if(e.code==="KeyC"&&!e.repeat)beam()});addEventListener("keyup",e=>{if(e.code==="KeyX")release()});addEventListener("blur",()=>{held=false;q=0;vfx.setCharge(null);progress.value=0});
+document.querySelectorAll("[data-pulse]").forEach(b=>b.onclick=()=>pulse(Number(b.dataset.pulse)));
+document.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>{const type=b.dataset.fx,pos=type==="enemyDissolve"?targets[2]:type==="sanctuary"?{x:730,y:340}:type==="land"?{x:origin.x,y:origin.y+28}:origin;vfx.emit(type,{...pos,level})});
+document.querySelector("#beam").onclick=beam;document.querySelector("#direction").onclick=e=>{dir*=-1;e.target.textContent="Direzione "+(dir>0?"→":"←")};document.querySelector("#up").onclick=up;document.querySelector("#down").onclick=down;
+levelSelect.onchange=()=>setLevel(Number(levelSelect.value));const reduced=document.querySelector("#reduced");reduced.checked=vfx.reducedMotion;reduced.onchange=()=>vfx.reducedMotion=reduced.checked;
+function frame(ms){
+  const dt=last?Math.min(.05,(ms-last)/1000):0;last=ms;t+=dt;
+  if(held){q=Math.min(1,q+dt/2);progress.value=q;vfx.setCharge({...origin,ratio:q,level})}
+  vfx.update(dt);
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#15152b");sky.addColorStop(1,"#243448");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<45;i++){let x=i*137.29%W,y=(i*89.13%H)*.86;ctx.fillStyle="rgba(147,196,205,"+(.1+.08*Math.sin(t+i))+")";ctx.fillRect(x,y,1.5,1.5)}
+  ctx.fillStyle="#101b29";ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,385);for(let x=0;x<=W;x+=40)ctx.lineTo(x,393+Math.sin(x*.021)*14);ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+  for(const a of targets){ctx.fillStyle="#111522";ctx.beginPath();ctx.ellipse(a.x,a.y,21,29,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#b49ed0";ctx.fillRect(a.x-10,a.y-7,5,4);ctx.fillRect(a.x+5,a.y-7,5,4)}
+  const col=EmberVFX.manifest.palette[level-1];vfx.glow(ctx,origin.x,origin.y,65+level*7,col,.25);ctx.fillStyle=col;ctx.beginPath();ctx.arc(origin.x,origin.y,17+level*2,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff6d8";ctx.beginPath();ctx.arc(origin.x,origin.y,9+level,0,Math.PI*2);ctx.fill();
+  vfx.drawWorld(ctx);vfx.drawScreen(ctx,W,H);
+  ctx.fillStyle="#bdc7dc";ctx.font="12px system-ui";ctx.fillText("BERSAGLI DIMOSTRATIVI",22,H-20);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "worldId": "forest",
+  "levelId": "forest-03",
+  "language": "it",
+  "narrativePresentation": {
+    "blocking": false,
+    "startDelayMs": 900,
+    "durationMs": 3800,
+    "fadeMs": 250,
+    "avoidHud": true,
+    "oneMessageAtATime": true
+  },
+  "events": [
+    {
+      "id": "arrival",
+      "event": "levelEnter",
+      "condition": {
+        "freshEntry": true
+      },
+      "oncePerRun": true,
+      "text": "Foresta dei Sussurri - Le chiome danzanti."
+    },
+    {
+      "id": "first-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 1,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Le fronde tremavano al ritorno della luce."
+    },
+    {
+      "id": "second-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 2,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Sopra i rami, il mondo sembrava ancora addormentato."
+    },
+    {
+      "id": "third-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 3,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Un'altra scintilla illuminò le chiome."
+    },
+    {
+      "id": "fourth-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 4,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Il vento portava echi lontani."
+    },
+    {
+      "id": "forest-clear",
+      "event": "levelComplete",
+      "condition": {
+        "portalCrossed": true,
+        "litCount": 4
+      },
+      "oncePerRun": true,
+      "text": "Oltre la foresta, il silenzio si perdeva all'orizzonte."
+    }
+  ]
+}

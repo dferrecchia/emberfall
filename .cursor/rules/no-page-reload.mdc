@@ -1,0 +1,15 @@
+---
+description: Never reload the built-in browser with CDP Page.reload
+alwaysApply: true
+---
+
+# Browser reload
+
+Nel browser interno di Cursor non usare mai `browser_cdp` con `Page.reload`.
+Quel comando ricarica tutta la finestra dell'IDE, interrompe l'agente e fa sembrare che Cursor si sia riavviato.
+
+Per aggiornare la pagina di gioco:
+
+- usa `browser_navigate` sulla stessa URL `http://emberfall.local`
+- oppure `Runtime.evaluate` con `location.reload()`
+- non cambiare host e non passare a localhost

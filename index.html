@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EMBERFALL</title>
+    <link rel="stylesheet" href="css/game.css?v=focus1" />
+    <link rel="stylesheet" href="assets/shared/ui/hud.css?v=hud5" />
+    <link rel="stylesheet" href="assets/shared/menu/menu.css?v=memory1" />
+    <link rel="stylesheet" href="assets/shared/story/intro.css?v=memory1" />
+    <link rel="stylesheet" href="css/world-map.css?v=select1" />
+    <link rel="stylesheet" href="css/world-map-life.css?v=maplife2" />
+  </head>
+  <body>
+    <div id="stage">
+      <div id="viewport">
+        <canvas id="game" width="960" height="540" tabindex="-1"></canvas>
+        <div id="hud" hidden></div>
+        <div id="story-caption" hidden></div>
+        <div id="intro" hidden></div>
+        <div id="world-map" hidden></div>
+        <div id="fade-layer" hidden></div>
+      </div>
+      <div id="menu"></div>
+    </div>
+    <script type="module" src="js/main.js?v=f30"></script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-memory-01",
+  "kind": "interlude",
+  "worldId": "forest",
+  "afterScheme": "forest-01",
+  "plannedNextScheme": "forest-02",
+  "language": "it",
+  "title": "Il sussurro delle radici",
+  "logicalViewport": {
+    "width": 960,
+    "height": 540
+  },
+  "autoplay": true,
+  "skippable": true,
+  "repeatPolicy": "first-completion-then-replay",
+  "durationSeconds": 14,
+  "audio": {
+    "behavior": "reuse-existing-intro-audio",
+    "voice": false
+  },
+  "hero": {
+    "lightLevel": 1,
+    "heightFraction": 0.135,
+    "animation": "idle",
+    "anchor": {
+      "x": 0.26,
+      "y": 0.685
+    }
+  },
+  "presentation": {
+    "ariaLabel": "Ricordo della foresta: Il sussurro delle radici",
+    "label": "Emberfall · Il sussurro delle radici",
+    "skipLabel": "Salta ricordo"
+  },
+  "scenes": [
+    {
+      "id": "the-whisper",
+      "duration": 6.5,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-01/whisper-beneath-roots.png",
+      "caption": "Sotto il muschio, qualcosa chiamava Ember.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.57
+      },
+      "zoom": [
+        1.01,
+        1.05
+      ],
+      "motes": "awakening",
+      "heroVisible": true,
+      "heroFadeInSeconds": 1.6
+    },
+    {
+      "id": "the-path",
+      "duration": 7.5,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-01/whisper-beneath-roots.png",
+      "caption": "Un sussurro antico, fatto di luce, lo guidava tra le radici.",
+      "focus": {
+        "x": 0.59,
+        "y": 0.57
+      },
+      "zoom": [
+        1.05,
+        1.075
+      ],
+      "motes": "gold",
+      "heroVisible": true,
+      "heroFadeInSeconds": 0
+    }
+  ]
+}

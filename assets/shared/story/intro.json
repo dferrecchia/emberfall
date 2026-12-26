@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "emberfall-prologue",
+  "language": "it",
+  "targetLevel": "forest-01",
+  "logicalViewport": {"width": 960, "height": 540},
+  "autoplay": true,
+  "skippable": true,
+  "repeatPolicy": "new-game-first-time-only",
+  "durationSeconds": 25.5,
+  "audio": {"musicId": "menu_theme", "behavior": "continue-under-intro", "voice": false},
+  "hero": {"lightLevel": 1, "heightFraction": 0.145, "animation": "idle", "anchor": {"x": 0.5, "y": 0.681}},
+  "scenes": [
+    {
+      "id": "the-heart",
+      "duration": 6.8,
+      "image": "assets/shared/story/illustrations/01-cuore-del-mondo.png",
+      "caption": "Un tempo, il Cuore del Mondo alimentava ogni radice. La luce passava da una vita all’altra.",
+      "focus": {"x": 0.5, "y": 0.43},
+      "zoom": [1.01, 1.07],
+      "motes": "gold",
+      "heroVisible": false
+    },
+    {
+      "id": "the-silence",
+      "duration": 6.6,
+      "image": "assets/shared/story/illustrations/02-grande-silenzio.png",
+      "caption": "Poi giunse il Grande Silenzio. Il Cuore si spense e la luce si disperse in frammenti.",
+      "focus": {"x": 0.5, "y": 0.47},
+      "zoom": [1.07, 1.01],
+      "motes": "faint",
+      "heroVisible": false
+    },
+    {
+      "id": "the-last-ember",
+      "duration": 7.6,
+      "image": "assets/shared/story/illustrations/03-risveglio.png",
+      "caption": "Una piccola scintilla rimase. Senza memoria, ma ancora viva.",
+      "focus": {"x": 0.5, "y": 0.62},
+      "zoom": [1.015, 1.05],
+      "motes": "awakening",
+      "heroVisible": true,
+      "heroFadeInSeconds": 2.4
+    },
+    {
+      "id": "the-promise",
+      "duration": 4.5,
+      "image": "assets/shared/story/illustrations/03-risveglio.png",
+      "caption": "Non doveva brillare da sola. Doveva riaccendere le altre.",
+      "focus": {"x": 0.5, "y": 0.62},
+      "zoom": [1.05, 1.05],
+      "motes": "awakening",
+      "heroVisible": true,
+      "heroFadeInSeconds": 0
+    }
+  ]
+}

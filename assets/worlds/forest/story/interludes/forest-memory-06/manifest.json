@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-memory-06",
+  "kind": "interlude",
+  "worldId": "forest",
+  "afterScheme": "forest-06",
+  "plannedNextScheme": "forest-07",
+  "language": "it",
+  "title": "La traccia dimenticata",
+  "logicalViewport": {
+    "width": 960,
+    "height": 540
+  },
+  "autoplay": true,
+  "skippable": true,
+  "repeatPolicy": "first-completion-then-replay",
+  "durationSeconds": 16,
+  "audio": {
+    "behavior": "reuse-existing-intro-audio",
+    "voice": false
+  },
+  "hero": {
+    "lightLevel": 1,
+    "heightFraction": 0.135,
+    "animation": "idle",
+    "anchor": {
+      "x": 0.26,
+      "y": 0.685
+    }
+  },
+  "presentation": {
+    "ariaLabel": "Ricordo della foresta: La traccia dimenticata",
+    "label": "Emberfall - La traccia dimenticata",
+    "skipLabel": "Salta ricordo"
+  },
+  "scenes": [
+    {
+      "id": "the-trace",
+      "duration": 7.5,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-06/forgotten-trail.png",
+      "caption": "Qualcuno aveva lasciato la propria luce lungo quei sentieri.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "zoom": [
+        1.01,
+        1.05
+      ],
+      "motes": "awakening",
+      "heroVisible": true,
+      "heroFadeInSeconds": 1.6
+    },
+    {
+      "id": "the-hidden-glade",
+      "duration": 8.5,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-06/forgotten-trail.png",
+      "caption": "Ember seguì il ricordo fino a una radura nascosta.",
+      "focus": {
+        "x": 0.59,
+        "y": 0.55
+      },
+      "zoom": [
+        1.05,
+        1.075
+      ],
+      "motes": "gold",
+      "heroVisible": true,
+      "heroFadeInSeconds": 0
+    }
+  ]
+}

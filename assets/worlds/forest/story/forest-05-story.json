@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "worldId": "forest",
+  "levelId": "forest-05",
+  "language": "it",
+  "narrativePresentation": {
+    "blocking": false,
+    "startDelayMs": 900,
+    "durationMs": 3800,
+    "fadeMs": 250,
+    "avoidHud": true,
+    "oneMessageAtATime": true
+  },
+  "events": [
+    {
+      "id": "arrival",
+      "event": "levelEnter",
+      "condition": {
+        "freshEntry": true
+      },
+      "oncePerRun": true,
+      "text": "Foresta dei Sussurri – Il tempio dimenticato."
+    },
+    {
+      "id": "first-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 1,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Le antiche pietre riconobbero la luce."
+    },
+    {
+      "id": "second-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 2,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Tra le radici sopravvivevano segni di custodi lontani."
+    },
+    {
+      "id": "third-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 3,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Nel tempio, il silenzio custodiva un ricordo."
+    },
+    {
+      "id": "fourth-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 4,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Le quattro fiammelle rischiararono l'antico affresco."
+    },
+    {
+      "id": "forest-clear",
+      "event": "levelComplete",
+      "condition": {
+        "portalCrossed": true,
+        "litCount": 4
+      },
+      "oncePerRun": true,
+      "text": "Le incisioni raccontavano una luce ormai perduta."
+    }
+  ]
+}

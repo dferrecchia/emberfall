@@ -1,0 +1,14 @@
+.ef-intro{position:relative;width:100%;aspect-ratio:16/9;max-height:100%;background:#10152e;color:#f8eed8;isolation:isolate;overflow:hidden;font-family:Georgia,"Times New Roman",serif;outline:none}
+.ef-intro canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.ef-intro-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,29,.28),transparent 21%,transparent 59%,rgba(9,12,31,.60) 84%,rgba(8,12,29,.94))}
+.ef-intro-top{position:absolute;left:2.4%;right:2.4%;top:3%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ef-intro-label{font-family:system-ui,sans-serif;font-size:clamp(9px,1.35vw,15px);letter-spacing:.13em;text-transform:uppercase;color:#f9ddad;text-shadow:0 2px 6px #10152e}
+.ef-intro-controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ef-intro-controls button{font-family:system-ui,sans-serif;font-weight:600;white-space:nowrap;color:#f8eed8;background:rgba(15,22,44,.82);border:1px solid rgba(241,201,133,.48);border-radius:8px;cursor:pointer;padding:7px 12px;font-size:clamp(10px,1.35vw,14px);transition:background .15s,border-color .15s}
+.ef-intro-controls button:hover,.ef-intro-controls button:focus-visible{background:#30415d;border-color:#ffc86d;outline:2px solid #ffc86d;outline-offset:2px}
+.ef-intro-bottom{position:absolute;bottom:3.2%;left:5%;right:5%;display:grid;gap:9px;justify-items:center;pointer-events:none}
+.ef-intro-caption{max-width:780px;margin:0;text-align:center;line-height:1.38;color:#fff4db;font-size:clamp(13px,2.4vw,27px);text-shadow:0 2px 5px #090e26,0 0 16px #091027;text-wrap:balance}
+.ef-intro-track{height:3px;width:min(180px,30%);background:rgba(224,220,199,.24);border-radius:20px;overflow:hidden}
+.ef-intro-track span{height:100%;display:block;background:#ffca76;border-radius:20px;width:0%}
+@media(max-width:550px){.ef-intro-controls button{padding:5px 7px}.ef-intro-label{letter-spacing:.06em}.ef-intro-top{gap:4px}.ef-intro-bottom{bottom:2.5%;gap:5px}.ef-intro-caption{font-size:clamp(11px,3vw,16px)}}
+@media(prefers-reduced-motion:reduce){.ef-intro-controls button{transition:none}}

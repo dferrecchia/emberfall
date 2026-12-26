@@ -1,0 +1,1450 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-01",
+  "worldId": "forest",
+  "name": "Il risveglio della foresta",
+  "worldName": "Foresta dei Sussurri",
+  "status": "layout-proposal",
+  "coordinates": {
+    "units": "logical pixels",
+    "worldOrigin": "top-left",
+    "xDirection": "right",
+    "yDirection": "down",
+    "groundEntities": "feet/base anchor",
+    "airEnemiesAndPickups": "center anchor",
+    "platforms": "top-left; width is walkable surface"
+  },
+  "world": {
+    "width": 4320,
+    "height": 720,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "fallResetY": 755
+  },
+  "referencePhysics": {
+    "runSpeed": 230,
+    "gravity": 1150,
+    "jumpImpulse": -460,
+    "maxFallSpeed": 650,
+    "footMargin": 18,
+    "nominalPlayerHalfWidth": 18,
+    "note": "GDD defaults, not override. Retest against actual engine hitbox, acceleration, coyote time, jump buffer and camera."
+  },
+  "spawn": {
+    "x": 120,
+    "y": 560,
+    "anchor": "feet",
+    "supportId": "g01"
+  },
+  "startingEnergy": 50,
+  "backgroundManifest": "assets/worlds/forest/backgrounds/parallax.json",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Il risveglio",
+      "fromX": 0,
+      "toX": 840,
+      "cameraX": 0,
+      "objective": "Impara movimento, raccolta, primo salto e onda leggera. Accendi la prima fiammella.",
+      "design": "Partenza senza pericoli, salto da 90 px, zona di atterraggio libera, primo Ombretto solo dopo x580."
+    },
+    {
+      "id": "beam",
+      "title": "Il sentiero biforcato",
+      "fromX": 840,
+      "toX": 1940,
+      "cameraX": 1000,
+      "objective": "Scegli il sentiero principale o il ramo alto; impara il raggio. Raggiungi il tratto dei rovi.",
+      "design": "Tre nemici terrestri allineati; sigillo e varco solo opzionali. Ramo alto da 5 piattaforme, premi aggiuntivi."
+    },
+    {
+      "id": "bridge",
+      "title": "Il ponte delle radici",
+      "fromX": 1940,
+      "toX": 2810,
+      "cameraX": 1920,
+      "objective": "Accendi la seconda fiammella, attraversa il ponte e supera le spine con tempismo.",
+      "design": "Ponte fragile con piattaforma di recupero sottostante; spine con bypass sopraelevato e primo Pipistrello."
+    },
+    {
+      "id": "mega",
+      "title": "Il coro delle ombre",
+      "fromX": 2810,
+      "toX": 3500,
+      "cameraX": 2740,
+      "objective": "Ricaricati prima dello scontro e usa la mega onda, il raggio o un percorso prudente.",
+      "design": "Riserva da 100 unità prima dell'area di pattuglia, quattro nemici nella stessa possibile inquadratura."
+    },
+    {
+      "id": "exit",
+      "title": "La radura del risveglio",
+      "fromX": 3500,
+      "toX": 4320,
+      "cameraX": 3360,
+      "objective": "Ultimo salto, terza fiammella e attraversamento del portale.",
+      "design": "Piattaforma mobile facoltativa, lunga zona sicura finale. Nessun boss, nessun altro nemico."
+    }
+  ],
+  "platforms": [
+    {
+      "id": "g01",
+      "x": 0,
+      "y": 560,
+      "width": 410,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g02",
+      "x": 500,
+      "y": 560,
+      "width": 750,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g03",
+      "x": 1340,
+      "y": 560,
+      "width": 600,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g04",
+      "x": 2030,
+      "y": 560,
+      "width": 260,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g05",
+      "x": 2440,
+      "y": 560,
+      "width": 370,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g06",
+      "x": 2900,
+      "y": 560,
+      "width": 600,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g07",
+      "x": 3590,
+      "y": 560,
+      "width": 730,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "u01",
+      "x": 915,
+      "y": 505,
+      "width": 120,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_short"
+      }
+    },
+    {
+      "id": "u02",
+      "x": 1075,
+      "y": 455,
+      "width": 140,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "sigilShelf",
+      "x": 1110,
+      "y": 485,
+      "width": 66,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_small"
+      }
+    },
+    {
+      "id": "u03",
+      "x": 1188,
+      "y": 292,
+      "width": 172,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "island_medium"
+      }
+    },
+    {
+      "id": "u04",
+      "x": 1400,
+      "y": 455,
+      "width": 120,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "u05",
+      "x": 1555,
+      "y": 505,
+      "width": 120,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "bridgeRecovery",
+      "x": 2290,
+      "y": 625,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "island_wide"
+      }
+    },
+    {
+      "id": "spikeBypassLeft",
+      "x": 2490,
+      "y": 510,
+      "width": 115,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_short"
+      }
+    },
+    {
+      "id": "spikeBypassRight",
+      "x": 2710,
+      "y": 510,
+      "width": 110,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_short"
+      }
+    },
+    {
+      "id": "movingExit",
+      "x": 3450,
+      "y": 505,
+      "width": 105,
+      "height": 12,
+      "type": "movingOneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "mobile_wood"
+      },
+      "motion": {
+        "axis": "x",
+        "startX": 3450,
+        "endX": 3550,
+        "periodSeconds": 4.2,
+        "easing": "sine",
+        "carryRiders": true
+      }
+    }
+  ],
+  "interactives": [
+    {
+      "id": "bounce01",
+      "type": "bounce_mushroom",
+      "x": 1220,
+      "y": 560,
+      "supportId": "g02",
+      "scope": "forestVegetation",
+      "optional": true
+    },
+    {
+      "id": "sigil01",
+      "type": "light-sigil",
+      "x": 1130,
+      "y": 485,
+      "supportId": "sigilShelf",
+      "gateId": "gate01",
+      "scope": "forestInteractives",
+      "optional": true,
+      "activation": "confirmedBeamIntersection",
+      "note": "Aligned with a beam fired from u02 near x1090. Verify actual beam origin and target placement; never required for main route."
+    },
+    {
+      "id": "gate01",
+      "type": "root-gate",
+      "x": 1194,
+      "y": 455,
+      "supportId": "u02",
+      "scale": 0.68,
+      "linkedSigilId": "sigil01",
+      "scope": "forestInteractives",
+      "optional": true,
+      "note": "Optional shortcut; fit art/physical gap to actual player height. Add compatible top attachment/decor if needed. No main-route blocker."
+    },
+    {
+      "id": "leaf01",
+      "type": "leaf_plant",
+      "x": 1500,
+      "y": 455,
+      "supportId": "u04",
+      "scope": "forestVegetation",
+      "optional": true
+    },
+    {
+      "id": "bramble01",
+      "type": "bramble",
+      "x": 1768,
+      "y": 560,
+      "supportId": "g03",
+      "scope": "forestVegetation",
+      "optional": false,
+      "note": "Jumpable; exact hazard width must be calibrated."
+    },
+    {
+      "id": "bridge01",
+      "type": "fragile-bridge",
+      "x": 2365,
+      "y": 560,
+      "scale": 0.82,
+      "scope": "forestInteractives",
+      "optional": false,
+      "virtualSupport": {
+        "id": "bridge-center",
+        "x": 2280.54,
+        "y": 560,
+        "width": 168.92
+      },
+      "recoveryPlatformId": "bridgeRecovery",
+      "note": "Derived central support from source x=-103,w=206, scale .82. Never duplicate as static collider."
+    },
+    {
+      "id": "spikes01",
+      "type": "shadow-spikes",
+      "x": 2660,
+      "y": 560,
+      "supportId": "g05",
+      "scope": "forestInteractives",
+      "scale": 0.48,
+      "phaseOffsetSeconds": 0.55,
+      "optional": false,
+      "note": "Timed warning; higher bypass exists. Align collider to visible extension."
+    }
+  ],
+  "pickups": [
+    {
+      "id": "l01",
+      "x": 165,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "intro",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l02",
+      "x": 230,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "intro",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l03",
+      "x": 320,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "intro",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l04",
+      "x": 455,
+      "y": 458,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "jump:g01:g02",
+      "optional": false,
+      "zone": "intro",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l05",
+      "x": 535,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "intro",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l06",
+      "x": 845,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "beam",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l07",
+      "x": 1010,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "beam",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l08",
+      "x": 1150,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "beam",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l09",
+      "x": 1295,
+      "y": 458,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "jump:g02:g03",
+      "optional": false,
+      "zone": "beam",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l10",
+      "x": 1365,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "beam",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l11",
+      "x": 1900,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "beam",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l12",
+      "x": 1985,
+      "y": 458,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "jump:g03:g04",
+      "optional": false,
+      "zone": "bridge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l13",
+      "x": 2055,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "bridge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l14",
+      "x": 2210,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "bridge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l15",
+      "x": 2365,
+      "y": 515,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "bridge-center",
+      "optional": false,
+      "zone": "bridge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l16",
+      "x": 2485,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "bridge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l17",
+      "x": 2540,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "bridge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l18",
+      "x": 2785,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "bridge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l19",
+      "x": 2855,
+      "y": 458,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "jump:g05:g06",
+      "optional": false,
+      "zone": "mega",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l20",
+      "x": 2935,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g06",
+      "optional": false,
+      "zone": "recharge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l21",
+      "x": 2995,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g06",
+      "optional": false,
+      "zone": "recharge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l22",
+      "x": 3055,
+      "y": 526,
+      "type": "cristallo",
+      "value": 50,
+      "supportId": "g06",
+      "optional": false,
+      "zone": "recharge",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l23",
+      "x": 3480,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g06",
+      "optional": false,
+      "zone": "mega",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l24",
+      "x": 3545,
+      "y": 458,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "jump:g06:g07",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l25",
+      "x": 3650,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g07",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l26",
+      "x": 3835,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g07",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l27",
+      "x": 4010,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g07",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o01",
+      "x": 980,
+      "y": 471,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "u01",
+      "optional": true,
+      "zone": "upper",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o02",
+      "x": 1100,
+      "y": 421,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "u02",
+      "optional": true,
+      "zone": "upper",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o03",
+      "x": 1274,
+      "y": 248,
+      "type": "cristallo",
+      "value": 50,
+      "supportId": "u03",
+      "optional": true,
+      "zone": "upper",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "h01",
+      "x": 1228,
+      "y": 248,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "u03",
+      "optional": true,
+      "zone": "upper",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "h02",
+      "x": 1322,
+      "y": 248,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "u03",
+      "optional": true,
+      "zone": "upper",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o04",
+      "x": 1455,
+      "y": 421,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "u04",
+      "optional": true,
+      "zone": "upper",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o05",
+      "x": 1630,
+      "y": 471,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "u05",
+      "optional": true,
+      "zone": "upper",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o06",
+      "x": 2365,
+      "y": 590,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "bridgeRecovery",
+      "optional": true,
+      "zone": "recovery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o07",
+      "x": 2550,
+      "y": 476,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "spikeBypassLeft",
+      "optional": true,
+      "zone": "bypass",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o08",
+      "x": 2765,
+      "y": 476,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "spikeBypassRight",
+      "optional": true,
+      "zone": "bypass",
+      "anchor": "center",
+      "collectOnce": true
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e01",
+      "type": "ombretto",
+      "x": 615,
+      "y": 560,
+      "patrolMin": 580,
+      "patrolMax": 660,
+      "anchor": "feet",
+      "supportId": "g02",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e02",
+      "type": "ombretto",
+      "x": 1460,
+      "y": 560,
+      "patrolMin": 1430,
+      "patrolMax": 1490,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e03",
+      "type": "guscio",
+      "x": 1580,
+      "y": 560,
+      "patrolMin": 1535,
+      "patrolMax": 1615,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e04",
+      "type": "ombretto",
+      "x": 1690,
+      "y": 560,
+      "patrolMin": 1665,
+      "patrolMax": 1718,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e05",
+      "type": "pipistrello",
+      "x": 2560,
+      "y": 418,
+      "patrolMin": 2495,
+      "patrolMax": 2620,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 18,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e06",
+      "type": "ombretto",
+      "x": 3180,
+      "y": 560,
+      "patrolMin": 3145,
+      "patrolMax": 3225,
+      "anchor": "feet",
+      "supportId": "g06",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e07",
+      "type": "guscio",
+      "x": 3380,
+      "y": 560,
+      "patrolMin": 3340,
+      "patrolMax": 3440,
+      "anchor": "feet",
+      "supportId": "g06",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e08",
+      "type": "pipistrello",
+      "x": 3295,
+      "y": 435,
+      "patrolMin": 3220,
+      "patrolMax": 3355,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 18,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e09",
+      "type": "spettro",
+      "x": 3430,
+      "y": 393,
+      "patrolMin": 3370,
+      "patrolMax": 3465,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 20,
+      "pattern": "existingFlyingAI"
+    }
+  ],
+  "flames": [
+    {
+      "id": "flame01",
+      "x": 770,
+      "y": 560,
+      "supportId": "g02",
+      "required": true,
+      "checkpoint": {
+        "x": 718,
+        "y": 560,
+        "anchor": "feet",
+        "safeZone": [
+          715,
+          835
+        ]
+      }
+    },
+    {
+      "id": "flame02",
+      "x": 2110,
+      "y": 560,
+      "supportId": "g04",
+      "required": true,
+      "checkpoint": {
+        "x": 2170,
+        "y": 560,
+        "anchor": "feet",
+        "safeZone": [
+          2060,
+          2200
+        ]
+      }
+    },
+    {
+      "id": "flame03",
+      "x": 3730,
+      "y": 560,
+      "supportId": "g07",
+      "required": true,
+      "checkpoint": {
+        "x": 3790,
+        "y": 560,
+        "anchor": "feet",
+        "safeZone": [
+          3680,
+          3820
+        ]
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "d01",
+      "type": "fern",
+      "x": 65,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0,
+      "decorative": true
+    },
+    {
+      "id": "d02",
+      "type": "flower",
+      "x": 275,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.37,
+      "decorative": true
+    },
+    {
+      "id": "d03",
+      "type": "fungi",
+      "x": 550,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.74,
+      "decorative": true
+    },
+    {
+      "id": "d04",
+      "type": "fern",
+      "x": 705,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.10999999999999988,
+      "decorative": true
+    },
+    {
+      "id": "d05",
+      "type": "lightvine",
+      "x": 870,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.48,
+      "decorative": true
+    },
+    {
+      "id": "d06",
+      "type": "fungi",
+      "x": 1040,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.8500000000000001,
+      "decorative": true
+    },
+    {
+      "id": "d07",
+      "type": "flower",
+      "x": 1210,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.21999999999999975,
+      "decorative": true
+    },
+    {
+      "id": "d08",
+      "type": "fern",
+      "x": 1400,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.5899999999999999,
+      "decorative": true
+    },
+    {
+      "id": "d09",
+      "type": "fungi",
+      "x": 1775,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.96,
+      "decorative": true
+    },
+    {
+      "id": "d10",
+      "type": "flower",
+      "x": 1920,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.33000000000000007,
+      "decorative": true
+    },
+    {
+      "id": "d11",
+      "type": "fern",
+      "x": 2050,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.7000000000000002,
+      "decorative": true
+    },
+    {
+      "id": "d12",
+      "type": "fungi",
+      "x": 2230,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.07000000000000028,
+      "decorative": true
+    },
+    {
+      "id": "d13",
+      "type": "fern",
+      "x": 2455,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.4399999999999995,
+      "decorative": true
+    },
+    {
+      "id": "d14",
+      "type": "flower",
+      "x": 2795,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.8099999999999996,
+      "decorative": true
+    },
+    {
+      "id": "d15",
+      "type": "lightvine",
+      "x": 2915,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.17999999999999972,
+      "decorative": true
+    },
+    {
+      "id": "d16",
+      "type": "fungi",
+      "x": 3090,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.5499999999999998,
+      "decorative": true
+    },
+    {
+      "id": "d17",
+      "type": "fern",
+      "x": 3465,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.9199999999999999,
+      "decorative": true
+    },
+    {
+      "id": "d18",
+      "type": "flower",
+      "x": 3615,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.29000000000000004,
+      "decorative": true
+    },
+    {
+      "id": "d19",
+      "type": "fungi",
+      "x": 3880,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.6600000000000001,
+      "decorative": true
+    },
+    {
+      "id": "d20",
+      "type": "lightvine",
+      "x": 3972,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.03000000000000025,
+      "decorative": true
+    },
+    {
+      "id": "d21",
+      "type": "hanging_vine",
+      "x": 365,
+      "y": 195,
+      "anchor": "top",
+      "phaseOffset": 0.40000000000000036,
+      "decorative": true
+    },
+    {
+      "id": "d22",
+      "type": "hanging_vine",
+      "x": 1050,
+      "y": 143,
+      "anchor": "top",
+      "phaseOffset": 0.7699999999999996,
+      "decorative": true
+    },
+    {
+      "id": "d23",
+      "type": "hanging_vine",
+      "x": 1670,
+      "y": 178,
+      "anchor": "top",
+      "phaseOffset": 0.14000000000000057,
+      "decorative": true
+    },
+    {
+      "id": "d24",
+      "type": "hanging_vine",
+      "x": 2380,
+      "y": 175,
+      "anchor": "top",
+      "phaseOffset": 0.5099999999999998,
+      "decorative": true
+    },
+    {
+      "id": "d25",
+      "type": "hanging_vine",
+      "x": 3200,
+      "y": 150,
+      "anchor": "top",
+      "phaseOffset": 0.879999999999999,
+      "decorative": true
+    },
+    {
+      "id": "d26",
+      "type": "hanging_vine",
+      "x": 3940,
+      "y": 168,
+      "anchor": "top",
+      "phaseOffset": 0.25,
+      "decorative": true
+    }
+  ],
+  "exit": {
+    "id": "exit01",
+    "type": "forest-portal",
+    "x": 4170,
+    "y": 560,
+    "anchor": "base",
+    "supportId": "g07",
+    "scale": 0.74,
+    "requiredFlameIds": [
+      "flame01",
+      "flame02",
+      "flame03"
+    ],
+    "requiresAllRequiredFlames": true,
+    "noBoss": true
+  },
+  "routeLinks": [
+    {
+      "from": "g01",
+      "to": "g02",
+      "kind": "main"
+    },
+    {
+      "from": "g02",
+      "to": "g03",
+      "kind": "main"
+    },
+    {
+      "from": "g03",
+      "to": "g04",
+      "kind": "main"
+    },
+    {
+      "from": "g04",
+      "to": "bridge-center",
+      "kind": "main"
+    },
+    {
+      "from": "bridge-center",
+      "to": "g05",
+      "kind": "main"
+    },
+    {
+      "from": "g04",
+      "to": "bridgeRecovery",
+      "kind": "recovery"
+    },
+    {
+      "from": "bridgeRecovery",
+      "to": "g05",
+      "kind": "recovery"
+    },
+    {
+      "from": "g05",
+      "to": "g06",
+      "kind": "main"
+    },
+    {
+      "from": "g06",
+      "to": "g07",
+      "kind": "main"
+    },
+    {
+      "from": "g02",
+      "to": "u01",
+      "kind": "optional"
+    },
+    {
+      "from": "u01",
+      "to": "u02",
+      "kind": "optional"
+    },
+    {
+      "from": "u02",
+      "to": "u03",
+      "kind": "optionalGate"
+    },
+    {
+      "from": "u03",
+      "to": "u04",
+      "kind": "optional"
+    },
+    {
+      "from": "u04",
+      "to": "u05",
+      "kind": "optional"
+    },
+    {
+      "from": "u05",
+      "to": "g03",
+      "kind": "optional"
+    },
+    {
+      "from": "g05",
+      "to": "spikeBypassLeft",
+      "kind": "optional"
+    },
+    {
+      "from": "spikeBypassLeft",
+      "to": "spikeBypassRight",
+      "kind": "optional"
+    },
+    {
+      "from": "spikeBypassRight",
+      "to": "g05",
+      "kind": "optional"
+    },
+    {
+      "from": "g06",
+      "to": "movingExit",
+      "kind": "optionalMoving"
+    },
+    {
+      "from": "movingExit",
+      "to": "g07",
+      "kind": "optionalMoving"
+    }
+  ],
+  "staging": {
+    "firstWave": {
+      "x": 550,
+      "y": 560,
+      "enemyIds": [
+        "e01"
+      ]
+    },
+    "beam": {
+      "x": 1360,
+      "y": 560,
+      "enemyIds": [
+        "e02",
+        "e03",
+        "e04"
+      ]
+    },
+    "mega": {
+      "x": 3090,
+      "y": 560,
+      "enemyIds": [
+        "e06",
+        "e07",
+        "e08",
+        "e09"
+      ],
+      "rechargePickupIds": [
+        "l20",
+        "l21",
+        "l22"
+      ],
+      "costReference": 80,
+      "viewportReference": {
+        "left": 2610,
+        "right": 3570,
+        "top": 180,
+        "bottom": 720
+      },
+      "note": "Actual camera and valid visibility determine mega effect. Test staging spot in real engine. No mandatory attack."
+    }
+  },
+  "designRules": [
+    "Required route needs no sigil, no minimum energy, no special attack, no moving platform and no boss.",
+    "All three flames can be activated with zero energy; portal is unlocked only by required flame IDs.",
+    "Enemy patrol ranges stay outside checkpoint safe intervals; actual collision and AI must be verified.",
+    "The fragile bridge has a recovery platform under it; it never creates an irreversible lock. No static central collider.",
+    "Pickups are placed over support or jump arcs; values match existing pickup manifest. Preserve unique collection semantics.",
+    "Optional upper branch remains reachable with GDD default jumping; gate is an optional shortcut and cannot block the ground route.",
+    "Decorations have no colliders and should not conceal hazards or objectives."
+  ]
+}

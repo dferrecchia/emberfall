@@ -1,0 +1,2117 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-07",
+  "worldId": "forest",
+  "name": "La Radura Perduta",
+  "worldName": "Foresta dei Sussurri",
+  "status": "layout-proposal",
+  "coordinates": {
+    "units": "logical pixels",
+    "worldOrigin": "top-left",
+    "xDirection": "right",
+    "yDirection": "down",
+    "groundEntities": "feet/base anchor",
+    "airEnemiesAndPickups": "center anchor",
+    "platforms": "top-left; width is walkable surface"
+  },
+  "world": {
+    "width": 6300,
+    "height": 960,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "fallResetY": 1000
+  },
+  "referencePhysics": {
+    "runSpeed": 230,
+    "gravity": 1150,
+    "jumpImpulse": -460,
+    "maxFallSpeed": 650,
+    "footMargin": 18,
+    "nominalPlayerHalfWidth": 14,
+    "note": "Existing CONFIG values; no overrides."
+  },
+  "spawn": {
+    "x": 120,
+    "y": 700,
+    "anchor": "feet",
+    "supportId": "g01"
+  },
+  "startingEnergy": 50,
+  "backgroundManifest": "assets/worlds/forest/backgrounds/parallax.json",
+  "sections": [
+    {
+      "id": "arrival",
+      "title": "La soglia della radura",
+      "fromX": 0,
+      "toX": 1190,
+      "cameraX": 0,
+      "objective": "Segui le scintille lungo le radici. Prima fiammella.",
+      "design": "Sentiero inferiore e prima deviazione corta in alto, da esplorare e tornare."
+    },
+    {
+      "id": "canopy",
+      "title": "Il giardino sospeso",
+      "fromX": 1190,
+      "toX": 2520,
+      "cameraX": 1190,
+      "objective": "Raggiungi il santuario sospeso da uno dei due lati.",
+      "design": "Due salite indipendenti; diramazione più alta con cristallo e nucleo facoltativi."
+    },
+    {
+      "id": "roots",
+      "title": "I rami dei ricordi",
+      "fromX": 2520,
+      "toX": 3920,
+      "cameraX": 2520,
+      "objective": "Raggiungi la terza fiammella in quota, a sinistra o destra.",
+      "design": "Dalla terrazza, due radici verso una seconda tasca luminosa. Il sentiero basso resta aperto."
+    },
+    {
+      "id": "clearing",
+      "title": "La radura che ricorda",
+      "fromX": 3920,
+      "toX": 5380,
+      "cameraX": 3920,
+      "objective": "Scegli il sentiero a terra o l’anello di radici soprastante.",
+      "design": "Quarto deposito sulla cresta; ritorna all’ultima fiammella."
+    },
+    {
+      "id": "exit",
+      "title": "La via dell’albero antico",
+      "fromX": 5380,
+      "toX": 6300,
+      "cameraX": 5340,
+      "objective": "Con quattro fiammelle, entra nel portale.",
+      "design": "Tratto finale pacifico; in caso di fiammella dimenticata, ritorna sui medesimi salti."
+    }
+  ],
+  "platforms": [
+    {
+      "id": "g01",
+      "x": 0,
+      "y": 700,
+      "width": 1100,
+      "height": 260,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g02",
+      "x": 1190,
+      "y": 700,
+      "width": 1240,
+      "height": 260,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g03",
+      "x": 2520,
+      "y": 700,
+      "width": 1310,
+      "height": 260,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g04",
+      "x": 3920,
+      "y": 700,
+      "width": 1370,
+      "height": 260,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g05",
+      "x": 5380,
+      "y": 700,
+      "width": 920,
+      "height": 260,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "a01",
+      "x": 320,
+      "y": 640,
+      "width": 160,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "a02",
+      "x": 500,
+      "y": 580,
+      "width": 160,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "a03",
+      "x": 680,
+      "y": 520,
+      "width": 170,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_broad"
+      }
+    },
+    {
+      "id": "b01",
+      "x": 1340,
+      "y": 640,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "b02",
+      "x": 1510,
+      "y": 585,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "b03",
+      "x": 1680,
+      "y": 530,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "b04",
+      "x": 1850,
+      "y": 510,
+      "width": 250,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_broad"
+      }
+    },
+    {
+      "id": "b05",
+      "x": 2120,
+      "y": 570,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "b06",
+      "x": 2280,
+      "y": 635,
+      "width": 95,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "b07",
+      "x": 1690,
+      "y": 445,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "b08",
+      "x": 1530,
+      "y": 385,
+      "width": 140,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "b09",
+      "x": 1360,
+      "y": 325,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "c01",
+      "x": 2600,
+      "y": 640,
+      "width": 160,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "c02",
+      "x": 2780,
+      "y": 580,
+      "width": 160,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "c03",
+      "x": 2960,
+      "y": 520,
+      "width": 165,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_broad"
+      }
+    },
+    {
+      "id": "c04",
+      "x": 3140,
+      "y": 500,
+      "width": 290,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_broad"
+      }
+    },
+    {
+      "id": "c05",
+      "x": 3450,
+      "y": 560,
+      "width": 160,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "c06",
+      "x": 3630,
+      "y": 625,
+      "width": 160,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "c07",
+      "x": 3450,
+      "y": 440,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "c08",
+      "x": 3620,
+      "y": 380,
+      "width": 155,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "d01",
+      "x": 4080,
+      "y": 640,
+      "width": 155,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "d02",
+      "x": 4255,
+      "y": 580,
+      "width": 180,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_broad"
+      }
+    },
+    {
+      "id": "d03",
+      "x": 4450,
+      "y": 520,
+      "width": 190,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_broad"
+      }
+    },
+    {
+      "id": "d04",
+      "x": 4655,
+      "y": 580,
+      "width": 165,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_broad"
+      }
+    },
+    {
+      "id": "d05",
+      "x": 4840,
+      "y": 640,
+      "width": 160,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    }
+  ],
+  "interactives": [],
+  "pickups": [
+    {
+      "id": "l01",
+      "x": 190,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g01",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l02",
+      "x": 260,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g01",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l03",
+      "x": 570,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g01",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l04",
+      "x": 880,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g01",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l05",
+      "x": 1030,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g01",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l06",
+      "x": 385,
+      "y": 606,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "a01",
+      "optional": true,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l07",
+      "x": 575,
+      "y": 546,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "a02",
+      "optional": true,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l08",
+      "x": 725,
+      "y": 486,
+      "value": 50,
+      "type": "cristallo",
+      "supportId": "a03",
+      "optional": true,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true,
+      "cacheId": "cache01"
+    },
+    {
+      "id": "l09",
+      "x": 795,
+      "y": 486,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "a03",
+      "optional": true,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true,
+      "cacheId": "cache01"
+    },
+    {
+      "id": "l10",
+      "x": 1230,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g02",
+      "optional": false,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l11",
+      "x": 1300,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g02",
+      "optional": false,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l12",
+      "x": 1740,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g02",
+      "optional": false,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l13",
+      "x": 2070,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g02",
+      "optional": false,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l14",
+      "x": 2340,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g02",
+      "optional": false,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l15",
+      "x": 1410,
+      "y": 606,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "b01",
+      "optional": true,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l16",
+      "x": 1580,
+      "y": 551,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "b02",
+      "optional": true,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l17",
+      "x": 1760,
+      "y": 496,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "b03",
+      "optional": true,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l18",
+      "x": 2030,
+      "y": 476,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "b04",
+      "optional": false,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l19",
+      "x": 2190,
+      "y": 536,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "b05",
+      "optional": true,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l20",
+      "x": 2345,
+      "y": 601,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "b06",
+      "optional": true,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l21",
+      "x": 1760,
+      "y": 411,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "b07",
+      "optional": true,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l22",
+      "x": 1600,
+      "y": 351,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "b08",
+      "optional": true,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l23",
+      "x": 1400,
+      "y": 291,
+      "value": 50,
+      "type": "cristallo",
+      "supportId": "b09",
+      "optional": true,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true,
+      "cacheId": "cache02"
+    },
+    {
+      "id": "l24",
+      "x": 1470,
+      "y": 291,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "b09",
+      "optional": true,
+      "zone": "canopy",
+      "anchor": "center",
+      "collectOnce": true,
+      "cacheId": "cache02"
+    },
+    {
+      "id": "l25",
+      "x": 2560,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g03",
+      "optional": false,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l26",
+      "x": 2690,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g03",
+      "optional": false,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l27",
+      "x": 3080,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g03",
+      "optional": false,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l28",
+      "x": 3510,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g03",
+      "optional": false,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l29",
+      "x": 3760,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g03",
+      "optional": false,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l30",
+      "x": 2680,
+      "y": 606,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "c01",
+      "optional": true,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l31",
+      "x": 2860,
+      "y": 546,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "c02",
+      "optional": true,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l32",
+      "x": 3030,
+      "y": 486,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "c03",
+      "optional": true,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l33",
+      "x": 3380,
+      "y": 466,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "c04",
+      "optional": false,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l34",
+      "x": 3530,
+      "y": 526,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "c05",
+      "optional": true,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l35",
+      "x": 3700,
+      "y": 591,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "c06",
+      "optional": true,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l36",
+      "x": 3520,
+      "y": 406,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "c07",
+      "optional": true,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l37",
+      "x": 3660,
+      "y": 346,
+      "value": 50,
+      "type": "cristallo",
+      "supportId": "c08",
+      "optional": true,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true,
+      "cacheId": "cache03"
+    },
+    {
+      "id": "l38",
+      "x": 3730,
+      "y": 346,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "c08",
+      "optional": true,
+      "zone": "roots",
+      "anchor": "center",
+      "collectOnce": true,
+      "cacheId": "cache03"
+    },
+    {
+      "id": "l39",
+      "x": 3960,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g04",
+      "optional": false,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l40",
+      "x": 4035,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g04",
+      "optional": false,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l41",
+      "x": 4480,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g04",
+      "optional": false,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l42",
+      "x": 4900,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g04",
+      "optional": false,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l43",
+      "x": 5100,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g04",
+      "optional": false,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l44",
+      "x": 5220,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g04",
+      "optional": false,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l45",
+      "x": 4160,
+      "y": 606,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "d01",
+      "optional": true,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l46",
+      "x": 4340,
+      "y": 546,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "d02",
+      "optional": true,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l47",
+      "x": 4510,
+      "y": 486,
+      "value": 50,
+      "type": "cristallo",
+      "supportId": "d03",
+      "optional": true,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true,
+      "cacheId": "cache04"
+    },
+    {
+      "id": "l48",
+      "x": 4580,
+      "y": 486,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "d03",
+      "optional": true,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true,
+      "cacheId": "cache04"
+    },
+    {
+      "id": "l49",
+      "x": 4740,
+      "y": 546,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "d04",
+      "optional": true,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l50",
+      "x": 4920,
+      "y": 606,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "d05",
+      "optional": true,
+      "zone": "clearing",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l51",
+      "x": 5440,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g05",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l52",
+      "x": 5580,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g05",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l53",
+      "x": 5760,
+      "y": 666,
+      "value": 10,
+      "type": "scintilla",
+      "supportId": "g05",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l54",
+      "x": 5950,
+      "y": 666,
+      "value": 25,
+      "type": "nucleo",
+      "supportId": "g05",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e01",
+      "type": "ombretto",
+      "x": 450,
+      "y": 700,
+      "patrolMin": 390,
+      "patrolMax": 500,
+      "anchor": "feet",
+      "supportId": "g01",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e02",
+      "type": "pipistrello",
+      "x": 600,
+      "y": 420,
+      "patrolMin": 555,
+      "patrolMax": 640,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 14,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e03",
+      "type": "ombretto",
+      "x": 1560,
+      "y": 700,
+      "patrolMin": 1510,
+      "patrolMax": 1600,
+      "anchor": "feet",
+      "supportId": "g02",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e04",
+      "type": "guscio",
+      "x": 2220,
+      "y": 700,
+      "patrolMin": 2180,
+      "patrolMax": 2260,
+      "anchor": "feet",
+      "supportId": "g02",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e05",
+      "type": "pipistrello",
+      "x": 1280,
+      "y": 485,
+      "patrolMin": 1235,
+      "patrolMax": 1320,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 15,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e06",
+      "type": "ombretto",
+      "x": 2850,
+      "y": 700,
+      "patrolMin": 2810,
+      "patrolMax": 2910,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e07",
+      "type": "guscio",
+      "x": 3660,
+      "y": 700,
+      "patrolMin": 3620,
+      "patrolMax": 3700,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e08",
+      "type": "spettro",
+      "x": 3020,
+      "y": 395,
+      "patrolMin": 2980,
+      "patrolMax": 3070,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 15,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e09",
+      "type": "ombretto",
+      "x": 4290,
+      "y": 700,
+      "patrolMin": 4240,
+      "patrolMax": 4340,
+      "anchor": "feet",
+      "supportId": "g04",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e10",
+      "type": "pipistrello",
+      "x": 4600,
+      "y": 390,
+      "patrolMin": 4550,
+      "patrolMax": 4650,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 14,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e11",
+      "type": "guscio",
+      "x": 4770,
+      "y": 700,
+      "patrolMin": 4720,
+      "patrolMax": 4810,
+      "anchor": "feet",
+      "supportId": "g04",
+      "pattern": "existingPatrolAI"
+    }
+  ],
+  "flames": [
+    {
+      "id": "flame01",
+      "x": 900,
+      "y": 700,
+      "supportId": "g01",
+      "checkpoint": {
+        "x": 840,
+        "y": 700,
+        "anchor": "feet",
+        "safeZone": [
+          810,
+          985
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "flame02",
+      "x": 1970,
+      "y": 510,
+      "supportId": "b04",
+      "checkpoint": {
+        "x": 1920,
+        "y": 510,
+        "anchor": "feet",
+        "safeZone": [
+          1880,
+          2080
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "flame03",
+      "x": 3290,
+      "y": 500,
+      "supportId": "c04",
+      "checkpoint": {
+        "x": 3245,
+        "y": 500,
+        "anchor": "feet",
+        "safeZone": [
+          3180,
+          3400
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "flame04",
+      "x": 5020,
+      "y": 700,
+      "supportId": "g04",
+      "checkpoint": {
+        "x": 4960,
+        "y": 700,
+        "anchor": "feet",
+        "safeZone": [
+          4920,
+          5130
+        ]
+      },
+      "required": true
+    }
+  ],
+  "decorations": [
+    {
+      "id": "decor-d01",
+      "type": "fern",
+      "x": 64,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g01",
+      "phaseOffset": 0,
+      "decorative": true
+    },
+    {
+      "id": "decor-d02",
+      "type": "flower",
+      "x": 218,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g01",
+      "phaseOffset": 0.43,
+      "decorative": true
+    },
+    {
+      "id": "decor-d03",
+      "type": "fungi",
+      "x": 355,
+      "y": 640,
+      "anchor": "base",
+      "supportId": "a01",
+      "phaseOffset": 0.86,
+      "decorative": true
+    },
+    {
+      "id": "decor-d04",
+      "type": "hanging_vine",
+      "x": 580,
+      "y": 580,
+      "anchor": "base",
+      "supportId": "a02",
+      "phaseOffset": 1.29,
+      "decorative": true
+    },
+    {
+      "id": "decor-d05",
+      "type": "flower",
+      "x": 765,
+      "y": 520,
+      "anchor": "base",
+      "supportId": "a03",
+      "phaseOffset": 1.72,
+      "decorative": true
+    },
+    {
+      "id": "decor-d06",
+      "type": "fern",
+      "x": 670,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g01",
+      "phaseOffset": 2.15,
+      "decorative": true
+    },
+    {
+      "id": "decor-d07",
+      "type": "lightvine",
+      "x": 870,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g01",
+      "phaseOffset": 2.58,
+      "decorative": true
+    },
+    {
+      "id": "decor-d08",
+      "type": "flower",
+      "x": 950,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g01",
+      "phaseOffset": 3.01,
+      "decorative": true
+    },
+    {
+      "id": "decor-d09",
+      "type": "fern",
+      "x": 1245,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g02",
+      "phaseOffset": 3.44,
+      "decorative": true
+    },
+    {
+      "id": "decor-d10",
+      "type": "fungi",
+      "x": 1430,
+      "y": 640,
+      "anchor": "base",
+      "supportId": "b01",
+      "phaseOffset": 3.87,
+      "decorative": true
+    },
+    {
+      "id": "decor-d11",
+      "type": "flower",
+      "x": 1615,
+      "y": 585,
+      "anchor": "base",
+      "supportId": "b02",
+      "phaseOffset": 4.3,
+      "decorative": true
+    },
+    {
+      "id": "decor-d12",
+      "type": "hanging_vine",
+      "x": 1735,
+      "y": 530,
+      "anchor": "base",
+      "supportId": "b03",
+      "phaseOffset": 4.73,
+      "decorative": true
+    },
+    {
+      "id": "decor-d13",
+      "type": "hanging_vine",
+      "x": 1810,
+      "y": 445,
+      "anchor": "base",
+      "supportId": "b07",
+      "phaseOffset": 5.16,
+      "decorative": true
+    },
+    {
+      "id": "decor-d14",
+      "type": "fungi",
+      "x": 1590,
+      "y": 385,
+      "anchor": "base",
+      "supportId": "b08",
+      "phaseOffset": 5.59,
+      "decorative": true
+    },
+    {
+      "id": "decor-d15",
+      "type": "flower",
+      "x": 1440,
+      "y": 325,
+      "anchor": "base",
+      "supportId": "b09",
+      "phaseOffset": 0.02,
+      "decorative": true
+    },
+    {
+      "id": "decor-d16",
+      "type": "lightvine",
+      "x": 1940,
+      "y": 510,
+      "anchor": "base",
+      "supportId": "b04",
+      "phaseOffset": 0.45,
+      "decorative": true
+    },
+    {
+      "id": "decor-d17",
+      "type": "flower",
+      "x": 2055,
+      "y": 510,
+      "anchor": "base",
+      "supportId": "b04",
+      "phaseOffset": 0.88,
+      "decorative": true
+    },
+    {
+      "id": "decor-d18",
+      "type": "hanging_vine",
+      "x": 2190,
+      "y": 570,
+      "anchor": "base",
+      "supportId": "b05",
+      "phaseOffset": 1.31,
+      "decorative": true
+    },
+    {
+      "id": "decor-d19",
+      "type": "fern",
+      "x": 2350,
+      "y": 635,
+      "anchor": "base",
+      "supportId": "b06",
+      "phaseOffset": 1.74,
+      "decorative": true
+    },
+    {
+      "id": "decor-d20",
+      "type": "fungi",
+      "x": 2260,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g02",
+      "phaseOffset": 2.17,
+      "decorative": true
+    },
+    {
+      "id": "decor-d21",
+      "type": "fern",
+      "x": 2555,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g03",
+      "phaseOffset": 2.6,
+      "decorative": true
+    },
+    {
+      "id": "decor-d22",
+      "type": "fungi",
+      "x": 2705,
+      "y": 640,
+      "anchor": "base",
+      "supportId": "c01",
+      "phaseOffset": 3.03,
+      "decorative": true
+    },
+    {
+      "id": "decor-d23",
+      "type": "flower",
+      "x": 2855,
+      "y": 580,
+      "anchor": "base",
+      "supportId": "c02",
+      "phaseOffset": 3.46,
+      "decorative": true
+    },
+    {
+      "id": "decor-d24",
+      "type": "hanging_vine",
+      "x": 3060,
+      "y": 520,
+      "anchor": "base",
+      "supportId": "c03",
+      "phaseOffset": 3.89,
+      "decorative": true
+    },
+    {
+      "id": "decor-d25",
+      "type": "lightvine",
+      "x": 3260,
+      "y": 500,
+      "anchor": "base",
+      "supportId": "c04",
+      "phaseOffset": 4.32,
+      "decorative": true
+    },
+    {
+      "id": "decor-d26",
+      "type": "flower",
+      "x": 3360,
+      "y": 500,
+      "anchor": "base",
+      "supportId": "c04",
+      "phaseOffset": 4.75,
+      "decorative": true
+    },
+    {
+      "id": "decor-d27",
+      "type": "fungi",
+      "x": 3520,
+      "y": 440,
+      "anchor": "base",
+      "supportId": "c07",
+      "phaseOffset": 5.18,
+      "decorative": true
+    },
+    {
+      "id": "decor-d28",
+      "type": "flower",
+      "x": 3695,
+      "y": 380,
+      "anchor": "base",
+      "supportId": "c08",
+      "phaseOffset": 5.61,
+      "decorative": true
+    },
+    {
+      "id": "decor-d29",
+      "type": "hanging_vine",
+      "x": 3540,
+      "y": 560,
+      "anchor": "base",
+      "supportId": "c05",
+      "phaseOffset": 0.04,
+      "decorative": true
+    },
+    {
+      "id": "decor-d30",
+      "type": "fern",
+      "x": 3690,
+      "y": 625,
+      "anchor": "base",
+      "supportId": "c06",
+      "phaseOffset": 0.47,
+      "decorative": true
+    },
+    {
+      "id": "decor-d31",
+      "type": "fungi",
+      "x": 3730,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g03",
+      "phaseOffset": 0.9,
+      "decorative": true
+    },
+    {
+      "id": "decor-d32",
+      "type": "fern",
+      "x": 3980,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g04",
+      "phaseOffset": 1.33,
+      "decorative": true
+    },
+    {
+      "id": "decor-d33",
+      "type": "fungi",
+      "x": 4130,
+      "y": 640,
+      "anchor": "base",
+      "supportId": "d01",
+      "phaseOffset": 1.76,
+      "decorative": true
+    },
+    {
+      "id": "decor-d34",
+      "type": "hanging_vine",
+      "x": 4340,
+      "y": 580,
+      "anchor": "base",
+      "supportId": "d02",
+      "phaseOffset": 2.19,
+      "decorative": true
+    },
+    {
+      "id": "decor-d35",
+      "type": "flower",
+      "x": 4550,
+      "y": 520,
+      "anchor": "base",
+      "supportId": "d03",
+      "phaseOffset": 2.62,
+      "decorative": true
+    },
+    {
+      "id": "decor-d36",
+      "type": "fungi",
+      "x": 4740,
+      "y": 580,
+      "anchor": "base",
+      "supportId": "d04",
+      "phaseOffset": 3.05,
+      "decorative": true
+    },
+    {
+      "id": "decor-d37",
+      "type": "hanging_vine",
+      "x": 4910,
+      "y": 640,
+      "anchor": "base",
+      "supportId": "d05",
+      "phaseOffset": 3.48,
+      "decorative": true
+    },
+    {
+      "id": "decor-d38",
+      "type": "lightvine",
+      "x": 5000,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g04",
+      "phaseOffset": 3.91,
+      "decorative": true
+    },
+    {
+      "id": "decor-d39",
+      "type": "flower",
+      "x": 5090,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g04",
+      "phaseOffset": 4.34,
+      "decorative": true
+    },
+    {
+      "id": "decor-d40",
+      "type": "fern",
+      "x": 5250,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g04",
+      "phaseOffset": 4.77,
+      "decorative": true
+    },
+    {
+      "id": "decor-d41",
+      "type": "fern",
+      "x": 5420,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g05",
+      "phaseOffset": 5.2,
+      "decorative": true
+    },
+    {
+      "id": "decor-d42",
+      "type": "flower",
+      "x": 5690,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g05",
+      "phaseOffset": 5.63,
+      "decorative": true
+    },
+    {
+      "id": "decor-d43",
+      "type": "fungi",
+      "x": 5860,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g05",
+      "phaseOffset": 0.06,
+      "decorative": true
+    },
+    {
+      "id": "decor-d44",
+      "type": "flower",
+      "x": 6220,
+      "y": 700,
+      "anchor": "base",
+      "supportId": "g05",
+      "phaseOffset": 0.49,
+      "decorative": true
+    }
+  ],
+  "exit": {
+    "id": "exit07",
+    "type": "forest-portal",
+    "x": 6140,
+    "y": 700,
+    "anchor": "base",
+    "supportId": "g05",
+    "scale": 0.74,
+    "requiredFlameIds": [
+      "flame01",
+      "flame02",
+      "flame03",
+      "flame04"
+    ],
+    "requiresAllRequiredFlames": true,
+    "noBoss": true
+  },
+  "routeLinks": [
+    {
+      "from": "g01",
+      "to": "g02",
+      "kind": "main"
+    },
+    {
+      "from": "g02",
+      "to": "g03",
+      "kind": "main"
+    },
+    {
+      "from": "g03",
+      "to": "g04",
+      "kind": "main"
+    },
+    {
+      "from": "g04",
+      "to": "g05",
+      "kind": "main"
+    },
+    {
+      "from": "g02",
+      "to": "b01",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "b01",
+      "to": "b02",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "b02",
+      "to": "b03",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "b03",
+      "to": "b04",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "g02",
+      "to": "b06",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "b06",
+      "to": "b05",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "b05",
+      "to": "b04",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "g03",
+      "to": "c01",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "c01",
+      "to": "c02",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "c02",
+      "to": "c03",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "c03",
+      "to": "c04",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "g03",
+      "to": "c06",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "c06",
+      "to": "c05",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "c05",
+      "to": "c04",
+      "kind": "sanctuary-approach"
+    },
+    {
+      "from": "g01",
+      "to": "a01",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "a01",
+      "to": "a02",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "a02",
+      "to": "a03",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "b04",
+      "to": "b07",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "b07",
+      "to": "b08",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "b08",
+      "to": "b09",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "c04",
+      "to": "c07",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "c07",
+      "to": "c08",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "g04",
+      "to": "d01",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "d01",
+      "to": "d02",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "d02",
+      "to": "d03",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "d03",
+      "to": "d04",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "d04",
+      "to": "d05",
+      "kind": "optional-cache"
+    },
+    {
+      "from": "d05",
+      "to": "g04",
+      "kind": "optional-cache"
+    }
+  ],
+  "exploration": {
+    "caches": [
+      {
+        "id": "cache01",
+        "name": "La nicchia dei germogli",
+        "supportId": "a03",
+        "entry": "g01",
+        "goal": "a03",
+        "route": [
+          "g01",
+          "a01",
+          "a02",
+          "a03"
+        ],
+        "pickupIds": [
+          "l08",
+          "l09"
+        ],
+        "nominalLight": 75,
+        "optional": true,
+        "requiresAttack": false,
+        "affectsCompletion": false
+      },
+      {
+        "id": "cache02",
+        "name": "Il ramo delle memorie",
+        "supportId": "b09",
+        "entry": "b04",
+        "goal": "b09",
+        "route": [
+          "b04",
+          "b07",
+          "b08",
+          "b09"
+        ],
+        "pickupIds": [
+          "l23",
+          "l24"
+        ],
+        "nominalLight": 75,
+        "optional": true,
+        "requiresAttack": false,
+        "affectsCompletion": false
+      },
+      {
+        "id": "cache03",
+        "name": "La terrazza silenziosa",
+        "supportId": "c08",
+        "entry": "c04",
+        "goal": "c08",
+        "route": [
+          "c04",
+          "c07",
+          "c08"
+        ],
+        "pickupIds": [
+          "l37",
+          "l38"
+        ],
+        "nominalLight": 75,
+        "optional": true,
+        "requiresAttack": false,
+        "affectsCompletion": false
+      },
+      {
+        "id": "cache04",
+        "name": "La corona della radura",
+        "supportId": "d03",
+        "entry": "g04",
+        "goal": "d03",
+        "route": [
+          "g04",
+          "d01",
+          "d02",
+          "d03",
+          "d04",
+          "d05",
+          "g04"
+        ],
+        "pickupIds": [
+          "l47",
+          "l48"
+        ],
+        "nominalLight": 75,
+        "optional": true,
+        "requiresAttack": false,
+        "affectsCompletion": false
+      }
+    ],
+    "alternateApproaches": [
+      {
+        "sanctuaryId": "flame02",
+        "left": [
+          "g02",
+          "b01",
+          "b02",
+          "b03",
+          "b04"
+        ],
+        "right": [
+          "g02",
+          "b06",
+          "b05",
+          "b04"
+        ]
+      },
+      {
+        "sanctuaryId": "flame03",
+        "left": [
+          "g03",
+          "c01",
+          "c02",
+          "c03",
+          "c04"
+        ],
+        "right": [
+          "g03",
+          "c06",
+          "c05",
+          "c04"
+        ]
+      }
+    ],
+    "note": "Design metadata only. Cache rewards are standard pickups, collect once per normal run; no new unlock, HUD, gating, input, or save fields. Players choose any order and can skip all caches."
+  },
+  "designRules": [
+    "World 1 forest pack only; reuse its sprites, animations, terrain, parallax, lighting, SFX and portal.",
+    "Exploration: 2 elevated sanctuaries, each with two independent approaches, four optional pockets of standard light pickups, reversible main path.",
+    "All four sanctuaries and physical portal are required; enemy death, cache collection and attack use are never completion conditions.",
+    "No moving platforms, bridges, spikes, sigils, gates, boss, new input or new world. Mockup is an aesthetic reference only, never gameplay geometry.",
+    "Preserve standard checkpoint, damage, downgrade, zero-energy and reduced-motion behavior."
+  ]
+}

@@ -1,0 +1,79 @@
+/* EMBERFALL title and menu skin */
+.em-menu{position:absolute;inset:0;isolation:isolate;overflow:hidden;color:#f8eaca;background:#11182a;font:600 16px/1.35 system-ui,sans-serif;container-type:inline-size;z-index:40}
+.em-menu *, .em-menu *::before,.em-menu *::after{box-sizing:border-box}
+.em-menu[hidden]{display:none!important}
+.em-menu .em-scene,.em-menu .em-shade,.em-menu .em-content{position:absolute;inset:0}
+.em-menu .em-scene{background-position:center;background-size:cover;background-repeat:no-repeat}
+.em-menu .em-scene canvas{width:100%;height:100%;display:block}
+.em-menu .em-shade{pointer-events:none;background:linear-gradient(90deg,rgba(9,12,30,.19),transparent 65%)}
+.em-menu .em-content{display:flex;align-items:center;justify-content:center;overflow:auto;padding:clamp(10px,2.4cqi,26px)}
+.em-menu .em-main{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:45%;max-width:560px;display:flex;align-items:center;flex-direction:column;gap:clamp(5px,1.3cqi,16px)}
+.em-menu .em-logo{display:block;width:100%;height:auto;max-height:30cqi;object-fit:contain;filter:drop-shadow(0 5px 12px #080617aa);margin:0 0 2px}
+.em-menu .em-stack{display:flex;flex-direction:column;align-items:center;gap:clamp(3px,.55cqi,8px);width:100%}
+.em-menu .em-art{display:block;position:absolute;inset:0;background-repeat:no-repeat;pointer-events:none}
+.em-menu .em-button{position:relative;display:grid;place-items:center;isolation:isolate;appearance:none;border:0;background:transparent;color:#ffe9bb;text-shadow:0 2px 3px #090912;cursor:pointer;width:min(78%,350px);aspect-ratio:730/178;min-height:32px;padding:3px 13px;font:750 clamp(12px,1.75cqi,22px)/1.15 system-ui,sans-serif;letter-spacing:.015em}
+.em-menu .em-button-label{z-index:2;position:relative;text-align:center;padding:0 8%;white-space:normal}
+.em-menu .em-button .em-normal{z-index:-1}
+.em-menu .em-button .em-hover,.em-menu .em-button .em-pressed{opacity:0;transition:opacity .13s ease-out;z-index:0}
+.em-menu .em-button:hover:not(:disabled) .em-hover,.em-menu .em-button:focus-visible .em-hover,.em-menu .em-primary .em-hover{opacity:1}
+.em-menu .em-button:active:not(:disabled) .em-pressed{opacity:1}
+.em-menu .em-button:disabled{opacity:.42;cursor:not-allowed}
+.em-menu .em-button:focus,.em-menu .em-button:focus-visible,.em-menu .em-level:focus,.em-menu .em-level:focus-visible,.em-menu input:focus,.em-menu input:focus-visible{outline:none}
+.em-menu .em-button:focus:not(:disabled),.em-menu .em-level:focus:not(:disabled),.em-menu .em-button.em-selected:not(:disabled),.em-menu .em-level.em-selected:not(:disabled){animation:em-select-pulse 1.35s ease-in-out infinite}
+.em-menu .em-button:focus:not(:disabled) .em-button-label,.em-menu .em-button.em-selected:not(:disabled) .em-button-label{animation:em-select-label 1.35s ease-in-out infinite}
+.em-menu .em-level:focus:not(:disabled),.em-menu .em-level.em-selected:not(:disabled){border-color:#ffc97d}
+.em-menu input:focus-visible{filter:drop-shadow(0 0 6px rgba(255,214,120,.55))}
+@keyframes em-select-pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22) drop-shadow(0 0 10px rgba(255,214,120,.62))}}
+@keyframes em-select-label{0%,100%{color:#ffe9bb;text-shadow:0 2px 3px #090912}50%{color:#fff6d8;text-shadow:0 0 10px rgba(255,220,140,.9),0 2px 3px #090912}}
+.em-menu.em-reduced-motion .em-button:focus:not(:disabled),.em-menu.em-reduced-motion .em-level:focus:not(:disabled),.em-menu.em-reduced-motion .em-button.em-selected:not(:disabled),.em-menu.em-reduced-motion .em-level.em-selected:not(:disabled),.em-menu.em-reduced-motion .em-button:focus:not(:disabled) .em-button-label,.em-menu.em-reduced-motion .em-button.em-selected:not(:disabled) .em-button-label{animation:none;filter:brightness(1.12)}
+.em-menu .em-small{width:min(52%,220px);font-size:clamp(11px,1.38cqi,16px)}
+.em-menu .em-small .em-hover,.em-menu .em-small .em-pressed{display:none}
+.em-menu .em-small:hover:not(:disabled){filter:brightness(1.18)}
+.em-menu .em-dialog{position:relative;isolation:isolate;width:min(92%,660px);max-height:100%;padding:clamp(20px,4cqi,46px) clamp(26px,4.7cqi,54px);display:flex;justify-content:center;color:#f5e8ca;filter:drop-shadow(0 12px 25px #070914aa)}
+.em-menu .em-panel-art{z-index:-1}
+.em-menu .em-dialog-body{width:100%;max-height:100%;overflow:auto;display:flex;align-items:center;flex-direction:column;gap:clamp(8px,1.3cqi,16px);min-height:0}
+.em-menu .em-dialog-body>.em-button{flex:none}
+.em-menu .em-dialog .em-stack{max-width:370px}
+.em-menu .em-dialog .em-button{width:min(97%,330px);font-size:clamp(12px,1.55cqi,18px)}
+.em-menu .em-dialog .em-small{width:min(57%,220px);font-size:clamp(11px,1.3cqi,15px)}
+.em-menu .em-title{font-size:clamp(20px,3cqi,34px);line-height:1.04;font-weight:750;color:#ffe1a1;text-align:center;margin:0;text-shadow:0 2px 8px #111228}
+.em-menu .em-level-list{display:flex;flex-direction:column;gap:10px;width:100%;overflow:auto;max-height:min(350px,50cqi);padding:3px}
+.em-menu .em-level{position:relative;display:grid;grid-template-columns:37% 1fr;gap:12px;align-items:center;min-height:74px;padding:8px;background:#121b30b0;color:#f0e2c2;border:1px solid #77674a;border-radius:10px;cursor:pointer;text-align:left;font:inherit}
+.em-menu .em-level:hover:not(:disabled){background:#263546e0;border-color:#ffc97d}
+.em-menu .em-level:disabled{opacity:.55;cursor:not-allowed}
+.em-menu .em-thumb{position:relative;display:block;aspect-ratio:693/311;background:#111528}
+.em-menu .em-thumb-image{position:absolute;inset:7% 4%;width:92%;height:86%;object-fit:cover;border-radius:8px}
+.em-menu .em-level-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.em-menu .em-world-name{font-size:clamp(10px,1.35cqi,14px);color:#accec6}
+.em-menu .em-level-name{font-size:clamp(13px,1.75cqi,19px)}
+.em-menu .em-level-status{font-size:clamp(10px,1.25cqi,13px);color:#e1c68e}
+.em-menu .em-commands{margin:0;width:100%;display:flex;flex-direction:column;gap:5px}
+.em-menu .em-command{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#11192ba8;border:1px solid #665b4385;border-radius:6px;padding:7px 10px;font-size:clamp(10px,1.4cqi,15px)}
+.em-menu .em-command dt{font-weight:750;color:#f1ce8e;margin:0}
+.em-menu .em-command dd{margin:0;text-align:right;font-weight:550;color:#e3e5e4}
+.em-menu .em-settings{display:flex;flex-direction:column;width:100%;gap:16px}
+.em-menu .em-setting{display:flex;flex-direction:column;gap:6px}
+.em-menu .em-setting-heading{display:flex;justify-content:space-between;color:#e5e6db}
+.em-menu .em-setting-out{color:#ffe1a4;font-variant-numeric:tabular-nums}
+.em-menu input[type=range]{width:100%;accent-color:#e1b06b;cursor:pointer}
+.em-menu input[type=checkbox]{accent-color:#e1b06b}
+.em-menu .em-check{display:flex;align-items:center;gap:8px;font-size:clamp(12px,1.7cqi,16px)}
+.em-menu .em-result,.em-menu .em-result-world,.em-menu .em-result-story,.em-menu .em-note{margin:0;text-align:center;color:#d9e3da;font-size:clamp(13px,1.9cqi,20px)}
+.em-menu .em-result-story{max-width:34em;line-height:1.4;color:#f3e2b8;font-weight:550}
+.em-menu .em-result{font-weight:750;color:#ffe0a2}
+.em-menu.em-overlay-mode{background:#101425b5}
+.em-menu.em-overlay-mode .em-scene{visibility:hidden}
+.em-menu.em-overlay-mode .em-shade{background:rgba(9,15,28,.25)}
+@container (max-width:640px){
+  .em-menu .em-scene{background-position:72% center}
+  .em-menu .em-shade{background:rgba(10,12,29,.34)}
+  .em-menu .em-main{width:min(88%,460px);left:50%;top:50%;transform:translate(-50%,-50%);gap:10px}
+  .em-menu .em-logo{max-height:34cqi}
+  .em-menu .em-main .em-button{min-height:38px;width:min(84%,280px);font-size:clamp(14px,3.8cqi,19px)}
+  .em-menu .em-dialog{width:min(96%,540px);padding:15px 13px;background:#151d32f5;border:1px solid #9a7f51;border-radius:13px}
+  .em-menu .em-panel-art{display:none}
+  .em-menu .em-dialog .em-button{min-height:34px}
+  .em-menu .em-level-list{max-height:48cqi}
+  .em-menu .em-command{padding:5px 6px}
+}
+@media (prefers-reduced-motion:reduce){.em-menu *{transition:none!important;animation:none!important}.em-menu .em-button:focus:not(:disabled),.em-menu .em-level:focus:not(:disabled),.em-menu .em-button.em-selected:not(:disabled),.em-menu .em-level.em-selected:not(:disabled){filter:brightness(1.12)}}

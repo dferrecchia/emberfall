@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "shared": true,
+  "atlases": {
+    "magic": {
+      "file": "magic-atlas.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sprites": {
+        "ring": [
+          0,
+          0,
+          45,
+          63,
+          331,
+          321
+        ],
+        "doubleRing": [
+          0,
+          1,
+          6,
+          19,
+          405,
+          391
+        ],
+        "burst": [
+          0,
+          2,
+          7,
+          17,
+          404,
+          392
+        ],
+        "charge": [
+          1,
+          0,
+          22,
+          36,
+          371,
+          337
+        ],
+        "beam": [
+          1,
+          1,
+          5,
+          134,
+          394,
+          145
+        ],
+        "muzzle": [
+          1,
+          2,
+          4,
+          12,
+          390,
+          355
+        ],
+        "pillar": [
+          2,
+          0,
+          28,
+          12,
+          360,
+          360
+        ],
+        "halo": [
+          2,
+          1,
+          8,
+          11,
+          385,
+          365
+        ],
+        "fragments": [
+          2,
+          2,
+          4,
+          10,
+          395,
+          339
+        ]
+      }
+    },
+    "particles": {
+      "file": "particle-atlas.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sprites": {
+        "ember": [
+          0,
+          0,
+          136,
+          82,
+          199,
+          264
+        ],
+        "spark": [
+          0,
+          1,
+          47,
+          45,
+          326,
+          341
+        ],
+        "shard": [
+          0,
+          2,
+          95,
+          64,
+          192,
+          298
+        ],
+        "glow": [
+          1,
+          0,
+          80,
+          74,
+          265,
+          264
+        ],
+        "ribbon": [
+          1,
+          1,
+          32,
+          90,
+          338,
+          204
+        ],
+        "streak": [
+          1,
+          2,
+          26,
+          135,
+          360,
+          120
+        ],
+        "flame": [
+          2,
+          0,
+          85,
+          8,
+          248,
+          354
+        ],
+        "shadow": [
+          2,
+          1,
+          52,
+          20,
+          307,
+          336
+        ],
+        "mint": [
+          2,
+          2,
+          36,
+          23,
+          330,
+          337
+        ]
+      }
+    }
+  },
+  "sprites": {
+    "ring": {
+      "sheet": "magic",
+      "rect": [
+        45,
+        63,
+        331,
+        321
+      ]
+    },
+    "doubleRing": {
+      "sheet": "magic",
+      "rect": [
+        424,
+        19,
+        405,
+        391
+      ]
+    },
+    "burst": {
+      "sheet": "magic",
+      "rect": [
+        843,
+        17,
+        404,
+        392
+      ]
+    },
+    "charge": {
+      "sheet": "magic",
+      "rect": [
+        22,
+        454,
+        371,
+        337
+      ]
+    },
+    "beam": {
+      "sheet": "magic",
+      "rect": [
+        423,
+        552,
+        394,
+        145
+      ]
+    },
+    "muzzle": {
+      "sheet": "magic",
+      "rect": [
+        840,
+        430,
+        390,
+        355
+      ]
+    },
+    "pillar": {
+      "sheet": "magic",
+      "rect": [
+        28,
+        848,
+        360,
+        360
+      ]
+    },
+    "halo": {
+      "sheet": "magic",
+      "rect": [
+        426,
+        847,
+        385,
+        365
+      ]
+    },
+    "fragments": {
+      "sheet": "magic",
+      "rect": [
+        840,
+        846,
+        395,
+        339
+      ]
+    },
+    "ember": {
+      "sheet": "particles",
+      "rect": [
+        136,
+        82,
+        199,
+        264
+      ]
+    },
+    "spark": {
+      "sheet": "particles",
+      "rect": [
+        465,
+        45,
+        326,
+        341
+      ]
+    },
+    "shard": {
+      "sheet": "particles",
+      "rect": [
+        931,
+        64,
+        192,
+        298
+      ]
+    },
+    "glow": {
+      "sheet": "particles",
+      "rect": [
+        80,
+        492,
+        265,
+        264
+      ]
+    },
+    "ribbon": {
+      "sheet": "particles",
+      "rect": [
+        450,
+        508,
+        338,
+        204
+      ]
+    },
+    "streak": {
+      "sheet": "particles",
+      "rect": [
+        862,
+        553,
+        360,
+        120
+      ]
+    },
+    "flame": {
+      "sheet": "particles",
+      "rect": [
+        85,
+        844,
+        248,
+        354
+      ]
+    },
+    "shadow": {
+      "sheet": "particles",
+      "rect": [
+        470,
+        856,
+        307,
+        336
+      ]
+    },
+    "mint": {
+      "sheet": "particles",
+      "rect": [
+        872,
+        859,
+        330,
+        337
+      ]
+    }
+  },
+  "palette": [
+    "#ff985d",
+    "#ffc45d",
+    "#fff1a8",
+    "#9af6f1"
+  ],
+  "defaultDurations": {
+    "pulse": 0.52,
+    "mega": 0.72,
+    "beam": 0.32,
+    "levelUp": 0.85,
+    "levelDown": 0.5,
+    "enemyDissolve": 0.6,
+    "pickup": 0.42,
+    "sanctuary": 0.95,
+    "land": 0.3,
+    "hurt": 0.25,
+    "extinguish": 0.75,
+    "denied": 0.28
+  },
+  "units": "world px; seconds",
+  "note": "Visual only. Radius, beam extent, timing and charge ratio supplied by gameplay. Absolute source rectangles in sprites."
+}

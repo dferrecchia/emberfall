@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "worldId": "forest",
+  "coordinateConvention": "Final steps: x relative to old world right edge, rise above old portal floor. Middle steps: x absolute, rise above the original sanctuary floor. Widths are collision widths.",
+  "levels": {
+    "forest-01": {"title":"I primi rami", "rank":1, "extension":440, "steps":[[35,200,60,"root_broad"],[130,260,120,"root_broad"]]},
+    "forest-02": {"title":"La scala delle radici", "rank":2, "extension":450, "steps":[[45,175,60,"root_medium"],[205,165,120,"stone_medium"],[105,265,180,"root_broad"]], "middle":{"flame":"flame02","steps":[[2295,180,60,"root_broad"]],"flameX":2400,"checkpointX":2335}},
+    "forest-03": {"title":"Il ponte delle chiome", "rank":3, "extension":460, "steps":[[45,155,60,"root_medium"],[190,150,120,"root_medium"],[100,155,180,"leaf_platform"],[180,240,240,"root_broad"]]},
+    "forest-04": {"title":"Radici intrecciate", "rank":4, "extension":460, "steps":[[35,145,60,"root_medium"],[155,135,120,"stone_medium"],[70,140,180,"root_medium"],[185,135,240,"leaf_platform"],[105,260,300,"root_broad"]], "middle":{"flame":"flame02","steps":[[2545,155,60,"root_medium"],[2640,165,120,"root_broad"]],"flameX":2755,"checkpointX":2675}},
+    "forest-05": {"title":"Il tempio sospeso", "rank":5, "extension":470, "steps":[[110,130,60,"stone_medium"],[200,130,120,"stone_crystal"],[95,125,180,"stone_medium"],[40,130,240,"root_medium"],[150,125,300,"stone_medium"],[105,255,360,"stone_wide"]]},
+    "forest-06": {"title":"Le antiche terrazze", "rank":6, "extension":470, "steps":[[50,125,60,"stone_medium"],[160,120,120,"root_medium"],[245,120,180,"stone_medium"],[145,120,240,"root_medium"],[55,120,300,"stone_medium"],[160,120,360,"stone_crystal"],[145,260,420,"stone_wide"]], "middle":{"flame":"flame02","steps":[[1975,130,60,"root_medium"],[2055,150,120,"root_broad"]],"flameX":2160,"checkpointX":2090}},
+    "forest-07": {"title":"La chioma sfiorata", "rank":7, "extension":480, "steps":[[55,115,55,"root_medium"],[165,115,115,"leaf_platform"],[265,110,175,"root_short"],[170,110,235,"root_medium"],[70,110,295,"leaf_platform"],[155,110,355,"root_medium"],[225,115,410,"root_medium"],[110,260,460,"root_broad"]]},
+    "forest-08": {"title":"Le guglie del bosco", "rank":8, "extension":480, "steps":[[60,110,60,"root_medium"],[170,105,125,"root_short"],[265,105,190,"stone_small"],[165,105,255,"root_short"],[70,105,320,"stone_medium"],[160,105,380,"root_short"],[250,105,440,"root_medium"],[120,260,500,"root_broad"]], "middle":{"flame":"flame02","steps":[[2825,125,60,"root_medium"],[2930,125,120,"root_medium"],[2870,145,180,"root_broad"]],"flameX":2975,"checkpointX":2910}},
+    "forest-09": {"title":"L'ultima vetta", "rank":9, "extension":480, "steps":[[50,100,65,"root_short"],[150,100,130,"stone_small"],[250,100,195,"root_short"],[155,100,260,"stone_small"],[65,100,325,"root_short"],[160,100,390,"stone_small"],[250,100,460,"root_short"],[115,260,530,"root_broad"]], "middle":{"flame":"flame02","steps":[[1515,115,60,"root_medium"],[1600,115,125,"stone_medium"],[1660,135,190,"root_broad"]],"flameX":1755,"checkpointX":1695}}
+  }
+}

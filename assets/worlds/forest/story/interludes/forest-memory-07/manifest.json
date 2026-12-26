@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-memory-07",
+  "kind": "interlude",
+  "worldId": "forest",
+  "afterScheme": "forest-07",
+  "plannedNextScheme": "forest-08",
+  "language": "it",
+  "title": "La radura che ricorda",
+  "logicalViewport": {
+    "width": 960,
+    "height": 540
+  },
+  "autoplay": true,
+  "skippable": true,
+  "repeatPolicy": "first-completion-then-replay",
+  "durationSeconds": 17,
+  "audio": {
+    "behavior": "reuse-existing-intro-audio",
+    "voice": false
+  },
+  "hero": {
+    "lightLevel": 1,
+    "heightFraction": 0.135,
+    "animation": "idle",
+    "anchor": {
+      "x": 0.26,
+      "y": 0.685
+    }
+  },
+  "presentation": {
+    "ariaLabel": "Ricordo della foresta: La radura che ricorda",
+    "label": "Emberfall - La radura che ricorda",
+    "skipLabel": "Salta ricordo"
+  },
+  "scenes": [
+    {
+      "id": "remembering-lights",
+      "duration": 8,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-07/remembering-glade.png",
+      "caption": "La foresta non aveva dimenticato tutte le sue luci.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "zoom": [
+        1.01,
+        1.05
+      ],
+      "motes": "awakening",
+      "heroVisible": true,
+      "heroFadeInSeconds": 1.6
+    },
+    {
+      "id": "toward-the-ancient-tree",
+      "duration": 9,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-07/remembering-glade.png",
+      "caption": "Le piccole scintille gli mostrarono la via verso l’albero più antico.",
+      "focus": {
+        "x": 0.59,
+        "y": 0.55
+      },
+      "zoom": [
+        1.05,
+        1.075
+      ],
+      "motes": "gold",
+      "heroVisible": true,
+      "heroFadeInSeconds": 0
+    }
+  ]
+}

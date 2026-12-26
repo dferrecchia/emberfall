@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "shared": true,
+  "atlases": {
+    "panels": {
+      "file": "hud-panels.png",
+      "width": 1536,
+      "height": 1024
+    },
+    "icons": {
+      "file": "hud-icons.png",
+      "width": 1254,
+      "height": 1254
+    }
+  },
+  "frames": {
+    "energy": {
+      "atlas": "panels",
+      "rect": [
+        31,
+        72,
+        713,
+        186
+      ]
+    },
+    "charge": {
+      "atlas": "panels",
+      "rect": [
+        791,
+        136,
+        708,
+        64
+      ]
+    },
+    "sanctuary": {
+      "atlas": "panels",
+      "rect": [
+        59,
+        403,
+        666,
+        213
+      ]
+    },
+    "medallion": {
+      "atlas": "panels",
+      "rect": [
+        968,
+        341,
+        350,
+        327
+      ]
+    },
+    "action": {
+      "atlas": "panels",
+      "rect": [
+        243,
+        709,
+        287,
+        282
+      ]
+    },
+    "button": {
+      "atlas": "panels",
+      "rect": [
+        933,
+        761,
+        423,
+        173
+      ]
+    },
+    "flame1": {
+      "atlas": "icons",
+      "rect": [
+        88,
+        96,
+        264,
+        303
+      ]
+    },
+    "flame2": {
+      "atlas": "icons",
+      "rect": [
+        464,
+        32,
+        309,
+        373
+      ]
+    },
+    "flame3": {
+      "atlas": "icons",
+      "rect": [
+        867,
+        0,
+        329,
+        406
+      ]
+    },
+    "flame4": {
+      "atlas": "icons",
+      "rect": [
+        30,
+        429,
+        365,
+        393
+      ]
+    },
+    "shrineLit": {
+      "atlas": "icons",
+      "rect": [
+        460,
+        511,
+        324,
+        310
+      ]
+    },
+    "shrineDark": {
+      "atlas": "icons",
+      "rect": [
+        877,
+        486,
+        324,
+        334
+      ]
+    },
+    "beam": {
+      "atlas": "icons",
+      "rect": [
+        15,
+        920,
+        385,
+        241
+      ]
+    },
+    "wave": {
+      "atlas": "icons",
+      "rect": [
+        435,
+        898,
+        373,
+        296
+      ]
+    },
+    "pause": {
+      "atlas": "icons",
+      "rect": [
+        932,
+        914,
+        211,
+        266
+      ]
+    }
+  },
+  "forms": [
+    {
+      "name": "Scintilla",
+      "roman": "I",
+      "color": "#ff9957",
+      "bright": "#ffd097"
+    },
+    {
+      "name": "Brace",
+      "roman": "II",
+      "color": "#ffc15a",
+      "bright": "#ffe9a7"
+    },
+    {
+      "name": "Fiamma",
+      "roman": "III",
+      "color": "#ffe89b",
+      "bright": "#fffde6"
+    },
+    {
+      "name": "Nova",
+      "roman": "IV",
+      "color": "#78e7df",
+      "bright": "#e0fffa"
+    }
+  ]
+}

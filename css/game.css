@@ -1,0 +1,133 @@
+:root {
+  --night: #10182c;
+  --panel: rgba(16, 18, 40, 0.88);
+  --gold: #ffd76b;
+  --amber: #ff9549;
+  --text: #f4e8c8;
+  --muted: #c9b89a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #070914;
+  color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(117, 80, 180, 0.18), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(50, 189, 196, 0.1), transparent 36%),
+    #070914;
+}
+
+#viewport {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #10182c;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+  outline: none;
+}
+
+#game:focus,
+#game:focus-visible {
+  outline: none;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+}
+
+#hud[hidden] {
+  display: none;
+}
+
+#story-caption {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 22%;
+  z-index: 24;
+  margin: 0;
+  pointer-events: none;
+  text-align: center;
+  color: #fff4db;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 2.3vw, 24px);
+  line-height: 1.38;
+  text-shadow: 0 2px 6px #090e26, 0 0 16px #091027;
+  transition: opacity 0.25s ease;
+}
+
+#story-caption[hidden] {
+  display: none;
+}
+
+#intro {
+  position: absolute;
+  inset: 0;
+  z-index: 34;
+  background: #10152e;
+}
+
+#intro[hidden] {
+  display: none;
+}
+
+#world-map[hidden] {
+  display: none;
+}
+
+#intro .ef-intro {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+#fade-layer {
+  position: absolute;
+  inset: 0;
+  background: #070914;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 28;
+}
+
+#fade-layer[hidden] {
+  display: none;
+}
+
+#menu {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+}
+
+#stage:has(#menu:not([hidden])) #viewport {
+  visibility: hidden;
+}
+
+#stage:has(#menu.em-overlay-mode:not([hidden])) #viewport {
+  visibility: visible;
+}

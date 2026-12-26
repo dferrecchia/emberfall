@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-memory-05",
+  "kind": "interlude",
+  "worldId": "forest",
+  "afterScheme": "forest-05",
+  "plannedNextScheme": "forest-06",
+  "language": "it",
+  "title": "Gli antichi custodi",
+  "logicalViewport": {
+    "width": 960,
+    "height": 540
+  },
+  "autoplay": true,
+  "skippable": true,
+  "repeatPolicy": "first-completion-then-replay",
+  "durationSeconds": 17,
+  "audio": {
+    "behavior": "reuse-existing-intro-audio",
+    "voice": false
+  },
+  "hero": {
+    "lightLevel": 1,
+    "heightFraction": 0.135,
+    "animation": "idle",
+    "anchor": {
+      "x": 0.26,
+      "y": 0.685
+    }
+  },
+  "presentation": {
+    "ariaLabel": "Ricordo della foresta: Gli antichi custodi",
+    "label": "Emberfall – Gli antichi custodi",
+    "skipLabel": "Salta ricordo"
+  },
+  "scenes": [
+    {
+      "id": "the-guardians",
+      "duration": 8,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-05/ancient-guardians.png",
+      "caption": "Un tempo, antichi custodi vegliavano sul fuoco del mondo.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "zoom": [
+        1.01,
+        1.05
+      ],
+      "motes": "awakening",
+      "heroVisible": true,
+      "heroFadeInSeconds": 1.6
+    },
+    {
+      "id": "the-fallen",
+      "duration": 9,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-05/ancient-guardians.png",
+      "caption": "Quando il grande splendore svanì, persino i suoi custodi caddero.",
+      "focus": {
+        "x": 0.58,
+        "y": 0.56
+      },
+      "zoom": [
+        1.05,
+        1.075
+      ],
+      "motes": "gold",
+      "heroVisible": true,
+      "heroFadeInSeconds": 0
+    }
+  ]
+}

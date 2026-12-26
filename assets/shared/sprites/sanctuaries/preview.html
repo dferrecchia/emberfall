@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="it">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emberfall — Santuari della Luce</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111424;color:#f7e7bd;font:15px system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(980px,100%)}h1{font-size:clamp(23px,4vw,36px);color:#ffd76b;letter-spacing:.10em;margin:0}p{color:#aaa4bd;margin:7px 0 24px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}button{border:1px solid #44435e;background:#1a2039;color:#ddd5e5;border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit}button.primary{background:#ffcf74;color:#262239;border-color:#ffcf74}button:disabled{opacity:.45}canvas{width:100%;height:auto;display:block;border:1px solid #443e57;border-radius:12px}.foot{margin-top:16px;color:#ada7c1;font-size:13px}.counter{margin-left:auto;color:#ffd76b}
+</style></head>
+<body><main><h1>EMBERFALL · SANTUARI</h1><p>Accendi le tre lanterne e osserva la luminosità progressiva.</p><div class="bar"><button id="activate" class="primary">Accendi il prossimo santuario</button><button id="reset">Ricomincia</button><span id="counter" class="counter">0 / 3</span></div><canvas id="canvas" width="920" height="420"></canvas><div class="foot">Demo di accensione, loop della fiamma e luce globale. Non è un livello giocabile.</div></main>
+<script>
+const m={
+  "schemaVersion": 1,
+  "file": "sanctuary.png",
+  "width": 1374,
+  "height": 1145,
+  "nominalGrid": {
+    "columns": 6,
+    "rows": 5,
+    "cellWidth": 229,
+    "cellHeight": 229
+  },
+  "recommendedWorldHeight": 88,
+  "recommendedScale": 0.41509433962264153,
+  "frames": [
+    {
+      "index": 0,
+      "row": 0,
+      "col": 0,
+      "x": 49,
+      "y": 0,
+      "w": 177,
+      "h": 230,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 218
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 1,
+      "row": 0,
+      "col": 1,
+      "x": 274,
+      "y": 0,
+      "w": 176,
+      "h": 230,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 152,
+        "h": 212
+      },
+      "pivot": {
+        "x": 88,
+        "y": 218
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 140
+      }
+    },
+    {
+      "index": 2,
+      "row": 0,
+      "col": 2,
+      "x": 499,
+      "y": 0,
+      "w": 177,
+      "h": 230,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 218
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 3,
+      "row": 0,
+      "col": 3,
+      "x": 724,
+      "y": 0,
+      "w": 177,
+      "h": 230,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 218
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 4,
+      "row": 0,
+      "col": 4,
+      "x": 949,
+      "y": 0,
+      "w": 177,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 213
+      },
+      "pivot": {
+        "x": 89,
+        "y": 219
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 5,
+      "row": 0,
+      "col": 5,
+      "x": 1174,
+      "y": 0,
+      "w": 177,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 213
+      },
+      "pivot": {
+        "x": 89,
+        "y": 219
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 6,
+      "row": 1,
+      "col": 0,
+      "x": 49,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 7,
+      "row": 1,
+      "col": 1,
+      "x": 274,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 8,
+      "row": 1,
+      "col": 2,
+      "x": 498,
+      "y": 225,
+      "w": 178,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 154,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 9,
+      "row": 1,
+      "col": 3,
+      "x": 724,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 10,
+      "row": 1,
+      "col": 4,
+      "x": 949,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 11,
+      "row": 1,
+      "col": 5,
+      "x": 1174,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 12,
+      "row": 2,
+      "col": 0,
+      "x": 49,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 13,
+      "row": 2,
+      "col": 1,
+      "x": 274,
+      "y": 456,
+      "w": 177,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 211
+      },
+      "pivot": {
+        "x": 89,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 145
+      }
+    },
+    {
+      "index": 14,
+      "row": 2,
+      "col": 2,
+      "x": 499,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 15,
+      "row": 2,
+      "col": 3,
+      "x": 724,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 16,
+      "row": 2,
+      "col": 4,
+      "x": 949,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 17,
+      "row": 2,
+      "col": 5,
+      "x": 1174,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 18,
+      "row": 3,
+      "col": 0,
+      "x": 50,
+      "y": 685,
+      "w": 176,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 211
+      },
+      "pivot": {
+        "x": 88,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 145
+      }
+    },
+    {
+      "index": 19,
+      "row": 3,
+      "col": 1,
+      "x": 274,
+      "y": 685,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 20,
+      "row": 3,
+      "col": 2,
+      "x": 499,
+      "y": 685,
+      "w": 177,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 211
+      },
+      "pivot": {
+        "x": 89,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 145
+      }
+    },
+    {
+      "index": 21,
+      "row": 3,
+      "col": 3,
+      "x": 724,
+      "y": 685,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 22,
+      "row": 3,
+      "col": 4,
+      "x": 949,
+      "y": 685,
+      "w": 177,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 211
+      },
+      "pivot": {
+        "x": 89,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 145
+      }
+    },
+    {
+      "index": 23,
+      "row": 3,
+      "col": 5,
+      "x": 1174,
+      "y": 685,
+      "w": 177,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 211
+      },
+      "pivot": {
+        "x": 89,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 145
+      }
+    },
+    {
+      "index": 24,
+      "row": 4,
+      "col": 0,
+      "x": 50,
+      "y": 914,
+      "w": 176,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 210
+      },
+      "pivot": {
+        "x": 88,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 144
+      }
+    },
+    {
+      "index": 25,
+      "row": 4,
+      "col": 1,
+      "x": 275,
+      "y": 914,
+      "w": 176,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 210
+      },
+      "pivot": {
+        "x": 88,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 144
+      }
+    },
+    {
+      "index": 26,
+      "row": 4,
+      "col": 2,
+      "x": 499,
+      "y": 914,
+      "w": 177,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 27,
+      "row": 4,
+      "col": 3,
+      "x": 724,
+      "y": 914,
+      "w": 177,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 28,
+      "row": 4,
+      "col": 4,
+      "x": 950,
+      "y": 914,
+      "w": 176,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 210
+      },
+      "pivot": {
+        "x": 88,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 144
+      }
+    },
+    {
+      "index": 29,
+      "row": 4,
+      "col": 5,
+      "x": 1175,
+      "y": 914,
+      "w": 176,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 210
+      },
+      "pivot": {
+        "x": 88,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 144
+      }
+    }
+  ],
+  "animations": {
+    "dormant": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "ignition": {
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "active": {
+      "frames": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "fps": 12,
+      "loop": true
+    }
+  },
+  "note": "Use per-frame crop, constant scale and base pivot. lightAnchor points approximately to the flame in local source coordinates."
+},img=new Image();img.src=m.file;
+const canvas=document.querySelector('#canvas'),c=canvas.getContext('2d'),button=document.querySelector('#activate'),counter=document.querySelector('#counter'),reset=document.querySelector('#reset');
+let states,ambient,last=performance.now();function restart(){states=Array.from({length:3},()=>({on:false,time:0}));ambient=.25;button.disabled=false;counter.textContent='0 / 3'}restart();reset.onclick=restart;
+button.onclick=()=>{const n=states.find(s=>!s.on);if(!n)return;n.on=true;n.time=0;const lit=states.filter(s=>s.on).length;counter.textContent=lit+' / 3';button.disabled=lit===3};
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;let count=states.filter(s=>s.on).length;ambient+=(.25+.6*count/3-ambient)*Math.min(1,dt*2);const W=canvas.width,H=canvas.height;
+const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgb('+Math.round(19+ambient*68)+','+Math.round(22+ambient*44)+','+Math.round(51+ambient*27)+')');g.addColorStop(1,'#151326');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#242239';c.fillRect(0,335,W,85);c.strokeStyle='#51466b';c.beginPath();c.moveTo(0,335);c.lineTo(W,335);c.stroke();
+states.forEach((state,i)=>{state.time+=dt;const x=170+i*290,y=335,s=1.05,activeTime=state.time-1,ani=state.on?(state.time<1?m.animations.ignition:m.animations.active):m.animations.dormant,idx=ani.loop?Math.floor(Math.max(0,state.on?activeTime:state.time)*ani.fps)%ani.frames.length:Math.min(ani.frames.length-1,Math.floor(state.time*ani.fps)),f=m.frames[ani.frames[idx]],lx=x+(f.lightAnchor.x-f.pivot.x)*s,ly=y+(f.lightAnchor.y-f.pivot.y)*s;
+if(state.on){const strength=Math.min(1,state.time)*(.91+.09*Math.sin(now*.006+i)),radius=130+40*strength;const glow=c.createRadialGradient(lx,ly,0,lx,ly,radius);glow.addColorStop(0,'rgba(255,205,100,'+.41*strength+')');glow.addColorStop(1,'rgba(255,180,60,0)');c.fillStyle=glow;c.fillRect(lx-radius,ly-radius,radius*2,radius*2);if(state.time<1){c.strokeStyle='rgba(255,210,120,'+(.35*(1-state.time))+')';c.lineWidth=2;c.beginPath();c.arc(lx,ly,state.time*160,0,Math.PI*2);c.stroke()}}
+if(img.complete&&img.naturalWidth)c.drawImage(img,f.x,f.y,f.w,f.h,x-f.pivot.x*s,y-f.pivot.y*s,f.w*s,f.h*s);c.fillStyle=state.on?'#ffcf74':'#b0a7c7';c.font='15px system-ui';c.textAlign='center';c.fillText(state.on?(state.time<1?'RISVEGLIO':'ATTIVO'):'DORMIENTE',x,371)});
+c.textAlign='left';c.fillStyle='#eee0c5';c.font='13px monospace';c.fillText('LUCE AMBIENTALE '+Math.round(ambient*100)+'%',20,28);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script></body></html>

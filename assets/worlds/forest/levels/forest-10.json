@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-10",
+  "worldId": "forest",
+  "name": "Il Guardiano della Foresta",
+  "worldName": "Foresta dei Sussurri",
+  "world": { "width": 960, "height": 540, "viewport": { "width": 960, "height": 540 }, "fallResetY": 580 },
+  "spawn": { "x": 85, "y": 435, "anchor": "feet", "supportId": "g01" },
+  "startingEnergy": 50,
+  "backgroundManifest": "assets/worlds/forest/backgrounds/parallax.json",
+  "boss": { "id": "forest-guardian", "required": true, "sanctuaryId": "guardian-heart", "phaseHP": [3,4,5], "x": 735, "feetY": 435 },
+  "sections": [{ "id":"guardian-arena", "title":"L'albero millenario", "fromX":0, "toX":960, "objective":"Evita i proiettili, colpisci il cuore esposto, libera il Guardiano, accendi la fiammella e attraversa il portale." }],
+  "platforms": [
+    { "id":"g01", "type":"solid", "x":0, "y":435, "width":960, "height":105, "render":{"assetIds":["ground_mid_01","ground_mid_02"]} },
+    { "id":"p01", "type":"oneWay", "x":245, "y":368, "width":145, "height":18, "render":{"assetId":"root_broad"} },
+    { "id":"p02", "type":"oneWay", "x":470, "y":360, "width":155, "height":18, "render":{"assetId":"stone_wide"} }
+  ],
+  "flames": [{"id":"guardian-heart","x":740,"y":435,"anchor":"base","supportId":"g01","checkpoint":{"x":715,"y":435}}],
+  "exit": {"x":865,"y":435,"scale":0.74,"supportId":"g01"},
+  "enemies": [],
+  "pickups": [
+    {"id":"guardian-light-01","x":185,"y":407,"value":50,"type":"cristallo"},
+    {"id":"guardian-light-02","x":325,"y":407,"value":50,"type":"cristallo"},
+    {"id":"guardian-light-03","x":430,"y":407,"value":25,"type":"nucleo"},
+    {"id":"guardian-light-04","x":543,"y":333,"value":50,"type":"cristallo"},
+    {"id":"guardian-light-05","x":595,"y":407,"value":25,"type":"nucleo"}
+  ],
+  "interactives": [],
+  "decorations": [
+    {"id":"deco-f10-01","type":"fern","x":26,"y":435,"phaseOffset":0.1},
+    {"id":"deco-f10-02","type":"fungi","x":112,"y":435,"phaseOffset":0.3},
+    {"id":"deco-f10-03","type":"flower","x":211,"y":435,"phaseOffset":0.5},
+    {"id":"deco-f10-04","type":"flower","x":260,"y":368,"phaseOffset":0.6},
+    {"id":"deco-f10-05","type":"fern","x":375,"y":368,"phaseOffset":0.8},
+    {"id":"deco-f10-06","type":"fungi","x":395,"y":435,"phaseOffset":1.0},
+    {"id":"deco-f10-07","type":"flower","x":452,"y":435,"phaseOffset":1.2},
+    {"id":"deco-f10-08","type":"fern","x":485,"y":360,"phaseOffset":1.4},
+    {"id":"deco-f10-09","type":"flower","x":609,"y":360,"phaseOffset":1.6},
+    {"id":"deco-f10-10","type":"lightvine","x":802,"y":435,"phaseOffset":2.1},
+    {"id":"deco-f10-11","type":"fungi","x":950,"y":435,"phaseOffset":2.4}
+  ]
+}

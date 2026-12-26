@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-memory-03",
+  "kind": "interlude",
+  "worldId": "forest",
+  "afterScheme": "forest-03",
+  "plannedNextScheme": "forest-04",
+  "language": "it",
+  "title": "L'orizzonte spento",
+  "logicalViewport": {
+    "width": 960,
+    "height": 540
+  },
+  "autoplay": true,
+  "skippable": true,
+  "repeatPolicy": "first-completion-then-replay",
+  "durationSeconds": 16,
+  "audio": {
+    "behavior": "reuse-existing-intro-audio",
+    "voice": false
+  },
+  "hero": {
+    "lightLevel": 1,
+    "heightFraction": 0.135,
+    "animation": "idle",
+    "anchor": {
+      "x": 0.26,
+      "y": 0.685
+    }
+  },
+  "presentation": {
+    "ariaLabel": "Ricordo della foresta: L'orizzonte spento",
+    "label": "Emberfall · L'orizzonte spento",
+    "skipLabel": "Salta ricordo"
+  },
+  "scenes": [
+    {
+      "id": "above-the-canopy",
+      "duration": 7.5,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-03/darkened-horizon.png",
+      "caption": "Dall'alto, Ember vide quanto fosse grande il silenzio.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "zoom": [
+        1.01,
+        1.05
+      ],
+      "motes": "awakening",
+      "heroVisible": true,
+      "heroFadeInSeconds": 1.6
+    },
+    {
+      "id": "silent-stars",
+      "duration": 8.5,
+      "image": "assets/worlds/forest/story/interludes/forest-memory-03/darkened-horizon.png",
+      "caption": "Oltre le chiome, anche le stelle sembravano essersi spente.",
+      "focus": {
+        "x": 0.58,
+        "y": 0.56
+      },
+      "zoom": [
+        1.05,
+        1.075
+      ],
+      "motes": "gold",
+      "heroVisible": true,
+      "heroFadeInSeconds": 0
+    }
+  ]
+}

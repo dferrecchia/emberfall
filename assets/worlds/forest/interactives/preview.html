@@ -1,0 +1,1653 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMBERFALL — Interattivi della Foresta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101322;color:#edf0e7;font:15px system-ui,sans-serif;padding:clamp(14px,4vw,36px)}main{max-width:1160px;margin:auto}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:0}p{color:#acb6c7;line-height:1.55}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}.card{border:1px solid #3c4656;border-radius:13px;background:#1a2030;overflow:hidden}.card header{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}h2{font-size:17px;margin:0}.stage{position:relative;background:radial-gradient(ellipse at 50% 70%,#2b4248,#17182c 75%);aspect-ratio:16/10;overflow:hidden}canvas{width:100%;height:100%;display:block}.tag{position:absolute;top:9px;left:10px;font-size:12px;border-radius:6px;color:#ffe1a0;background:#111626c4;padding:5px 8px;pointer-events:none}.body{padding:14px 16px}.desc{font-size:13px;color:#b1bbce;line-height:1.45;min-height:40px;margin-bottom:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select{font:inherit;background:#25323d;color:#eef3e4;border:1px solid #526c68;border-radius:7px;cursor:pointer;padding:8px 12px}button:hover,select:hover{background:#365048}button.primary{background:#745b31;border-color:#deb56d;color:#ffe9bb}progress{width:100%;height:7px;accent-color:#dcb968;margin:8px 0;display:block}.meta{font-size:12px;color:#98acbd}input[type=checkbox]{accent-color:#ddb874}label{color:#c6d1de;font-size:14px}.note{font-size:13px;color:#a7b3c5}
+</style></head>
+<body><main>
+<h1>EMBERFALL — Interattivi della Foresta</h1><p>Quattro elementi animati originali, con stati di riposo, anticipazione, transizione e finale.</p>
+<div class="toolbar"><button id="all" class="primary">Riproduci tutti</button><button id="reset">Ripristina tutti</button><label><input id="debug" type="checkbox"> Mostra collisioni indicative</label></div>
+<div class="grid" id="grid"></div>
+<p class="note">Anteprima autonoma. I riquadri verdi/rossi/azzurri mostrano soltanto le stime del manifest, non le collisioni definitive del gioco. Le superfici reali dipendono dalla fisica dell'engine.</p>
+</main><script src="interactive-animator.js"></script><script>
+const manifest={
+  "schemaVersion": 1,
+  "worldId": "forest",
+  "worldName": "Foresta dei Sussurri",
+  "frameCount": 64,
+  "units": "source pixels relative to pivot; duration in seconds",
+  "notes": [
+    "Use the measured rect and pivot for every frame; no stretching or fixed destination rectangle.",
+    "Collision dimensions, scale, duration and damage are suggested starting values, not verified in the final game.",
+    "The state machines and damage/energy authority belong to the existing game engine, not the sprite renderer."
+  ],
+  "assets": {
+    "fragile-bridge": {
+      "file": "fragile-bridge.png",
+      "width": 1261,
+      "height": 1247,
+      "label": "Ponte di corteccia fragile",
+      "worldScale": 0.7,
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            8,
+            100,
+            301,
+            137
+          ],
+          "pivot": {
+            "x": 150,
+            "y": 46
+          },
+          "nominalCell": [
+            0,
+            0,
+            315,
+            311
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            323,
+            100,
+            301,
+            137
+          ],
+          "pivot": {
+            "x": 150,
+            "y": 46
+          },
+          "nominalCell": [
+            315,
+            0,
+            315,
+            311
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            639,
+            100,
+            301,
+            137
+          ],
+          "pivot": {
+            "x": 149,
+            "y": 46
+          },
+          "nominalCell": [
+            630,
+            0,
+            315,
+            311
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            954,
+            100,
+            301,
+            137
+          ],
+          "pivot": {
+            "x": 149,
+            "y": 46
+          },
+          "nominalCell": [
+            945,
+            0,
+            316,
+            311
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            8,
+            413,
+            301,
+            137
+          ],
+          "pivot": {
+            "x": 150,
+            "y": 44
+          },
+          "nominalCell": [
+            0,
+            311,
+            315,
+            312
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            323,
+            413,
+            301,
+            137
+          ],
+          "pivot": {
+            "x": 150,
+            "y": 44
+          },
+          "nominalCell": [
+            315,
+            311,
+            315,
+            312
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            639,
+            413,
+            301,
+            137
+          ],
+          "pivot": {
+            "x": 149,
+            "y": 44
+          },
+          "nominalCell": [
+            630,
+            311,
+            315,
+            312
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            954,
+            413,
+            301,
+            137
+          ],
+          "pivot": {
+            "x": 149,
+            "y": 44
+          },
+          "nominalCell": [
+            945,
+            311,
+            316,
+            312
+          ]
+        },
+        {
+          "index": 8,
+          "rect": [
+            8,
+            726,
+            301,
+            138
+          ],
+          "pivot": {
+            "x": 150,
+            "y": 43
+          },
+          "nominalCell": [
+            0,
+            623,
+            315,
+            312
+          ]
+        },
+        {
+          "index": 9,
+          "rect": [
+            323,
+            726,
+            301,
+            138
+          ],
+          "pivot": {
+            "x": 150,
+            "y": 43
+          },
+          "nominalCell": [
+            315,
+            623,
+            315,
+            312
+          ]
+        },
+        {
+          "index": 10,
+          "rect": [
+            639,
+            727,
+            301,
+            159
+          ],
+          "pivot": {
+            "x": 149,
+            "y": 42
+          },
+          "nominalCell": [
+            630,
+            623,
+            315,
+            312
+          ]
+        },
+        {
+          "index": 11,
+          "rect": [
+            954,
+            726,
+            301,
+            170
+          ],
+          "pivot": {
+            "x": 149,
+            "y": 43
+          },
+          "nominalCell": [
+            945,
+            623,
+            316,
+            312
+          ]
+        },
+        {
+          "index": 12,
+          "rect": [
+            8,
+            1041,
+            301,
+            172
+          ],
+          "pivot": {
+            "x": 150,
+            "y": 40
+          },
+          "nominalCell": [
+            0,
+            935,
+            315,
+            312
+          ]
+        },
+        {
+          "index": 13,
+          "rect": [
+            323,
+            1042,
+            301,
+            173
+          ],
+          "pivot": {
+            "x": 150,
+            "y": 39
+          },
+          "nominalCell": [
+            315,
+            935,
+            315,
+            312
+          ]
+        },
+        {
+          "index": 14,
+          "rect": [
+            639,
+            1042,
+            301,
+            136
+          ],
+          "pivot": {
+            "x": 149,
+            "y": 39
+          },
+          "nominalCell": [
+            630,
+            935,
+            315,
+            312
+          ]
+        },
+        {
+          "index": 15,
+          "rect": [
+            954,
+            1042,
+            301,
+            136
+          ],
+          "pivot": {
+            "x": 149,
+            "y": 39
+          },
+          "nominalCell": [
+            945,
+            935,
+            316,
+            312
+          ]
+        }
+      ],
+      "animations": {
+        "intact": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duration": 0.8,
+          "loop": true
+        },
+        "warning": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "duration": 0.72,
+          "loop": false
+        },
+        "collapse": {
+          "frames": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "duration": 0.64,
+          "loop": false
+        },
+        "broken": {
+          "frames": [
+            15
+          ],
+          "duration": 1,
+          "loop": true
+        }
+      },
+      "preview": [
+        {
+          "state": "intact",
+          "time": 1
+        },
+        {
+          "state": "warning"
+        },
+        {
+          "state": "collapse"
+        },
+        {
+          "state": "broken",
+          "time": 1.6
+        }
+      ],
+      "behavior": {
+        "kind": "one-way-platform",
+        "trigger": "playerLandingFromAbove",
+        "warningSeconds": 0.72,
+        "collapseSeconds": 0.64,
+        "disableCenterOnFrame": 9,
+        "reset": "levelOrCheckpointPolicy",
+        "centralSupport": {
+          "x": -103,
+          "y": 0,
+          "w": 206,
+          "h": 12
+        },
+        "endSupports": "existing level terrain; do not generate invisible supports across the gap",
+        "note": "Trigger once; central support stays active through warning and frame 8, disable on first gap frame 9. Use existing terrain for safe ends. Broken does not regenerate underneath the player."
+      }
+    },
+    "shadow-spikes": {
+      "file": "shadow-spikes.png",
+      "width": 1254,
+      "height": 1254,
+      "label": "Spine d’ombra retrattili",
+      "worldScale": 0.48,
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            15,
+            157,
+            284,
+            133
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 123
+          },
+          "nominalCell": [
+            0,
+            0,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            328,
+            157,
+            284,
+            133
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 123
+          },
+          "nominalCell": [
+            313,
+            0,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            642,
+            157,
+            284,
+            132
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 123
+          },
+          "nominalCell": [
+            627,
+            0,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            955,
+            157,
+            285,
+            133
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 123
+          },
+          "nominalCell": [
+            940,
+            0,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            15,
+            471,
+            284,
+            132
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 122
+          },
+          "nominalCell": [
+            0,
+            313,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            328,
+            471,
+            285,
+            132
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 122
+          },
+          "nominalCell": [
+            313,
+            313,
+            314,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            642,
+            471,
+            284,
+            132
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 122
+          },
+          "nominalCell": [
+            627,
+            313,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            956,
+            471,
+            283,
+            132
+          ],
+          "pivot": {
+            "x": 141,
+            "y": 122
+          },
+          "nominalCell": [
+            940,
+            313,
+            314,
+            314
+          ]
+        },
+        {
+          "index": 8,
+          "rect": [
+            15,
+            765,
+            284,
+            151
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 142
+          },
+          "nominalCell": [
+            0,
+            627,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 9,
+          "rect": [
+            328,
+            742,
+            284,
+            174
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 165
+          },
+          "nominalCell": [
+            313,
+            627,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 10,
+          "rect": [
+            642,
+            716,
+            284,
+            200
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 191
+          },
+          "nominalCell": [
+            627,
+            627,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 11,
+          "rect": [
+            955,
+            679,
+            285,
+            237
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 228
+          },
+          "nominalCell": [
+            940,
+            627,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 12,
+          "rect": [
+            15,
+            993,
+            284,
+            237
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 227
+          },
+          "nominalCell": [
+            0,
+            940,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 13,
+          "rect": [
+            328,
+            993,
+            285,
+            237
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 227
+          },
+          "nominalCell": [
+            313,
+            940,
+            314,
+            314
+          ]
+        },
+        {
+          "index": 14,
+          "rect": [
+            642,
+            993,
+            284,
+            237
+          ],
+          "pivot": {
+            "x": 142,
+            "y": 227
+          },
+          "nominalCell": [
+            627,
+            940,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 15,
+          "rect": [
+            956,
+            993,
+            283,
+            237
+          ],
+          "pivot": {
+            "x": 141,
+            "y": 227
+          },
+          "nominalCell": [
+            940,
+            940,
+            314,
+            314
+          ]
+        }
+      ],
+      "animations": {
+        "retracted": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duration": 1.2,
+          "loop": true
+        },
+        "warning": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "duration": 0.72,
+          "loop": false
+        },
+        "emerge": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "duration": 0.32,
+          "loop": false
+        },
+        "extended": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "duration": 0.48,
+          "loop": true
+        },
+        "retract": {
+          "frames": [
+            11,
+            10,
+            9,
+            8,
+            7
+          ],
+          "duration": 0.4,
+          "loop": false
+        }
+      },
+      "preview": [
+        {
+          "state": "retracted",
+          "time": 1.2
+        },
+        {
+          "state": "warning"
+        },
+        {
+          "state": "emerge"
+        },
+        {
+          "state": "extended",
+          "time": 1.15
+        },
+        {
+          "state": "retract"
+        }
+      ],
+      "behavior": {
+        "kind": "periodic-hazard",
+        "cycle": {
+          "retracted": 1.2,
+          "warning": 0.72,
+          "emerge": 0.32,
+          "extended": 1.15,
+          "retract": 0.4
+        },
+        "proposedEnergyDamage": 15,
+        "base": {
+          "x": -100,
+          "y": -114,
+          "w": 200,
+          "h": 114
+        },
+        "spikeCentersX": [
+          -59,
+          0,
+          60
+        ],
+        "spikeWidth": 24,
+        "spikeSocketY": -114,
+        "visibleHeightByFrame": {
+          "8": 19,
+          "9": 42,
+          "10": 68,
+          "11": 105,
+          "12": 104,
+          "13": 104,
+          "14": 104,
+          "15": 104
+        },
+        "tipInset": 6,
+        "note": "Hazards are separate colliders. No damage while retracted or warning. During emerge/retract derive height from visible frame or a matching continuous extension curve; keep collider inside art. Use existing hurt/invulnerability pipeline; default damage is a proposal."
+      }
+    },
+    "light-sigil": {
+      "file": "light-sigil.png",
+      "width": 1254,
+      "height": 1254,
+      "label": "Sigillo di luce",
+      "worldScale": 0.42,
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            29,
+            50,
+            256,
+            250
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 241
+          },
+          "nominalCell": [
+            0,
+            0,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            343,
+            50,
+            256,
+            250
+          ],
+          "pivot": {
+            "x": 127,
+            "y": 241
+          },
+          "nominalCell": [
+            313,
+            0,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            656,
+            50,
+            256,
+            250
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 241
+          },
+          "nominalCell": [
+            627,
+            0,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            970,
+            50,
+            256,
+            250
+          ],
+          "pivot": {
+            "x": 127,
+            "y": 241
+          },
+          "nominalCell": [
+            940,
+            0,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            29,
+            363,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 241
+          },
+          "nominalCell": [
+            0,
+            313,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            342,
+            363,
+            257,
+            251
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 241
+          },
+          "nominalCell": [
+            313,
+            313,
+            314,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            656,
+            363,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 241
+          },
+          "nominalCell": [
+            627,
+            313,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            970,
+            363,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 127,
+            "y": 241
+          },
+          "nominalCell": [
+            940,
+            313,
+            314,
+            314
+          ]
+        },
+        {
+          "index": 8,
+          "rect": [
+            29,
+            676,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 242
+          },
+          "nominalCell": [
+            0,
+            627,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 9,
+          "rect": [
+            343,
+            676,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 127,
+            "y": 242
+          },
+          "nominalCell": [
+            313,
+            627,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 10,
+          "rect": [
+            656,
+            676,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 242
+          },
+          "nominalCell": [
+            627,
+            627,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 11,
+          "rect": [
+            970,
+            676,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 127,
+            "y": 242
+          },
+          "nominalCell": [
+            940,
+            627,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 12,
+          "rect": [
+            29,
+            990,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 241
+          },
+          "nominalCell": [
+            0,
+            940,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 13,
+          "rect": [
+            342,
+            990,
+            257,
+            251
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 241
+          },
+          "nominalCell": [
+            313,
+            940,
+            314,
+            314
+          ]
+        },
+        {
+          "index": 14,
+          "rect": [
+            656,
+            990,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 128,
+            "y": 241
+          },
+          "nominalCell": [
+            627,
+            940,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 15,
+          "rect": [
+            970,
+            990,
+            256,
+            251
+          ],
+          "pivot": {
+            "x": 127,
+            "y": 241
+          },
+          "nominalCell": [
+            940,
+            940,
+            314,
+            314
+          ]
+        }
+      ],
+      "animations": {
+        "inactive": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duration": 1,
+          "loop": true
+        },
+        "activate": {
+          "frames": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "duration": 0.64,
+          "loop": false
+        },
+        "active": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "duration": 0.72,
+          "loop": true
+        }
+      },
+      "preview": [
+        {
+          "state": "inactive",
+          "time": 1.2
+        },
+        {
+          "state": "activate"
+        },
+        {
+          "state": "active",
+          "time": 1.7
+        }
+      ],
+      "behavior": {
+        "kind": "beam-switch",
+        "activation": "confirmedBeamIntersection",
+        "target": {
+          "type": "ellipse",
+          "cx": 3,
+          "cy": -148,
+          "rx": 62,
+          "ry": 58
+        },
+        "link": "gateId or gateIds from level instance",
+        "persistent": true,
+        "additionalEnergyCost": 0,
+        "note": "Activate exactly once when a real beam intersects the disc, with line-of-sight and engine rules. No extra cost. Signal linked gate opening on confirmed activation; never count as a sanctuary."
+      }
+    },
+    "root-gate": {
+      "file": "root-gate.png",
+      "width": 1254,
+      "height": 1254,
+      "label": "Varco di radici",
+      "worldScale": 0.68,
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            55,
+            1,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 102,
+            "y": 296
+          },
+          "nominalCell": [
+            0,
+            0,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 1,
+          "rect": [
+            369,
+            1,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 101,
+            "y": 296
+          },
+          "nominalCell": [
+            313,
+            0,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 2,
+          "rect": [
+            682,
+            1,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 102,
+            "y": 296
+          },
+          "nominalCell": [
+            627,
+            0,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 3,
+          "rect": [
+            996,
+            1,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 101,
+            "y": 296
+          },
+          "nominalCell": [
+            940,
+            0,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 4,
+          "rect": [
+            55,
+            314,
+            207,
+            306
+          ],
+          "pivot": {
+            "x": 102,
+            "y": 296
+          },
+          "nominalCell": [
+            0,
+            313,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 5,
+          "rect": [
+            369,
+            314,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 101,
+            "y": 296
+          },
+          "nominalCell": [
+            313,
+            313,
+            314,
+            314
+          ]
+        },
+        {
+          "index": 6,
+          "rect": [
+            682,
+            314,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 102,
+            "y": 296
+          },
+          "nominalCell": [
+            627,
+            313,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 7,
+          "rect": [
+            996,
+            314,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 101,
+            "y": 296
+          },
+          "nominalCell": [
+            940,
+            313,
+            314,
+            314
+          ]
+        },
+        {
+          "index": 8,
+          "rect": [
+            55,
+            627,
+            207,
+            307
+          ],
+          "pivot": {
+            "x": 102,
+            "y": 297
+          },
+          "nominalCell": [
+            0,
+            627,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 9,
+          "rect": [
+            369,
+            628,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 101,
+            "y": 296
+          },
+          "nominalCell": [
+            313,
+            627,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 10,
+          "rect": [
+            682,
+            627,
+            206,
+            307
+          ],
+          "pivot": {
+            "x": 102,
+            "y": 297
+          },
+          "nominalCell": [
+            627,
+            627,
+            313,
+            313
+          ]
+        },
+        {
+          "index": 11,
+          "rect": [
+            996,
+            628,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 101,
+            "y": 296
+          },
+          "nominalCell": [
+            940,
+            627,
+            314,
+            313
+          ]
+        },
+        {
+          "index": 12,
+          "rect": [
+            55,
+            941,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 102,
+            "y": 296
+          },
+          "nominalCell": [
+            0,
+            940,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 13,
+          "rect": [
+            369,
+            941,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 101,
+            "y": 296
+          },
+          "nominalCell": [
+            313,
+            940,
+            314,
+            314
+          ]
+        },
+        {
+          "index": 14,
+          "rect": [
+            682,
+            941,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 102,
+            "y": 296
+          },
+          "nominalCell": [
+            627,
+            940,
+            313,
+            314
+          ]
+        },
+        {
+          "index": 15,
+          "rect": [
+            996,
+            941,
+            206,
+            306
+          ],
+          "pivot": {
+            "x": 101,
+            "y": 296
+          },
+          "nominalCell": [
+            940,
+            940,
+            314,
+            314
+          ]
+        }
+      ],
+      "animations": {
+        "closed": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "duration": 1,
+          "loop": true
+        },
+        "opening": {
+          "frames": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "duration": 0.8,
+          "loop": false
+        },
+        "open": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "duration": 0.8,
+          "loop": true
+        }
+      },
+      "preview": [
+        {
+          "state": "closed",
+          "time": 1.2
+        },
+        {
+          "state": "opening"
+        },
+        {
+          "state": "open",
+          "time": 1.7
+        }
+      ],
+      "behavior": {
+        "kind": "linked-gate",
+        "activation": "linkedSigilActivated",
+        "unlockOnFrame": 11,
+        "persistent": true,
+        "closedBlock": {
+          "x": -62,
+          "y": -219,
+          "w": 124,
+          "h": 151
+        },
+        "openGapApprox": {
+          "x": -63,
+          "y": -180,
+          "w": 126,
+          "h": 87
+        },
+        "note": "Remove central blocking collider only at frame 11 when the opening is visibly clear. Always validate final passage against actual Ember hitbox/scale; adjust world scale and terrain placement as needed. Persistent open until level/checkpoint policy resets. Do not close around Ember."
+      }
+    }
+  },
+  "reuseExisting": [
+    {
+      "id": "mobile_wood",
+      "source": "forest tileset",
+      "behavior": "moving platform; smooth route with rider transport"
+    },
+    {
+      "id": "leaf_platform",
+      "source": "forest tileset",
+      "behavior": "moving or oscillating platform as existing rules allow"
+    },
+    {
+      "id": "elastic mushroom",
+      "source": "forest vegetation",
+      "behavior": "one-way landing, single bounce"
+    },
+    {
+      "id": "light-sensitive plant",
+      "source": "forest vegetation",
+      "behavior": "opens surface when condition met"
+    },
+    {
+      "id": "shadow bramble",
+      "source": "forest vegetation",
+      "behavior": "existing hazard"
+    }
+  ]
+};
+const descriptions={
+ "fragile-bridge":"Si incrina dopo un atterraggio, quindi crolla. Il supporto centrale sparisce quando compare la prima apertura.",
+ "shadow-spikes":"Il cristallo viola anticipa la comparsa delle spine. Il danno è possibile solo durante l'emersione e il rientro visibili.",
+ "light-sigil":"Un raggio colpisce il disco e lo illumina; il sigillo invia un evento al varco associato.",
+ "root-gate":"Le radici si ritraggono verso gli ancoraggi. Il blocco fisico sparisce soltanto quando il passaggio è sufficientemente aperto."
+};
+const labels={intact:"Intatto",warning:"Preavviso",collapse:"Crollo",broken:"Crollato",retracted:"Ritratte",emerge:"Emersione",extended:"Estese",retract:"Rientro",inactive:"Inattivo",activate:"Attivazione",active:"Attivo",closed:"Chiuso",opening:"Apertura",open:"Aperto"};
+const grid=document.getElementById("grid"),debug=document.getElementById("debug"),items=[];
+const W=440,H=275;
+function stateDuration(item,step){const a=item.asset.animations[step.state];return step.time??a.duration}
+for(const [id,asset] of Object.entries(manifest.assets)){
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML='<header><h2></h2><span class="meta">16 frame</span></header><div class="stage"><canvas></canvas><span class="tag"></span></div><div class="body"><div class="desc"></div><div class="row"><button class="primary play">Avvia</button><button class="reset">Reset</button><select aria-label="Seleziona stato"></select></div><progress max="1" value="0"></progress><span class="meta frame"></span></div>';
+  card.querySelector("h2").textContent=asset.label;card.querySelector(".desc").textContent=descriptions[id];
+  grid.appendChild(card);const canvas=card.querySelector("canvas"),ctx=canvas.getContext("2d"),img=new Image();img.src=asset.file;
+  const item={id,asset,canvas,ctx,img,card,tag:card.querySelector(".tag"),progress:card.querySelector("progress"),frameLabel:card.querySelector(".frame"),select:card.querySelector("select"),running:false,step:0,elapsed:0,state:asset.preview[0].state};
+  for(const s of Object.keys(asset.animations)){const opt=document.createElement("option");opt.value=s;opt.textContent=labels[s]??s;item.select.appendChild(opt)}
+  card.querySelector(".play").onclick=()=>play(item);card.querySelector(".reset").onclick=()=>reset(item);item.select.onchange=()=>{item.running=false;item.state=item.select.value;item.elapsed=0};items.push(item);
+}
+function play(i){i.running=true;i.step=0;i.elapsed=0;i.state=i.asset.preview[0].state;i.select.value=i.state}
+function reset(i){i.running=false;i.step=0;i.elapsed=0;i.state=i.asset.preview[0].state;i.select.value=i.state}
+document.getElementById("all").onclick=()=>items.forEach(play);document.getElementById("reset").onclick=()=>items.forEach(reset);
+function resize(){for(const i of items){const r=i.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);i.canvas.width=Math.max(1,Math.round(r.width*dpr));i.canvas.height=Math.max(1,Math.round(r.height*dpr));i.ctx.setTransform(i.canvas.width/W,0,0,i.canvas.height/H,0,0)}}
+addEventListener("resize",resize);resize();
+function tick(i,dt){
+  i.elapsed+=dt;
+  if(i.running){let step=i.asset.preview[i.step],duration=stateDuration(i,step);while(i.elapsed>=duration){if(i.step===i.asset.preview.length-1){i.running=false;i.elapsed=0;break}i.elapsed-=duration;i.step++;step=i.asset.preview[i.step];i.state=step.state;i.select.value=i.state;duration=stateDuration(i,step)}}
+  const ctx=i.ctx,x=W/2,y=i.id==="fragile-bridge"?132:228,scale=i.id==="fragile-bridge"?.91:i.id==="root-gate"?.72:.80;
+  ctx.clearRect(0,0,W,H);ctx.strokeStyle="#6a8b7b35";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(20,y);ctx.lineTo(W-20,y);ctx.stroke();
+  const s=EmberInteractiveAnimator.draw(ctx,i.img,i.asset,i.state,i.elapsed,x,y,scale);
+  if(debug.checked){for(const b of EmberInteractiveAnimator.debugShapes(i.asset,i.state,s.index)){const c=b.kind==="hazard"?"#f07c90":b.kind==="target"?"#80dbe7":"#99dfad";ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.strokeStyle=c;ctx.fillStyle=c+"26";ctx.lineWidth=2/scale;ctx.setLineDash([6/scale,4/scale]);if(b.ellipse){ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,Math.PI*2);ctx.fill();ctx.stroke()}else{ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeRect(b.x,b.y,b.w,b.h)}ctx.restore()}}
+  i.tag.textContent=labels[i.state]??i.state;i.progress.value=s.progress;i.frameLabel.textContent="Fotogramma "+(s.index+1)+"/16 · "+(i.running?"sequenza":"anteprima stato")+(i.img.naturalWidth?"":" · caricamento");
+}
+let last=0;function frame(ms){const dt=last?Math.min(.075,(ms-last)/1000):0;last=ms;for(const i of items)tick(i,dt);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script></body></html>

@@ -1,0 +1,1698 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMBERFALL — Il portale del risveglio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101322;color:#edf0e7;font:15px system-ui,sans-serif;padding:clamp(12px,4vw,36px)}main{max-width:1120px;margin:auto}h1{font-size:clamp(28px,4.5vw,43px);letter-spacing:-.04em;margin:0}p{color:#aab8ca;line-height:1.55}.stage{position:relative;overflow:hidden;border:1px solid #3c4656;border-radius:16px;background:#172439;aspect-ratio:16/9}canvas{display:block;width:100%;height:100%}.status{position:absolute;top:15px;left:15px;background:#111626d9;color:#f2dda7;padding:8px 12px;border-radius:8px;font-size:clamp(10px,1.4vw,15px)}.finish{position:absolute;inset:0;display:grid;place-items:center;background:rgba(13,21,35,.90);color:#eaf3e9;text-align:center;padding:15px;pointer-events:none}.finish[hidden]{display:none}.finish strong{font-size:clamp(20px,4vw,40px);color:#ffe0a2}.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin-top:16px}.control{padding:16px;border:1px solid #3b4658;background:#192133;border-radius:12px}h2{font-size:16px;margin:0 0 12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button{padding:11px 14px;border:1px solid #6c837b;background:#293b3d;color:#eef6e9;cursor:pointer;border-radius:7px;font:inherit}button:hover:not(:disabled){background:#3b5350}button.primary{background:#755b31;border-color:#e4b76b;color:#ffe8b6}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible{outline:2px solid #efcf83;outline-offset:3px}.note,small{font-size:13px;color:#a6b0c1;line-height:1.55}label{color:#c6d1de}
+</style></head>
+<body><main>
+<h1>EMBERFALL — Il portale del risveglio</h1><p>Accendi le tre fiammelle della foresta per vedere il portale risvegliarsi. L'aura dorata indica il checkpoint più recente.</p>
+<div class="stage"><canvas id="canvas"></canvas><div class="status" id="status">0 / 3 fiammelle · portale chiuso</div><div class="finish" id="finish" hidden><div><strong>Foresta risvegliata</strong><p>3 / 3 fiammelle accese<br>Schema completato</p></div></div></div>
+<div class="panel">
+  <section class="control"><h2>Accensione</h2><div class="row"><button id="s0" data-i="0">Fiammella 1</button><button id="s1" data-i="1">Fiammella 2</button><button id="s2" data-i="2">Fiammella 3</button></div><p class="note" id="checkpoint">Nessun checkpoint registrato.</p></section>
+  <section class="control"><h2>Checkpoint</h2><button id="respawn" disabled>Simula ricomparsa</button><p class="note">L'aura riproduce il ritorno di Ember a una posizione sicura, mentre le fiammelle restano accese.</p></section>
+  <section class="control"><h2>Uscita</h2><div class="row"><button class="primary" id="enter" disabled>Simula attraversamento</button><button id="reset">Reset</button></div><label class="note" style="display:block;margin-top:12px"><input type="checkbox" id="debug"> Mostra trigger indicativo</label></section>
+</div><p class="note">Demo solo visiva: i pulsanti simulano gli eventi di gioco. Le tre lanterne sono gli asset originali già prodotti. Lo spawn effettivo, i controlli, il salvataggio e le collisioni sono gestiti dal motore di gioco, non da questo file.</p>
+</main><script src="preview-assets/preview-state.js"></script><script>
+const portal={
+  "schemaVersion": 1,
+  "id": "forest-portal",
+  "file": "forest-portal.png",
+  "width": 1024,
+  "height": 1536,
+  "worldScale": 0.74,
+  "frames": [
+    {
+      "index": 0,
+      "rect": [
+        12,
+        1,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 1,
+      "rect": [
+        269,
+        1,
+        233,
+        247
+      ],
+      "pivot": {
+        "x": 115,
+        "y": 238
+      },
+      "nominalCell": [
+        256,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 2,
+      "rect": [
+        524,
+        1,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        512,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 3,
+      "rect": [
+        780,
+        1,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        768,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 4,
+      "rect": [
+        12,
+        257,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        0,
+        256,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 5,
+      "rect": [
+        269,
+        257,
+        233,
+        247
+      ],
+      "pivot": {
+        "x": 115,
+        "y": 238
+      },
+      "nominalCell": [
+        256,
+        256,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 6,
+      "rect": [
+        524,
+        257,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        512,
+        256,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 7,
+      "rect": [
+        780,
+        257,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        768,
+        256,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 8,
+      "rect": [
+        13,
+        513,
+        233,
+        247
+      ],
+      "pivot": {
+        "x": 115,
+        "y": 238
+      },
+      "nominalCell": [
+        0,
+        512,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 9,
+      "rect": [
+        268,
+        513,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        256,
+        512,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 10,
+      "rect": [
+        525,
+        513,
+        233,
+        247
+      ],
+      "pivot": {
+        "x": 115,
+        "y": 238
+      },
+      "nominalCell": [
+        512,
+        512,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 11,
+      "rect": [
+        780,
+        513,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        768,
+        512,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 12,
+      "rect": [
+        12,
+        769,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        0,
+        768,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 13,
+      "rect": [
+        268,
+        769,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        256,
+        768,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 14,
+      "rect": [
+        524,
+        769,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        512,
+        768,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 15,
+      "rect": [
+        781,
+        769,
+        233,
+        247
+      ],
+      "pivot": {
+        "x": 115,
+        "y": 238
+      },
+      "nominalCell": [
+        768,
+        768,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 16,
+      "rect": [
+        12,
+        1025,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        0,
+        1024,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 17,
+      "rect": [
+        268,
+        1025,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        256,
+        1024,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 18,
+      "rect": [
+        524,
+        1025,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        512,
+        1024,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 19,
+      "rect": [
+        780,
+        1025,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        768,
+        1024,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 20,
+      "rect": [
+        13,
+        1281,
+        233,
+        247
+      ],
+      "pivot": {
+        "x": 115,
+        "y": 238
+      },
+      "nominalCell": [
+        0,
+        1280,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 21,
+      "rect": [
+        268,
+        1281,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        256,
+        1280,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 22,
+      "rect": [
+        524,
+        1281,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        512,
+        1280,
+        256,
+        256
+      ]
+    },
+    {
+      "index": 23,
+      "rect": [
+        780,
+        1281,
+        234,
+        247
+      ],
+      "pivot": {
+        "x": 116,
+        "y": 238
+      },
+      "nominalCell": [
+        768,
+        1280,
+        256,
+        256
+      ]
+    }
+  ],
+  "animations": {
+    "locked": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "duration": 1.2,
+      "loop": true
+    },
+    "unlocking": {
+      "frames": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "duration": 0.88,
+      "loop": false
+    },
+    "open": {
+      "frames": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "duration": 0.53,
+      "loop": true
+    },
+    "entering": {
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "duration": 0.68,
+      "loop": false
+    }
+  },
+  "worldId": "forest",
+  "scope": "world",
+  "label": "Portale della Foresta dei Sussurri",
+  "frameCount": 24,
+  "entryTrigger": {
+    "type": "non-solid-overlap",
+    "x": -46,
+    "y": -164,
+    "w": 92,
+    "h": 166,
+    "units": "source pixels relative to ground pivot",
+    "activeOnlyIn": "open"
+  },
+  "behavior": {
+    "unlockCondition": "all required sanctuaries lit (authoritative LevelManager)",
+    "entryCondition": "actual player overlap after opening",
+    "additionalEnergyCost": 0,
+    "finishOnce": true,
+    "nextLevel": "only if implemented",
+    "note": "Do not treat as root gate or sigil. Locked portal never completes the level. Animation is visual; level manager owns unlock and completion."
+  }
+},aura={
+  "schemaVersion": 1,
+  "id": "checkpoint-aura",
+  "file": "checkpoint-aura.png",
+  "width": 1254,
+  "height": 1254,
+  "worldScale": 0.4,
+  "frames": [
+    {
+      "index": 0,
+      "rect": [
+        66,
+        212,
+        188,
+        91
+      ],
+      "pivot": {
+        "x": 91,
+        "y": 58
+      },
+      "nominalCell": [
+        0,
+        0,
+        313,
+        313
+      ]
+    },
+    {
+      "index": 1,
+      "rect": [
+        359,
+        202,
+        229,
+        102
+      ],
+      "pivot": {
+        "x": 111,
+        "y": 68
+      },
+      "nominalCell": [
+        313,
+        0,
+        314,
+        313
+      ]
+    },
+    {
+      "index": 2,
+      "rect": [
+        660,
+        193,
+        247,
+        111
+      ],
+      "pivot": {
+        "x": 124,
+        "y": 77
+      },
+      "nominalCell": [
+        627,
+        0,
+        313,
+        313
+      ]
+    },
+    {
+      "index": 3,
+      "rect": [
+        957,
+        182,
+        274,
+        124
+      ],
+      "pivot": {
+        "x": 140,
+        "y": 88
+      },
+      "nominalCell": [
+        940,
+        0,
+        314,
+        313
+      ]
+    },
+    {
+      "index": 4,
+      "rect": [
+        9,
+        442,
+        299,
+        180
+      ],
+      "pivot": {
+        "x": 148,
+        "y": 141
+      },
+      "nominalCell": [
+        0,
+        313,
+        313,
+        314
+      ]
+    },
+    {
+      "index": 5,
+      "rect": [
+        328,
+        446,
+        291,
+        175
+      ],
+      "pivot": {
+        "x": 142,
+        "y": 137
+      },
+      "nominalCell": [
+        313,
+        313,
+        314,
+        314
+      ]
+    },
+    {
+      "index": 6,
+      "rect": [
+        643,
+        459,
+        282,
+        161
+      ],
+      "pivot": {
+        "x": 141,
+        "y": 124
+      },
+      "nominalCell": [
+        627,
+        313,
+        313,
+        314
+      ]
+    },
+    {
+      "index": 7,
+      "rect": [
+        961,
+        466,
+        272,
+        153
+      ],
+      "pivot": {
+        "x": 136,
+        "y": 117
+      },
+      "nominalCell": [
+        940,
+        313,
+        314,
+        314
+      ]
+    },
+    {
+      "index": 8,
+      "rect": [
+        26,
+        810,
+        261,
+        118
+      ],
+      "pivot": {
+        "x": 131,
+        "y": 87
+      },
+      "nominalCell": [
+        0,
+        627,
+        313,
+        313
+      ]
+    },
+    {
+      "index": 9,
+      "rect": [
+        342,
+        803,
+        259,
+        126
+      ],
+      "pivot": {
+        "x": 128,
+        "y": 94
+      },
+      "nominalCell": [
+        313,
+        627,
+        314,
+        313
+      ]
+    },
+    {
+      "index": 10,
+      "rect": [
+        655,
+        801,
+        256,
+        128
+      ],
+      "pivot": {
+        "x": 129,
+        "y": 96
+      },
+      "nominalCell": [
+        627,
+        627,
+        313,
+        313
+      ]
+    },
+    {
+      "index": 11,
+      "rect": [
+        970,
+        818,
+        257,
+        110
+      ],
+      "pivot": {
+        "x": 127,
+        "y": 79
+      },
+      "nominalCell": [
+        940,
+        627,
+        314,
+        313
+      ]
+    },
+    {
+      "index": 12,
+      "rect": [
+        27,
+        1096,
+        259,
+        148
+      ],
+      "pivot": {
+        "x": 130,
+        "y": 114
+      },
+      "nominalCell": [
+        0,
+        940,
+        313,
+        314
+      ]
+    },
+    {
+      "index": 13,
+      "rect": [
+        343,
+        1049,
+        259,
+        196
+      ],
+      "pivot": {
+        "x": 127,
+        "y": 161
+      },
+      "nominalCell": [
+        313,
+        940,
+        314,
+        314
+      ]
+    },
+    {
+      "index": 14,
+      "rect": [
+        652,
+        1008,
+        267,
+        237
+      ],
+      "pivot": {
+        "x": 132,
+        "y": 202
+      },
+      "nominalCell": [
+        627,
+        940,
+        313,
+        314
+      ]
+    },
+    {
+      "index": 15,
+      "rect": [
+        970,
+        1052,
+        258,
+        192
+      ],
+      "pivot": {
+        "x": 127,
+        "y": 158
+      },
+      "nominalCell": [
+        940,
+        940,
+        314,
+        314
+      ]
+    }
+  ],
+  "animations": {
+    "activation": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "duration": 0.68,
+      "loop": false
+    },
+    "active": {
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "duration": 0.64,
+      "loop": true
+    },
+    "respawn": {
+      "frames": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "duration": 0.48,
+      "loop": false
+    }
+  },
+  "scope": "shared",
+  "label": "Aura dell’ultimo checkpoint",
+  "frameCount": 16,
+  "behavior": {
+    "attachTo": "latest safely registered checkpoint; respawn effect at actual validated spawn",
+    "collisions": false,
+    "damage": false,
+    "visualOnly": true,
+    "blend": "lighter or source-over at controlled alpha",
+    "note": "This is an overlay on the existing sanctuary sprites, not a replacement or an extra checkpoint. Older lit sanctuaries remain lit and counted."
+  }
+},sanctuary={
+  "schemaVersion": 1,
+  "file": "sanctuary.png",
+  "width": 1374,
+  "height": 1145,
+  "nominalGrid": {
+    "columns": 6,
+    "rows": 5,
+    "cellWidth": 229,
+    "cellHeight": 229
+  },
+  "recommendedWorldHeight": 88,
+  "recommendedScale": 0.41509433962264153,
+  "frames": [
+    {
+      "index": 0,
+      "row": 0,
+      "col": 0,
+      "x": 49,
+      "y": 0,
+      "w": 177,
+      "h": 230,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 218
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 1,
+      "row": 0,
+      "col": 1,
+      "x": 274,
+      "y": 0,
+      "w": 176,
+      "h": 230,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 152,
+        "h": 212
+      },
+      "pivot": {
+        "x": 88,
+        "y": 218
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 140
+      }
+    },
+    {
+      "index": 2,
+      "row": 0,
+      "col": 2,
+      "x": 499,
+      "y": 0,
+      "w": 177,
+      "h": 230,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 218
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 3,
+      "row": 0,
+      "col": 3,
+      "x": 724,
+      "y": 0,
+      "w": 177,
+      "h": 230,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 218
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 4,
+      "row": 0,
+      "col": 4,
+      "x": 949,
+      "y": 0,
+      "w": 177,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 213
+      },
+      "pivot": {
+        "x": 89,
+        "y": 219
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 5,
+      "row": 0,
+      "col": 5,
+      "x": 1174,
+      "y": 0,
+      "w": 177,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 6,
+        "w": 153,
+        "h": 213
+      },
+      "pivot": {
+        "x": 89,
+        "y": 219
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 140
+      }
+    },
+    {
+      "index": 6,
+      "row": 1,
+      "col": 0,
+      "x": 49,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 7,
+      "row": 1,
+      "col": 1,
+      "x": 274,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 8,
+      "row": 1,
+      "col": 2,
+      "x": 498,
+      "y": 225,
+      "w": 178,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 154,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 9,
+      "row": 1,
+      "col": 3,
+      "x": 724,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 10,
+      "row": 1,
+      "col": 4,
+      "x": 949,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 11,
+      "row": 1,
+      "col": 5,
+      "x": 1174,
+      "y": 225,
+      "w": 177,
+      "h": 236,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 212
+      },
+      "pivot": {
+        "x": 89,
+        "y": 224
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 146
+      }
+    },
+    {
+      "index": 12,
+      "row": 2,
+      "col": 0,
+      "x": 49,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 13,
+      "row": 2,
+      "col": 1,
+      "x": 274,
+      "y": 456,
+      "w": 177,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 211
+      },
+      "pivot": {
+        "x": 89,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 145
+      }
+    },
+    {
+      "index": 14,
+      "row": 2,
+      "col": 2,
+      "x": 499,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 15,
+      "row": 2,
+      "col": 3,
+      "x": 724,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 16,
+      "row": 2,
+      "col": 4,
+      "x": 949,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 17,
+      "row": 2,
+      "col": 5,
+      "x": 1174,
+      "y": 456,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 18,
+      "row": 3,
+      "col": 0,
+      "x": 50,
+      "y": 685,
+      "w": 176,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 211
+      },
+      "pivot": {
+        "x": 88,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 145
+      }
+    },
+    {
+      "index": 19,
+      "row": 3,
+      "col": 1,
+      "x": 274,
+      "y": 685,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 20,
+      "row": 3,
+      "col": 2,
+      "x": 499,
+      "y": 685,
+      "w": 177,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 211
+      },
+      "pivot": {
+        "x": 89,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 145
+      }
+    },
+    {
+      "index": 21,
+      "row": 3,
+      "col": 3,
+      "x": 724,
+      "y": 685,
+      "w": 177,
+      "h": 234,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 22,
+      "row": 3,
+      "col": 4,
+      "x": 949,
+      "y": 685,
+      "w": 177,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 211
+      },
+      "pivot": {
+        "x": 89,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 145
+      }
+    },
+    {
+      "index": 23,
+      "row": 3,
+      "col": 5,
+      "x": 1174,
+      "y": 685,
+      "w": 177,
+      "h": 235,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 211
+      },
+      "pivot": {
+        "x": 89,
+        "y": 223
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 145
+      }
+    },
+    {
+      "index": 24,
+      "row": 4,
+      "col": 0,
+      "x": 50,
+      "y": 914,
+      "w": 176,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 210
+      },
+      "pivot": {
+        "x": 88,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 144
+      }
+    },
+    {
+      "index": 25,
+      "row": 4,
+      "col": 1,
+      "x": 275,
+      "y": 914,
+      "w": 176,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 210
+      },
+      "pivot": {
+        "x": 88,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 144
+      }
+    },
+    {
+      "index": 26,
+      "row": 4,
+      "col": 2,
+      "x": 499,
+      "y": 914,
+      "w": 177,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 27,
+      "row": 4,
+      "col": 3,
+      "x": 724,
+      "y": 914,
+      "w": 177,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 153,
+        "h": 210
+      },
+      "pivot": {
+        "x": 89,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 89,
+        "y": 144
+      }
+    },
+    {
+      "index": 28,
+      "row": 4,
+      "col": 4,
+      "x": 950,
+      "y": 914,
+      "w": 176,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 210
+      },
+      "pivot": {
+        "x": 88,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 144
+      }
+    },
+    {
+      "index": 29,
+      "row": 4,
+      "col": 5,
+      "x": 1175,
+      "y": 914,
+      "w": 176,
+      "h": 231,
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 152,
+        "h": 210
+      },
+      "pivot": {
+        "x": 88,
+        "y": 222
+      },
+      "lightAnchor": {
+        "x": 88,
+        "y": 144
+      }
+    }
+  ],
+  "animations": {
+    "dormant": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "ignition": {
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "active": {
+      "frames": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "fps": 12,
+      "loop": true
+    }
+  },
+  "note": "Use per-frame crop, constant scale and base pivot. lightAnchor points approximately to the flame in local source coordinates."
+};
+const demo=new PreviewState(3,{unlock:portal.animations.unlocking.duration,enter:portal.animations.entering.duration,activation:aura.animations.activation.duration,respawn:aura.animations.respawn.duration});
+const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d"),status=document.getElementById("status"),checkpoint=document.getElementById("checkpoint"),enter=document.getElementById("enter"),respawn=document.getElementById("respawn"),finish=document.getElementById("finish"),debug=document.getElementById("debug");
+const W=960,H=540,ground=410,portalX=748,portalScale=1.28,positions=[155,310,465],names={locked:"chiuso",unlocking:"risveglio in corso",open:"aperto",entering:"attraversamento",completed:"completato"};
+const images={};for(const [id,file] of Object.entries({portal:portal.file,aura:"../../../shared/vfx/checkpoint/"+aura.file,sanctuary:"preview-assets/sanctuary.png"})){images[id]=new Image();images[id].src=file}
+function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)}
+addEventListener("resize",resize);resize();
+const buttons=Array.from(document.querySelectorAll("[data-i]"));buttons.forEach(b=>b.onclick=()=>demo.ignite(Number(b.dataset.i)));
+enter.onclick=()=>demo.enter();respawn.onclick=()=>demo.respawn();document.getElementById("reset").onclick=()=>demo.reset();
+function sample(asset,state,time){const a=asset.animations[state],duration=a.duration??a.frames.length/a.fps,p=a.loop?(time%duration)/duration:Math.min(1,time/duration);return asset.frames[a.frames[Math.min(a.frames.length-1,Math.floor(p*a.frames.length))]]}
+function sprite(image,asset,state,time,x,y,scale,blend="source-over",alpha=1){if(!image.naturalWidth)return;const f=sample(asset,state,time),[sx,sy,sw,sh]=f.rect??[f.x,f.y,f.w,f.h];ctx.save();ctx.globalAlpha=alpha;ctx.globalCompositeOperation=blend;ctx.drawImage(image,sx,sy,sw,sh,x-f.pivot.x*scale,y-f.pivot.y*scale,sw*scale,sh*scale);ctx.restore()}
+function glow(x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+let last=0,clock=0,ambient=0;
+function frame(ms){
+  const dt=last?Math.min(.075,(ms-last)/1000):0;last=ms;clock+=dt;demo.tick(dt);ambient+=(demo.count/3-ambient)*(1-Math.exp(-dt*2));
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#15152c");bg.addColorStop(1,"#243c45");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<38;i++){const x=i*123.435%W,y=(i*67.91%H)*.72;ctx.fillStyle="rgba(151,213,197,"+(.08+ambient*.14+.035*Math.sin(clock+i))+")";ctx.fillRect(x,y,1.8,1.8)}
+  ctx.fillStyle="#101e29";ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,ground);for(let x=0;x<=W;x+=16)ctx.lineTo(x,ground+Math.sin(x*.035)*3);ctx.lineTo(W,H);ctx.closePath();ctx.fill();ctx.strokeStyle="#50675c";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,ground);ctx.lineTo(W,ground);ctx.stroke();
+  for(let i=0;i<3;i++){const x=positions[i];if(demo.lit[i])glow(x,ground-68,100,"rgba(255,201,101,.18)");if(demo.latest===i){const active=demo.auraAge>=aura.animations.activation.duration;sprite(images.aura,aura,active?"active":"activation",active?demo.auraAge-aura.animations.activation.duration:demo.auraAge,x,ground,.60,"lighter",.75)}
+    let s="dormant",time=clock;if(demo.lit[i]){s=demo.ages[i]<1?"ignition":"active";time=s==="ignition"?demo.ages[i]:demo.ages[i]-1}sprite(images.sanctuary,sanctuary,s,time,x,ground,.66);
+    ctx.fillStyle=demo.lit[i]?"#f5dfac":"#a5acc3";ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillText(demo.latest===i?"CHECKPOINT":"FIAMMELLA "+(i+1),x,ground+26);
+  }
+  if(demo.respawnAge!==null&&demo.latest>=0){const x=positions[demo.latest]+44;sprite(images.aura,aura,"respawn",demo.respawnAge,x,ground,.53,"lighter",.9);glow(x,ground-20,48,"rgba(155,246,210,.16)")}
+  const pState=demo.portal==="completed"?"open":demo.portal;if(pState!=="locked")glow(portalX,ground-140,165,"rgba(72,218,206,.13)");sprite(images.portal,portal,pState,demo.portalAge,portalX,ground,portalScale);
+  if(debug.checked){const r=portal.entryTrigger;ctx.save();ctx.strokeStyle=demo.portal==="open"?"#a5f2bf":"#ec8e9b";ctx.setLineDash([6,5]);ctx.strokeRect(portalX+r.x*portalScale,ground+r.y*portalScale,r.w*portalScale,r.h*portalScale);ctx.restore()}
+  ctx.fillStyle="#dbe7db";ctx.font="14px system-ui";ctx.textAlign="center";ctx.fillText("PORTALE DI USCITA",portalX,ground+26);
+  status.textContent=demo.count+" / 3 fiammelle · portale "+names[demo.portal];checkpoint.textContent=demo.latest<0?"Nessun checkpoint registrato.":"Ultimo checkpoint: fiammella "+(demo.latest+1);
+  buttons.forEach((b,i)=>{b.disabled=demo.lit[i]||demo.portal==="entering"||demo.portal==="completed";b.textContent=demo.lit[i]?"✓ Fiammella "+(i+1):"Fiammella "+(i+1)});
+  enter.disabled=demo.portal!=="open";respawn.disabled=demo.latest<0||demo.portal==="entering"||demo.portal==="completed";finish.hidden=demo.portal!=="completed";
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

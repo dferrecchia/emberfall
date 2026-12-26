@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "worldId": "forest",
+  "levelId": "forest-01",
+  "language": "it",
+  "narrativePresentation": {"blocking": false, "startDelayMs": 900, "durationMs": 3800, "fadeMs": 250, "avoidHud": true, "oneMessageAtATime": true},
+  "events": [
+    {"id": "arrival", "event": "levelEnter", "condition": {"freshEntry": true}, "oncePerRun": true, "text": "Foresta dei Sussurri — Il risveglio della foresta."},
+    {"id": "first-light", "event": "sanctuaryLit", "condition": {"litCount": 1, "newlyLit": true}, "oncePerRun": true, "text": "La foresta ricorda la luce."},
+    {"id": "second-light", "event": "sanctuaryLit", "condition": {"litCount": 2, "newlyLit": true}, "oncePerRun": true, "text": "Le radici ricominciano a respirare."},
+    {"id": "third-light", "event": "sanctuaryLit", "condition": {"litCount": 3, "newlyLit": true}, "oncePerRun": true, "text": "Le luci si sono ritrovate."},
+    {"id": "forest-clear", "event": "levelComplete", "condition": {"portalCrossed": true, "litCount": 3}, "oncePerRun": true, "text": "Non era l’ultima luce. Era quella che poteva riaccendere le altre."}
+  ]
+}

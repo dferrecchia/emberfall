@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "worldId": "forest",
+  "levelId": "forest-07",
+  "language": "it",
+  "narrativePresentation": {
+    "blocking": false,
+    "startDelayMs": 900,
+    "durationMs": 3800,
+    "fadeMs": 250,
+    "avoidHud": true,
+    "oneMessageAtATime": true
+  },
+  "events": [
+    {
+      "id": "arrival",
+      "event": "levelEnter",
+      "condition": {
+        "freshEntry": true
+      },
+      "oncePerRun": true,
+      "text": "Foresta dei Sussurri - La Radura Perduta."
+    },
+    {
+      "id": "first-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 1,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Tra i germogli riaffiorò un ricordo di luce."
+    },
+    {
+      "id": "second-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 2,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "I rami custodivano scintille dimenticate."
+    },
+    {
+      "id": "third-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 3,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "La radura si illuminò come un cielo di stelle."
+    },
+    {
+      "id": "fourth-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 4,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Le quattro fiammelle rivelarono il cammino."
+    },
+    {
+      "id": "forest-clear",
+      "event": "levelComplete",
+      "condition": {
+        "portalCrossed": true,
+        "litCount": 4
+      },
+      "oncePerRun": true,
+      "text": "Fra gli alberi, un bagliore indicava le radici più antiche."
+    }
+  ]
+}

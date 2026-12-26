@@ -1,0 +1,1690 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-02",
+  "worldId": "forest",
+  "name": "Il labirinto delle radici",
+  "worldName": "Foresta dei Sussurri",
+  "status": "layout-proposal",
+  "coordinates": {
+    "units": "logical pixels",
+    "worldOrigin": "top-left",
+    "xDirection": "right",
+    "yDirection": "down",
+    "groundEntities": "feet/base anchor",
+    "airEnemiesAndPickups": "center anchor",
+    "platforms": "top-left; width is walkable surface"
+  },
+  "world": {
+    "width": 5160,
+    "height": 720,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "fallResetY": 755
+  },
+  "referencePhysics": {
+    "runSpeed": 230,
+    "gravity": 1150,
+    "jumpImpulse": -460,
+    "maxFallSpeed": 650,
+    "footMargin": 18,
+    "nominalPlayerHalfWidth": 14,
+    "note": "Existing CONFIG values; no overrides. Retest against actual engine hitbox/camera."
+  },
+  "spawn": {
+    "x": 120,
+    "y": 560,
+    "anchor": "feet",
+    "supportId": "g01"
+  },
+  "startingEnergy": 50,
+  "backgroundManifest": "assets/worlds/forest/backgrounds/parallax.json",
+  "sections": [
+    {
+      "id": "arrival",
+      "title": "Le radici silenziose",
+      "fromX": 0,
+      "toX": 1020,
+      "cameraX": 0,
+      "objective": "Raccogli luce, supera il primo Ombretto e il salto; accendi il primo santuario.",
+      "design": "Spawn protetto, breve ripresa dei controlli, nessuna lezione obbligatoria."
+    },
+    {
+      "id": "fork1",
+      "title": "Il bivio delle radici",
+      "fromX": 1020,
+      "toX": 2080,
+      "cameraX": 960,
+      "objective": "Scegli il percorso basso o il ramo sopraelevato con fungo, sigillo e ricompense.",
+      "design": "Percorso principale sempre aperto, bramble e tre pattuglie, ramo alto più tecnico; riconvergenza prima del varco."
+    },
+    {
+      "id": "rest",
+      "title": "La radura del respiro",
+      "fromX": 2080,
+      "toX": 2690,
+      "cameraX": 2040,
+      "objective": "Attraversa il varco, accendi la seconda fiammella e ricarica.",
+      "design": "Checkpoint centrale in area priva di nemici; due salti semplici."
+    },
+    {
+      "id": "fork2",
+      "title": "I rami intrecciati",
+      "fromX": 2690,
+      "toX": 4020,
+      "cameraX": 2600,
+      "objective": "Scegli il basso con la coppia terrestre oppure i rami con due volanti; ricongiungiti sul terreno.",
+      "design": "100 unità prima dello scontro; onde e raggio utili ma non obbligatori; sentiero alto non obbligatorio."
+    },
+    {
+      "id": "exit",
+      "title": "La soglia dei ricordi",
+      "fromX": 4020,
+      "toX": 5160,
+      "cameraX": 4200,
+      "objective": "Supera le spine, raggiungi il terzo santuario e il portale.",
+      "design": "Un bypass sopraelevato e una lunga zona finale sicura; nessun boss."
+    }
+  ],
+  "platforms": [
+    {
+      "id": "g01",
+      "x": 0,
+      "y": 560,
+      "width": 530,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g02",
+      "x": 630,
+      "y": 560,
+      "width": 630,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g03",
+      "x": 1360,
+      "y": 560,
+      "width": 720,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g04",
+      "x": 2190,
+      "y": 560,
+      "width": 390,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g05",
+      "x": 2690,
+      "y": 560,
+      "width": 700,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g06",
+      "x": 3490,
+      "y": 560,
+      "width": 530,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g07",
+      "x": 4120,
+      "y": 560,
+      "width": 410,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g08",
+      "x": 4630,
+      "y": 560,
+      "width": 530,
+      "height": 160,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "u01",
+      "x": 1020,
+      "y": 505,
+      "width": 130,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_short"
+      }
+    },
+    {
+      "id": "u02",
+      "x": 1185,
+      "y": 455,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "sigilShelf",
+      "x": 1126,
+      "y": 485,
+      "width": 66,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_small"
+      }
+    },
+    {
+      "id": "u03",
+      "x": 1365,
+      "y": 292,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "island_medium"
+      }
+    },
+    {
+      "id": "u04",
+      "x": 1555,
+      "y": 455,
+      "width": 155,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "u05",
+      "x": 1760,
+      "y": 505,
+      "width": 145,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "u06",
+      "x": 2790,
+      "y": 505,
+      "width": 140,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_short"
+      }
+    },
+    {
+      "id": "u07",
+      "x": 2970,
+      "y": 455,
+      "width": 145,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "u08",
+      "x": 3160,
+      "y": 292,
+      "width": 140,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "island_medium"
+      }
+    },
+    {
+      "id": "u09",
+      "x": 3340,
+      "y": 455,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "u10",
+      "x": 3530,
+      "y": 505,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "spikeLeft",
+      "x": 4170,
+      "y": 505,
+      "width": 120,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_short"
+      }
+    },
+    {
+      "id": "spikeRight",
+      "x": 4370,
+      "y": 505,
+      "width": 125,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_short"
+      }
+    }
+  ],
+  "interactives": [
+    {
+      "id": "bounce01",
+      "type": "bounce_mushroom",
+      "x": 1435,
+      "y": 560,
+      "supportId": "g03",
+      "scope": "forestVegetation",
+      "optional": true
+    },
+    {
+      "id": "sigil01",
+      "type": "light-sigil",
+      "x": 1146,
+      "y": 485,
+      "supportId": "sigilShelf",
+      "gateId": "gate01",
+      "scope": "forestInteractives",
+      "optional": true,
+      "activation": "confirmedBeamIntersection",
+      "note": "Firing left from u02; verify beam geometry and actual disc. Do not copy forest01 hardcoded coordinates."
+    },
+    {
+      "id": "gate01",
+      "type": "root-gate",
+      "x": 1304,
+      "y": 455,
+      "supportId": "u02",
+      "scale": 0.68,
+      "linkedSigilId": "sigil01",
+      "scope": "forestInteractives",
+      "optional": true,
+      "note": "Gate on optional high branch only; safe ground bypass remains open."
+    },
+    {
+      "id": "leaf01",
+      "type": "leaf_plant",
+      "x": 1660,
+      "y": 455,
+      "supportId": "u04",
+      "scope": "forestVegetation",
+      "optional": true
+    },
+    {
+      "id": "bramble01",
+      "type": "bramble",
+      "x": 1160,
+      "y": 560,
+      "supportId": "g02",
+      "scope": "forestVegetation",
+      "optional": false,
+      "note": "Jumpable or cleared by light."
+    },
+    {
+      "id": "bounce02",
+      "type": "bounce_mushroom",
+      "x": 3230,
+      "y": 560,
+      "supportId": "g05",
+      "scope": "forestVegetation",
+      "optional": true
+    },
+    {
+      "id": "leaf02",
+      "type": "leaf_plant",
+      "x": 3250,
+      "y": 292,
+      "supportId": "u08",
+      "scope": "forestVegetation",
+      "optional": true
+    },
+    {
+      "id": "bramble02",
+      "type": "bramble",
+      "x": 3660,
+      "y": 560,
+      "supportId": "g06",
+      "scope": "forestVegetation",
+      "optional": false,
+      "note": "Jumpable; leave landing from g05 safe."
+    },
+    {
+      "id": "spikes01",
+      "type": "shadow-spikes",
+      "x": 4315,
+      "y": 560,
+      "supportId": "g07",
+      "scope": "forestInteractives",
+      "scale": 0.48,
+      "phaseOffsetSeconds": 0.55,
+      "optional": false,
+      "note": "Warning cycle already implemented; use bypass or time jump."
+    }
+  ],
+  "pickups": [
+    {
+      "id": "l01",
+      "x": 160,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l02",
+      "x": 230,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l03",
+      "x": 305,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l04",
+      "x": 670,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l05",
+      "x": 760,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "arrival",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l06",
+      "x": 1035,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "fork1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l07",
+      "x": 1215,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "fork1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l08",
+      "x": 1395,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "fork1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l09",
+      "x": 1510,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "fork1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l10",
+      "x": 1730,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "fork1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l11",
+      "x": 1820,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "fork1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l12",
+      "x": 2035,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "fork1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l13",
+      "x": 2235,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "rest",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l14",
+      "x": 2520,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "rest",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l15",
+      "x": 2725,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "fork2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l16",
+      "x": 2815,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "fork2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l17",
+      "x": 2890,
+      "y": 526,
+      "type": "cristallo",
+      "value": 50,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "fork2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l18",
+      "x": 3160,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "fork2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l19",
+      "x": 3350,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "fork2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l20",
+      "x": 3530,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g06",
+      "optional": false,
+      "zone": "fork2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l21",
+      "x": 3760,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g06",
+      "optional": false,
+      "zone": "fork2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l22",
+      "x": 3970,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g06",
+      "optional": false,
+      "zone": "fork2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l23",
+      "x": 4160,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g07",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l24",
+      "x": 4475,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g07",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l25",
+      "x": 4680,
+      "y": 526,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g08",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l26",
+      "x": 4980,
+      "y": 526,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g08",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o01",
+      "x": 1080,
+      "y": 471,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "u01",
+      "optional": true,
+      "zone": "upper1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o02",
+      "x": 1245,
+      "y": 421,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "u02",
+      "optional": true,
+      "zone": "upper1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o03",
+      "x": 1440,
+      "y": 248,
+      "type": "cristallo",
+      "value": 50,
+      "supportId": "u03",
+      "optional": true,
+      "zone": "upper1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "h01",
+      "x": 1394,
+      "y": 248,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "u03",
+      "optional": true,
+      "zone": "upper1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "h02",
+      "x": 1486,
+      "y": 248,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "u03",
+      "optional": true,
+      "zone": "upper1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o04",
+      "x": 1620,
+      "y": 421,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "u04",
+      "optional": true,
+      "zone": "upper1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o05",
+      "x": 1830,
+      "y": 471,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "u05",
+      "optional": true,
+      "zone": "upper1",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o06",
+      "x": 2855,
+      "y": 471,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "u06",
+      "optional": true,
+      "zone": "upper2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o07",
+      "x": 3040,
+      "y": 421,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "u07",
+      "optional": true,
+      "zone": "upper2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o08",
+      "x": 3230,
+      "y": 248,
+      "type": "cristallo",
+      "value": 50,
+      "supportId": "u08",
+      "optional": true,
+      "zone": "upper2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "h03",
+      "x": 3184,
+      "y": 248,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "u08",
+      "optional": true,
+      "zone": "upper2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "h04",
+      "x": 3276,
+      "y": 248,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "u08",
+      "optional": true,
+      "zone": "upper2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o09",
+      "x": 3420,
+      "y": 421,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "u09",
+      "optional": true,
+      "zone": "upper2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o10",
+      "x": 3600,
+      "y": 471,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "u10",
+      "optional": true,
+      "zone": "upper2",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o11",
+      "x": 4225,
+      "y": 471,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "spikeLeft",
+      "optional": true,
+      "zone": "bypass",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "o12",
+      "x": 4430,
+      "y": 471,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "spikeRight",
+      "optional": true,
+      "zone": "bypass",
+      "anchor": "center",
+      "collectOnce": true
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e01",
+      "type": "ombretto",
+      "x": 405,
+      "y": 560,
+      "patrolMin": 365,
+      "patrolMax": 442,
+      "anchor": "feet",
+      "supportId": "g01",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e02",
+      "type": "ombretto",
+      "x": 1465,
+      "y": 560,
+      "patrolMin": 1425,
+      "patrolMax": 1500,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e03",
+      "type": "guscio",
+      "x": 1610,
+      "y": 560,
+      "patrolMin": 1565,
+      "patrolMax": 1655,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e04",
+      "type": "ombretto",
+      "x": 1930,
+      "y": 560,
+      "patrolMin": 1880,
+      "patrolMax": 1985,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e05",
+      "type": "pipistrello",
+      "x": 1630,
+      "y": 375,
+      "patrolMin": 1540,
+      "patrolMax": 1710,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 16,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e06",
+      "type": "ombretto",
+      "x": 3030,
+      "y": 560,
+      "patrolMin": 2990,
+      "patrolMax": 3070,
+      "anchor": "feet",
+      "supportId": "g05",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e07",
+      "type": "guscio",
+      "x": 3260,
+      "y": 560,
+      "patrolMin": 3220,
+      "patrolMax": 3325,
+      "anchor": "feet",
+      "supportId": "g05",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e08",
+      "type": "pipistrello",
+      "x": 3060,
+      "y": 375,
+      "patrolMin": 3000,
+      "patrolMax": 3140,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 16,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e09",
+      "type": "spettro",
+      "x": 3330,
+      "y": 418,
+      "patrolMin": 3280,
+      "patrolMax": 3400,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 18,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e10",
+      "type": "ombretto",
+      "x": 3850,
+      "y": 560,
+      "patrolMin": 3810,
+      "patrolMax": 3910,
+      "anchor": "feet",
+      "supportId": "g06",
+      "pattern": "existingPatrolAI"
+    }
+  ],
+  "flames": [
+    {
+      "id": "flame01",
+      "x": 920,
+      "y": 560,
+      "supportId": "g02",
+      "required": true,
+      "checkpoint": {
+        "x": 855,
+        "y": 560,
+        "anchor": "feet",
+        "safeZone": [
+          840,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "flame02",
+      "x": 2380,
+      "y": 560,
+      "supportId": "g04",
+      "required": true,
+      "checkpoint": {
+        "x": 2320,
+        "y": 560,
+        "anchor": "feet",
+        "safeZone": [
+          2250,
+          2480
+        ]
+      }
+    },
+    {
+      "id": "flame03",
+      "x": 4820,
+      "y": 560,
+      "supportId": "g08",
+      "required": true,
+      "checkpoint": {
+        "x": 4750,
+        "y": 560,
+        "anchor": "feet",
+        "safeZone": [
+          4710,
+          4930
+        ]
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "d01",
+      "type": "fern",
+      "x": 65,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0,
+      "decorative": true
+    },
+    {
+      "id": "d02",
+      "type": "flower",
+      "x": 270,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.37,
+      "decorative": true
+    },
+    {
+      "id": "d03",
+      "type": "fungi",
+      "x": 485,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.74,
+      "decorative": true
+    },
+    {
+      "id": "d04",
+      "type": "fern",
+      "x": 655,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.11,
+      "decorative": true
+    },
+    {
+      "id": "d05",
+      "type": "lightvine",
+      "x": 970,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.48,
+      "decorative": true
+    },
+    {
+      "id": "d06",
+      "type": "fungi",
+      "x": 1195,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.85,
+      "decorative": true
+    },
+    {
+      "id": "d07",
+      "type": "fern",
+      "x": 1390,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.22,
+      "decorative": true
+    },
+    {
+      "id": "d08",
+      "type": "flower",
+      "x": 1735,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.59,
+      "decorative": true
+    },
+    {
+      "id": "d09",
+      "type": "fungi",
+      "x": 2030,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.96,
+      "decorative": true
+    },
+    {
+      "id": "d10",
+      "type": "fern",
+      "x": 2220,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.33,
+      "decorative": true
+    },
+    {
+      "id": "d11",
+      "type": "flower",
+      "x": 2300,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.7,
+      "decorative": true
+    },
+    {
+      "id": "d12",
+      "type": "lightvine",
+      "x": 2460,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.07,
+      "decorative": true
+    },
+    {
+      "id": "d13",
+      "type": "fern",
+      "x": 2715,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.44,
+      "decorative": true
+    },
+    {
+      "id": "d14",
+      "type": "fungi",
+      "x": 2940,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.81,
+      "decorative": true
+    },
+    {
+      "id": "d15",
+      "type": "flower",
+      "x": 3170,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.18,
+      "decorative": true
+    },
+    {
+      "id": "d16",
+      "type": "fungi",
+      "x": 3355,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.55,
+      "decorative": true
+    },
+    {
+      "id": "d17",
+      "type": "fern",
+      "x": 3520,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.92,
+      "decorative": true
+    },
+    {
+      "id": "d18",
+      "type": "flower",
+      "x": 3960,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.29,
+      "decorative": true
+    },
+    {
+      "id": "d19",
+      "type": "fern",
+      "x": 4150,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.66,
+      "decorative": true
+    },
+    {
+      "id": "d20",
+      "type": "fungi",
+      "x": 4495,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.03,
+      "decorative": true
+    },
+    {
+      "id": "d21",
+      "type": "fern",
+      "x": 4680,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.4,
+      "decorative": true
+    },
+    {
+      "id": "d22",
+      "type": "lightvine",
+      "x": 4880,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.77,
+      "decorative": true
+    },
+    {
+      "id": "d23",
+      "type": "flower",
+      "x": 5080,
+      "y": 560,
+      "anchor": "base",
+      "phaseOffset": 0.14,
+      "decorative": true
+    },
+    {
+      "id": "d24",
+      "type": "fungi",
+      "x": 1375,
+      "y": 292,
+      "anchor": "base",
+      "phaseOffset": 0.51,
+      "decorative": true
+    },
+    {
+      "id": "d25",
+      "type": "flower",
+      "x": 1785,
+      "y": 505,
+      "anchor": "base",
+      "phaseOffset": 0.88,
+      "decorative": true
+    },
+    {
+      "id": "d26",
+      "type": "fern",
+      "x": 3180,
+      "y": 292,
+      "anchor": "base",
+      "phaseOffset": 0.25,
+      "decorative": true
+    },
+    {
+      "id": "d27",
+      "type": "fungi",
+      "x": 3560,
+      "y": 505,
+      "anchor": "base",
+      "phaseOffset": 0.62,
+      "decorative": true
+    },
+    {
+      "id": "d28",
+      "type": "hanging_vine",
+      "x": 490,
+      "y": 188,
+      "anchor": "top",
+      "phaseOffset": 0.99,
+      "decorative": true
+    },
+    {
+      "id": "d29",
+      "type": "hanging_vine",
+      "x": 1080,
+      "y": 168,
+      "anchor": "top",
+      "phaseOffset": 0.36,
+      "decorative": true
+    },
+    {
+      "id": "d30",
+      "type": "hanging_vine",
+      "x": 1460,
+      "y": 140,
+      "anchor": "top",
+      "phaseOffset": 0.73,
+      "decorative": true
+    },
+    {
+      "id": "d31",
+      "type": "hanging_vine",
+      "x": 1940,
+      "y": 193,
+      "anchor": "top",
+      "phaseOffset": 0.1,
+      "decorative": true
+    },
+    {
+      "id": "d32",
+      "type": "hanging_vine",
+      "x": 2450,
+      "y": 175,
+      "anchor": "top",
+      "phaseOffset": 0.47,
+      "decorative": true
+    },
+    {
+      "id": "d33",
+      "type": "hanging_vine",
+      "x": 2960,
+      "y": 165,
+      "anchor": "top",
+      "phaseOffset": 0.84,
+      "decorative": true
+    },
+    {
+      "id": "d34",
+      "type": "hanging_vine",
+      "x": 3450,
+      "y": 152,
+      "anchor": "top",
+      "phaseOffset": 0.21,
+      "decorative": true
+    },
+    {
+      "id": "d35",
+      "type": "hanging_vine",
+      "x": 4200,
+      "y": 190,
+      "anchor": "top",
+      "phaseOffset": 0.58,
+      "decorative": true
+    },
+    {
+      "id": "d36",
+      "type": "hanging_vine",
+      "x": 4850,
+      "y": 175,
+      "anchor": "top",
+      "phaseOffset": 0.95,
+      "decorative": true
+    }
+  ],
+  "exit": {
+    "id": "exit02",
+    "type": "forest-portal",
+    "x": 5030,
+    "y": 560,
+    "anchor": "base",
+    "supportId": "g08",
+    "scale": 0.74,
+    "requiredFlameIds": [
+      "flame01",
+      "flame02",
+      "flame03"
+    ],
+    "requiresAllRequiredFlames": true,
+    "noBoss": true
+  },
+  "routeLinks": [
+    {
+      "from": "g01",
+      "to": "g02",
+      "kind": "main"
+    },
+    {
+      "from": "g02",
+      "to": "g03",
+      "kind": "main"
+    },
+    {
+      "from": "g03",
+      "to": "g04",
+      "kind": "main"
+    },
+    {
+      "from": "g04",
+      "to": "g05",
+      "kind": "main"
+    },
+    {
+      "from": "g05",
+      "to": "g06",
+      "kind": "main"
+    },
+    {
+      "from": "g06",
+      "to": "g07",
+      "kind": "main"
+    },
+    {
+      "from": "g07",
+      "to": "g08",
+      "kind": "main"
+    },
+    {
+      "from": "g02",
+      "to": "u01",
+      "kind": "optional"
+    },
+    {
+      "from": "u01",
+      "to": "u02",
+      "kind": "optional"
+    },
+    {
+      "from": "u02",
+      "to": "u03",
+      "kind": "optional"
+    },
+    {
+      "from": "u03",
+      "to": "u04",
+      "kind": "optional"
+    },
+    {
+      "from": "u04",
+      "to": "u05",
+      "kind": "optional"
+    },
+    {
+      "from": "u05",
+      "to": "g03",
+      "kind": "optional"
+    },
+    {
+      "from": "u01",
+      "to": "sigilShelf",
+      "kind": "optional"
+    },
+    {
+      "from": "sigilShelf",
+      "to": "u02",
+      "kind": "optional"
+    },
+    {
+      "from": "g05",
+      "to": "u06",
+      "kind": "optional"
+    },
+    {
+      "from": "u06",
+      "to": "u07",
+      "kind": "optional"
+    },
+    {
+      "from": "u07",
+      "to": "u08",
+      "kind": "optional"
+    },
+    {
+      "from": "u08",
+      "to": "u09",
+      "kind": "optional"
+    },
+    {
+      "from": "u09",
+      "to": "u10",
+      "kind": "optional"
+    },
+    {
+      "from": "u10",
+      "to": "g06",
+      "kind": "optional"
+    },
+    {
+      "from": "g07",
+      "to": "spikeLeft",
+      "kind": "optional"
+    },
+    {
+      "from": "spikeLeft",
+      "to": "spikeRight",
+      "kind": "optional"
+    },
+    {
+      "from": "spikeRight",
+      "to": "g07",
+      "kind": "optional"
+    }
+  ],
+  "staging": {
+    "firstWave": {
+      "x": 330,
+      "y": 560,
+      "enemyIds": [
+        "e01"
+      ]
+    },
+    "beam": {
+      "x": 1395,
+      "y": 560,
+      "enemyIds": [
+        "e02",
+        "e03",
+        "e04"
+      ]
+    },
+    "mega": {
+      "x": 2940,
+      "y": 560,
+      "enemyIds": [
+        "e06",
+        "e07",
+        "e08",
+        "e09"
+      ],
+      "rechargePickupIds": [
+        "l15",
+        "l16",
+        "l17"
+      ],
+      "costReference": 80,
+      "viewportReference": {
+        "left": 2460,
+        "right": 3420,
+        "top": 180,
+        "bottom": 720
+      },
+      "note": "Actual camera may differ; verify visibility in engine. No mandatory attack."
+    }
+  },
+  "designRules": [
+    "Main route uses existing jump and avoids required special attacks, mandatory gate, moving or fragile platforms.",
+    "All flames are on solid platforms, in protected intervals, and can be activated at zero energy.",
+    "Optional upper routes reconnect, no irreversible drop or locked return.",
+    "All decorations are existing sprites and non-colliding except explicitly interactive items.",
+    "Preserve forest-01 and physics. Test actual camera, damage, beam geometry, one-way platforms and checkpoint reset."
+  ]
+}

@@ -1,0 +1,66 @@
+/* EMBERFALL HUD — the sprite atlas skin belongs to every world. */
+.ember-hud{position:absolute;inset:0;pointer-events:none;z-index:20;color:#f4e8c8;font-family:"Trebuchet MS","Segoe UI",sans-serif;font-weight:700;font-size:12px;line-height:1.2;--eh-energy:#ff9957;--eh-bright:#ffd097;container-type:inline-size;text-shadow:0 1px 3px #080915;overflow:hidden}
+.ember-hud *, .ember-hud *::before,.ember-hud *::after{box-sizing:border-box}
+.ember-hud [hidden]{display:none!important}
+.ember-hud .eh-art{background-repeat:no-repeat;display:block}
+.ember-hud .eh-top{position:absolute;inset:8px 10px auto;display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.ember-hud .eh-energy-group{display:flex;align-items:center;min-width:0;width:min(42%,386px);gap:0;flex-shrink:0;position:relative}
+.ember-hud .eh-medallion{position:relative;width:19%;aspect-ratio:350/327;flex:none;margin-right:-3%;z-index:1}
+.ember-hud .eh-medallion>.eh-art:first-child,.ember-hud .eh-energy>.eh-art,.ember-hud .eh-objective>.eh-art,.ember-hud .eh-beam>.eh-art:first-child,.ember-hud .eh-pause>.eh-art:first-child,.ember-hud .eh-charge-bar>.eh-art{position:absolute;inset:0}
+.ember-hud .eh-form-icon{position:absolute;inset:11% 22% 15%;filter:drop-shadow(0 0 7px var(--eh-energy));animation:eh-flicker 2.3s ease-in-out infinite alternate}
+.ember-hud .eh-energy{flex:1;position:relative;aspect-ratio:713/186;min-width:0}
+.ember-hud .eh-energy-content{position:absolute;inset:36% 18% 32%;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ember-hud .eh-energy-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1;font-size:clamp(10px,1.35cqi,14px);white-space:nowrap;letter-spacing:.04em;padding:1px 3px 0}
+.ember-hud .eh-form{font-weight:700;color:var(--eh-bright)}
+.ember-hud .eh-value{color:#f4e8c8;font-variant-numeric:tabular-nums;font-weight:700}
+.ember-hud .eh-energy-track,.ember-hud .eh-charge-track{position:relative;overflow:hidden;background:#0e1020;border:1px solid #6f5c59;border-radius:20px;box-shadow:inset 0 1px 3px #050611;min-height:5px;height:36%}
+.ember-hud .eh-energy-fill,.ember-hud .eh-charge-fill{display:block;width:100%;height:100%;transform-origin:left center;transform:scaleX(var(--eh-fill,0));background:linear-gradient(90deg,var(--eh-energy),var(--eh-bright));box-shadow:0 0 8px var(--eh-energy);border-radius:24px;transition:transform .19s cubic-bezier(.2,.8,.2,1)}
+.ember-hud .eh-level-snap .eh-energy-fill{transition:none}
+.ember-hud .eh-level-change{animation:eh-level .4s ease-out}
+.ember-hud .eh-zero .eh-form-icon{filter:grayscale(.85) brightness(.42);animation:none}
+.ember-hud .eh-zero .eh-form{color:#b6adc0}
+.ember-hud .eh-objective{position:relative;margin-left:auto;width:min(31%,277px);aspect-ratio:666/213;min-width:100px}
+.ember-hud .eh-objective-content{position:absolute;inset:27% 13% 24%;display:flex;justify-content:center;align-items:center;gap:7px;min-width:0}
+.ember-hud .eh-flames{display:flex;flex:1 1 auto;min-width:0;gap:3px;align-items:center;justify-content:center}
+.ember-hud .eh-flame,.ember-hud .eh-shrine-example{width:clamp(12px,2.7cqi,31px);aspect-ratio:1;flex:none}
+.ember-hud .eh-flame{min-width:0;flex-shrink:1}
+.ember-hud.eh-ember-lives .eh-flame,.ember-hud.eh-ember-lives .eh-shrine-example{width:clamp(16px,3.2cqi,34px);background-repeat:no-repeat;background-position:center;image-rendering:auto}
+.ember-hud.eh-ember-lives .eh-flame.eh-lit,.ember-hud.eh-ember-lives .eh-shrine-example.eh-lit{filter:drop-shadow(0 0 4px var(--eh-energy))}
+.ember-hud.eh-ember-lives .eh-flame.eh-dim,.ember-hud.eh-ember-lives .eh-shrine-example.eh-dim{filter:grayscale(.45) brightness(.62);opacity:.9}
+.ember-hud .eh-count{font-size:clamp(11px,1.55cqi,16px);font-variant-numeric:tabular-nums;white-space:nowrap;color:#f4e8c8;letter-spacing:.04em}
+.ember-hud .eh-complete .eh-count{color:#ffe49e;text-shadow:0 0 8px #f4bc67}
+.ember-hud .eh-actions{display:flex;gap:5px;flex:none;align-items:center;padding-top:3px}
+.ember-hud .eh-beam,.ember-hud .eh-pause{position:relative;width:clamp(30px,5.1cqi,52px);aspect-ratio:1}
+.ember-hud .eh-beam-icon{position:absolute;inset:22% 16% 31%;filter:grayscale(.85) brightness(.65)}
+.ember-hud .eh-ready .eh-beam-icon{filter:drop-shadow(0 0 4px #ffd78b)}
+.ember-hud .eh-key{position:absolute;bottom:15%;left:0;right:0;text-align:center;color:#f4e8c8;font-size:clamp(9px,1.15cqi,12px);line-height:1;font-weight:700;letter-spacing:.04em}
+.ember-hud .eh-cooldown{position:absolute;bottom:9%;height:2px;left:25%;right:25%;border-radius:3px;background:#d2bb7b;transform:scaleX(var(--eh-ready,0));transform-origin:left;transition:transform .12s linear}
+.ember-hud .eh-pause{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;appearance:none;color:inherit}
+.ember-hud .eh-pause:hover{filter:brightness(1.2)}
+.ember-hud .eh-pause:focus-visible{outline:2px solid #e6de9c;outline-offset:3px;border-radius:10px}
+.ember-hud .eh-pause-icon{position:absolute;inset:24% 31% 25%}
+.ember-hud .eh-charge{position:absolute;width:min(210px,63%);left:var(--eh-x,50%);top:var(--eh-y,60%);transform:translate(-50%,-100%);display:flex;flex-direction:column;gap:3px;text-align:center}
+.ember-hud .eh-charge-label{display:flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap;font-size:clamp(10px,1.25cqi,13px);letter-spacing:.03em;text-shadow:0 1px 4px #111226,0 1px 6px #000}
+.ember-hud .eh-charge-title{color:#ffe4a8}
+.ember-hud .eh-charge-number{font-variant-numeric:tabular-nums}
+.ember-hud .eh-charge-bar{position:relative;width:100%;aspect-ratio:708/64}
+.ember-hud .eh-charge-track{position:absolute;inset:35% 12% 33%;height:auto;min-height:0;border:0;background:#190e29}
+.ember-hud .eh-charge-fill{background:linear-gradient(90deg,#d47837,var(--eh-bright));transition:transform .075s linear}
+.ember-hud .eh-charge-cap{position:absolute;top:0;bottom:0;left:calc(var(--eh-cap,1)*100%);width:2px;background:#fcf1da;box-shadow:0 0 4px #f5dab0}
+.ember-hud .eh-mega .eh-charge-title{color:#e8ffed;text-shadow:0 0 7px #b1f8d5}
+.ember-hud .eh-mega .eh-charge-bar{filter:drop-shadow(0 0 5px #ffe4a8)}
+.ember-hud .eh-feedback{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);background:rgba(17,21,38,.85);border:1px solid #9a8056;color:#ffdfaa;padding:7px 14px;border-radius:8px;text-align:center;max-width:85%;font-size:clamp(11px,1.45cqi,14px);letter-spacing:.03em}
+@keyframes eh-flicker{from{transform:translateY(.4px) scale(.98);opacity:.88}to{transform:translateY(-.6px) scale(1.025);opacity:1}}
+@keyframes eh-level{0%{filter:brightness(1.32)}100%{filter:brightness(1)}}
+@container (max-width:640px){
+  .ember-hud .eh-top{inset:4px 5px auto;gap:4px;flex-wrap:wrap}
+  .ember-hud .eh-energy-group{width:min(72%,320px);order:0}
+  .ember-hud .eh-energy-content{inset:35% 17% 31%;gap:6px}
+  .ember-hud .eh-energy-heading{font-size:clamp(10px,2.5cqi,13px)}
+  .ember-hud .eh-actions{margin-left:auto;order:1}
+  .ember-hud .eh-objective{order:2;width:min(48%,213px);margin-top:-3px;margin-left:auto}
+  .ember-hud .eh-flame,.ember-hud .eh-shrine-example{width:clamp(12px,4cqi,24px)}
+  .ember-hud.eh-ember-lives .eh-flame,.ember-hud.eh-ember-lives .eh-shrine-example{width:clamp(16px,4.4cqi,26px)}
+}
+@media (prefers-reduced-motion:reduce){.ember-hud *, .ember-hud *::before,.ember-hud *::after{animation:none!important;transition:none!important}}
+.ember-hud.eh-reduced *,.ember-hud.eh-reduced *::before,.ember-hud.eh-reduced *::after{animation:none!important;transition:none!important}

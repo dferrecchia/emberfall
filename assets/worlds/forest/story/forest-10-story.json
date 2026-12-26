@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "worldId": "forest",
+  "levelId": "forest-10",
+  "language": "it",
+  "narrativePresentation": {"blocking":false,"startDelayMs":900,"durationMs":3800,"fadeMs":250,"avoidHud":true,"oneMessageAtATime":true},
+  "events": [
+    {"id":"arrival","event":"levelEnter","condition":{"freshEntry":true},"oncePerRun":true,"text":"Nel silenzio delle radici, un antico cuore pulsava ancora."},
+    {"id":"heart-light","event":"sanctuaryLit","condition":{"litCount":1,"newlyLit":true},"oncePerRun":true,"text":"Il respiro della foresta era tornato."},
+    {"id":"forest-restored","event":"levelComplete","condition":{"portalCrossed":true,"litCount":1},"oncePerRun":true,"text":"Oltre il bosco, un'altra luce attendeva Ember."}
+  ]
+}

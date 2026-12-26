@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "scope": "shared",
+  "logo": {
+    "file": "emberfall-logo.png",
+    "width": 2172,
+    "height": 724
+  },
+  "backdrop": {
+    "file": "menu-forest.png",
+    "width": 1672,
+    "height": 941,
+    "heroAnchor": {
+      "x": 0.746,
+      "y": 0.735
+    },
+    "note": "Menu background ONLY; not a gameplay parallax layer."
+  },
+  "atlas": {
+    "file": "menu-panels.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "frames": {
+    "normal": [
+      18,
+      72,
+      730,
+      178
+    ],
+    "hover": [
+      786,
+      72,
+      732,
+      180
+    ],
+    "pressed": [
+      24,
+      389,
+      720,
+      174
+    ],
+    "card": [
+      805,
+      319,
+      693,
+      311
+    ],
+    "panel": [
+      20,
+      648,
+      730,
+      330
+    ],
+    "back": [
+      774,
+      730,
+      749,
+      182
+    ]
+  }
+}

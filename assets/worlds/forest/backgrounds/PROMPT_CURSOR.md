@@ -1,0 +1,14 @@
+# EMBERFALL — Integrazione dei fondali parallax del mondo Foresta
+
+Analizza prima il progetto esistente e integra i fondali senza riscrivere il motore né alterare le meccaniche già approvate.
+
+1. Sposta fisicamente i quattro PNG e parallax.json in assets/worlds/forest/backgrounds/. Aggiorna i riferimenti e usa il manifest per configurare il mondo forest. Non duplicare gli asset in shared e non usarli nei mondi futuri.
+2. Aggiungi al renderer un sistema parallax data-driven, configurabile per ogni mondo. Usa la posizione della camera, non direttamente la posizione di Ember. Velocità relative: sky 0.10, far-trees 0.25, mid-trees 0.50, foreground 1.20.
+3. Scala uniformemente per coprire l'altezza del viewport, preservando il rapporto 2:1. Riempie tutta la larghezza anche durante resize. Ripeti orizzontalmente a specchio (alternando immagini normali e specchiate per indice intero di tile), anche per coordinate negative; disegna solo le ripetizioni visibili. Il cielo deve coprire il viewport senza buchi. Non presumere che i PNG siano texture seamless al pixel.
+4. Ordine: cielo, alberi lontani, alberi medi, nebbia atmosferica leggera, mondo giocabile (terreno, vegetazione, Ember, nemici, oggetti e particelle secondo il renderer esistente), foreground ai bordi e infine HUD. Se il foreground ostacola Ember, nemici, proiettili, oggetti o terreno utile, riducine localmente l'opacità oppure disegnalo dietro gli elementi interattivi. Il gameplay deve avere la precedenza.
+5. Utilizza opacità del manifest come punto di partenza. Collega l'illuminazione ambientale alla frazione di fiammelle accese del livello; avvia la foresta in penombra e interpolala in circa 1.8 secondi verso una luce delicata, turchese e dorata, man mano che aumenta il progresso. Le luci dinamiche e i bagliori di Ember restano attivi. Non legare il progresso ambientale al livello energetico personale di Ember.
+6. Precarica le immagini del mondo una sola volta, conserva in cache le texture, evita allocazioni e filtri costosi a ogni frame. Camera e transizioni fluide tramite deltaTime. Nessun collider, hitbox o logica di danno nei fondali. Non cambiare fisica, input, combattimenti o sprite esistenti.
+7. Conserva l'architettura multi-mondo: il World Manager/Level Manager (o equivalente già presente) seleziona il manifest appropriato. In altri mondi usa soltanto i rispettivi fondali, quando disponibili. Mantieni una fallback sicura per i mondi privi di manifest o immagini.
+8. Testa resize, camera bidirezionale, giunzioni, estremità della mappa, passaggio da buio a luce, caricamento e cambio mondo, frame rate e leggibilità durante raggio, onda e combattimento. Non considerare conclusa l'integrazione prima di aver verificato questi casi. Segnala i file modificati e gli eventuali problemi residui.
+
+Il file preview.html è una demo indipendente dei quattro fondali: non importarlo nell'engine e non sostituire il gioco con questa demo.

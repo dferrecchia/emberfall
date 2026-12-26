@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "id": "checkpoint-aura",
+  "file": "checkpoint-aura.png",
+  "width": 1254,
+  "height": 1254,
+  "worldScale": 0.4,
+  "frames": [
+    {
+      "index": 0,
+      "rect": [
+        66,
+        212,
+        188,
+        91
+      ],
+      "pivot": {
+        "x": 91,
+        "y": 58
+      },
+      "nominalCell": [
+        0,
+        0,
+        313,
+        313
+      ]
+    },
+    {
+      "index": 1,
+      "rect": [
+        359,
+        202,
+        229,
+        102
+      ],
+      "pivot": {
+        "x": 111,
+        "y": 68
+      },
+      "nominalCell": [
+        313,
+        0,
+        314,
+        313
+      ]
+    },
+    {
+      "index": 2,
+      "rect": [
+        660,
+        193,
+        247,
+        111
+      ],
+      "pivot": {
+        "x": 124,
+        "y": 77
+      },
+      "nominalCell": [
+        627,
+        0,
+        313,
+        313
+      ]
+    },
+    {
+      "index": 3,
+      "rect": [
+        957,
+        182,
+        274,
+        124
+      ],
+      "pivot": {
+        "x": 140,
+        "y": 88
+      },
+      "nominalCell": [
+        940,
+        0,
+        314,
+        313
+      ]
+    },
+    {
+      "index": 4,
+      "rect": [
+        9,
+        442,
+        299,
+        180
+      ],
+      "pivot": {
+        "x": 148,
+        "y": 141
+      },
+      "nominalCell": [
+        0,
+        313,
+        313,
+        314
+      ]
+    },
+    {
+      "index": 5,
+      "rect": [
+        328,
+        446,
+        291,
+        175
+      ],
+      "pivot": {
+        "x": 142,
+        "y": 137
+      },
+      "nominalCell": [
+        313,
+        313,
+        314,
+        314
+      ]
+    },
+    {
+      "index": 6,
+      "rect": [
+        643,
+        459,
+        282,
+        161
+      ],
+      "pivot": {
+        "x": 141,
+        "y": 124
+      },
+      "nominalCell": [
+        627,
+        313,
+        313,
+        314
+      ]
+    },
+    {
+      "index": 7,
+      "rect": [
+        961,
+        466,
+        272,
+        153
+      ],
+      "pivot": {
+        "x": 136,
+        "y": 117
+      },
+      "nominalCell": [
+        940,
+        313,
+        314,
+        314
+      ]
+    },
+    {
+      "index": 8,
+      "rect": [
+        26,
+        810,
+        261,
+        118
+      ],
+      "pivot": {
+        "x": 131,
+        "y": 87
+      },
+      "nominalCell": [
+        0,
+        627,
+        313,
+        313
+      ]
+    },
+    {
+      "index": 9,
+      "rect": [
+        342,
+        803,
+        259,
+        126
+      ],
+      "pivot": {
+        "x": 128,
+        "y": 94
+      },
+      "nominalCell": [
+        313,
+        627,
+        314,
+        313
+      ]
+    },
+    {
+      "index": 10,
+      "rect": [
+        655,
+        801,
+        256,
+        128
+      ],
+      "pivot": {
+        "x": 129,
+        "y": 96
+      },
+      "nominalCell": [
+        627,
+        627,
+        313,
+        313
+      ]
+    },
+    {
+      "index": 11,
+      "rect": [
+        970,
+        818,
+        257,
+        110
+      ],
+      "pivot": {
+        "x": 127,
+        "y": 79
+      },
+      "nominalCell": [
+        940,
+        627,
+        314,
+        313
+      ]
+    },
+    {
+      "index": 12,
+      "rect": [
+        27,
+        1096,
+        259,
+        148
+      ],
+      "pivot": {
+        "x": 130,
+        "y": 114
+      },
+      "nominalCell": [
+        0,
+        940,
+        313,
+        314
+      ]
+    },
+    {
+      "index": 13,
+      "rect": [
+        343,
+        1049,
+        259,
+        196
+      ],
+      "pivot": {
+        "x": 127,
+        "y": 161
+      },
+      "nominalCell": [
+        313,
+        940,
+        314,
+        314
+      ]
+    },
+    {
+      "index": 14,
+      "rect": [
+        652,
+        1008,
+        267,
+        237
+      ],
+      "pivot": {
+        "x": 132,
+        "y": 202
+      },
+      "nominalCell": [
+        627,
+        940,
+        313,
+        314
+      ]
+    },
+    {
+      "index": 15,
+      "rect": [
+        970,
+        1052,
+        258,
+        192
+      ],
+      "pivot": {
+        "x": 127,
+        "y": 158
+      },
+      "nominalCell": [
+        940,
+        940,
+        314,
+        314
+      ]
+    }
+  ],
+  "animations": {
+    "activation": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "duration": 0.68,
+      "loop": false
+    },
+    "active": {
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "duration": 0.64,
+      "loop": true
+    },
+    "respawn": {
+      "frames": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "duration": 0.48,
+      "loop": false
+    }
+  },
+  "scope": "shared",
+  "label": "Aura dell’ultimo checkpoint",
+  "frameCount": 16,
+  "behavior": {
+    "attachTo": "latest safely registered checkpoint; respawn effect at actual validated spawn",
+    "collisions": false,
+    "damage": false,
+    "visualOnly": true,
+    "blend": "lighter or source-over at controlled alpha",
+    "note": "This is an overlay on the existing sanctuary sprites, not a replacement or an extra checkpoint. Older lit sanctuaries remain lit and counted."
+  }
+}

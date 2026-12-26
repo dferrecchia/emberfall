@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "worldId": "forest",
+  "levelId": "forest-09",
+  "language": "it",
+  "narrativePresentation": {
+    "blocking": false,
+    "startDelayMs": 900,
+    "durationMs": 3800,
+    "fadeMs": 250,
+    "avoidHud": true,
+    "oneMessageAtATime": true
+  },
+  "events": [
+    {
+      "id": "arrival",
+      "event": "levelEnter",
+      "condition": {
+        "freshEntry": true
+      },
+      "oncePerRun": true,
+      "text": "Foresta dei Sussurri - Il Cuore Corrotto."
+    },
+    {
+      "id": "first-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 1,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "La luce penetrò nelle radici avvolte dall’ombra."
+    },
+    {
+      "id": "second-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 2,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Sotto la corteccia, la notte sembrava respirare."
+    },
+    {
+      "id": "third-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 3,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Il sigillo ricordava la luce di un tempo."
+    },
+    {
+      "id": "fourth-light",
+      "event": "sanctuaryLit",
+      "condition": {
+        "litCount": 4,
+        "newlyLit": true
+      },
+      "oncePerRun": true,
+      "text": "Le quattro fiammelle raggiunsero l’antico albero."
+    },
+    {
+      "id": "forest-clear",
+      "event": "levelComplete",
+      "condition": {
+        "portalCrossed": true,
+        "litCount": 4
+      },
+      "oncePerRun": true,
+      "text": "Un piccolo bagliore rispose, oltre la soglia."
+    }
+  ]
+}

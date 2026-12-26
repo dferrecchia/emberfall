@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-epilogue",
+  "kind": "interlude",
+  "worldId": "forest",
+  "afterScheme": "forest-10",
+  "plannedNextScheme": null,
+  "language": "it",
+  "title": "La foresta ricorda",
+  "logicalViewport": {"width":960,"height":540},
+  "autoplay": true,
+  "skippable": true,
+  "repeatPolicy": "first-completion-then-replay",
+  "durationSeconds": 22,
+  "audio": {"behavior":"reuse-existing-intro-audio","voice":false},
+  "hero": {"lightLevel":1,"heightFraction":0.135,"animation":"idle","anchor":{"x":0.24,"y":0.72}},
+  "presentation": {"ariaLabel":"Epilogo della foresta: La foresta ricorda","label":"Emberfall - La foresta ricorda","skipLabel":"Salta epilogo"},
+  "scenes": [
+    {"id":"freed-guardian","duration":8,"image":"assets/worlds/forest/story/interludes/forest-epilogue/forest-awakening.png","caption":"Il Guardiano non era il nemico. Aveva custodito la luce fino all'ultimo respiro.","focus":{"x":0.62,"y":0.53},"zoom":[1.01,1.04],"motes":"gold","heroVisible":true,"heroFadeInSeconds":1.4},
+    {"id":"forest-remembers","duration":7,"image":"assets/worlds/forest/story/interludes/forest-epilogue/forest-awakening.png","caption":"La foresta ricordò finalmente come risplendere.","focus":{"x":0.52,"y":0.54},"zoom":[1.04,1.055],"motes":"awakening","heroVisible":true,"heroFadeInSeconds":0},
+    {"id":"further-lights","duration":7,"image":"assets/worlds/forest/story/interludes/forest-epilogue/forest-awakening.png","caption":"Ma oltre i suoi confini, altre luci attendevano.","focus":{"x":0.47,"y":0.51},"zoom":[1.055,1.075],"motes":"gold","heroVisible":true,"heroFadeInSeconds":0}
+  ]
+}

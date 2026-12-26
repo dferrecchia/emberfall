@@ -1,0 +1,21 @@
+{
+  "worldId": "forest",
+  "worldName": "Foresta dei Sussurri",
+  "sourceSize": {"width": 1774, "height": 887},
+  "scaleMode": "coverHeight",
+  "repeat": "mirror-x",
+  "layers": [
+    {"id":"sky","file":"sky.png","speed":0.10,"opacity":1,"pass":"background"},
+    {"id":"far-trees","file":"far-trees.png","speed":0.25,"opacity":0.83,"pass":"background"},
+    {"id":"mid-trees","file":"mid-trees.png","speed":0.50,"opacity":0.90,"pass":"background"},
+    {"id":"foreground","file":"foreground.png","speed":1.20,"opacity":0.72,"pass":"foreground"}
+  ],
+  "lighting": {
+    "source": "litSanctuaries / totalSanctuaries",
+    "transitionSeconds": 1.8,
+    "darkOverlayStart": 0.26,
+    "darkOverlayEnd": 0.02,
+    "glowColor": "#91daca",
+    "glowOpacityMax": 0.13
+  }
+}

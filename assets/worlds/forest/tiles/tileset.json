@@ -1,0 +1,962 @@
+{
+  "schemaVersion": 1,
+  "biome": "Foresta dei Sussurri",
+  "nominalGrid": {
+    "columns": 4,
+    "rows": 3
+  },
+  "coordinateSystem": "source px; anchor at left bound of main silhouette on designed top surface; collision relative to anchor; scale consistently",
+  "notes": "Collision estimates visually chosen; validate in game. Use source rects, not nominal grid. One-way tops are recommended where supported. Modular ground edges align geometrically, not verified seamless.",
+  "atlases": {
+    "platforms.png": {
+      "width": 1448,
+      "height": 1086,
+      "assets": [
+        "root_short",
+        "root_medium",
+        "root_thin",
+        "root_broad",
+        "stone_small",
+        "stone_medium",
+        "stone_wide",
+        "stone_crystal",
+        "bridge_short",
+        "bridge_long",
+        "mobile_wood",
+        "leaf_platform"
+      ]
+    },
+    "terrain.png": {
+      "width": 1448,
+      "height": 1086,
+      "assets": [
+        "ground_left_cap",
+        "ground_middle_a",
+        "ground_middle_b",
+        "ground_right_cap",
+        "island_small",
+        "island_medium",
+        "island_wide",
+        "deep_block",
+        "rock_low",
+        "rock_column",
+        "step_block",
+        "rock_ledge"
+      ]
+    }
+  },
+  "assets": {
+    "stone_wide": {
+      "id": "stone_wide",
+      "label": "Piattaforma rocciosa larga",
+      "atlas": "platforms.png",
+      "index": 6,
+      "row": 1,
+      "col": 2,
+      "source": {
+        "x": 594,
+        "y": 454,
+        "w": 432,
+        "h": 170
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 408,
+        "h": 146
+      },
+      "anchor": {
+        "x": 12,
+        "y": 24
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 16,
+        "y": 0,
+        "w": 376,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 184,
+        "h": 66
+      },
+      "mode": "standalone"
+    },
+    "stone_crystal": {
+      "id": "stone_crystal",
+      "label": "Piattaforma con minerali",
+      "atlas": "platforms.png",
+      "index": 7,
+      "row": 1,
+      "col": 3,
+      "source": {
+        "x": 1037,
+        "y": 435,
+        "w": 408,
+        "h": 219
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 384,
+        "h": 195
+      },
+      "anchor": {
+        "x": 12,
+        "y": 33
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 19,
+        "y": 0,
+        "w": 350,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 173,
+        "h": 88
+      },
+      "mode": "standalone"
+    },
+    "bridge_long": {
+      "id": "bridge_long",
+      "label": "Ponte lungo",
+      "atlas": "platforms.png",
+      "index": 9,
+      "row": 2,
+      "col": 1,
+      "source": {
+        "x": 270,
+        "y": 765,
+        "w": 459,
+        "h": 213
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 435,
+        "h": 189
+      },
+      "anchor": {
+        "x": 12,
+        "y": 92
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 26,
+        "y": 0,
+        "w": 383,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 196,
+        "h": 85
+      },
+      "mode": "standalone"
+    },
+    "root_broad": {
+      "id": "root_broad",
+      "label": "Radice larga",
+      "atlas": "platforms.png",
+      "index": 3,
+      "row": 0,
+      "col": 3,
+      "source": {
+        "x": 1077,
+        "y": 88,
+        "w": 371,
+        "h": 226
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 349,
+        "h": 202
+      },
+      "anchor": {
+        "x": 12,
+        "y": 47
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 21,
+        "y": 0,
+        "w": 316,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 157,
+        "h": 91
+      },
+      "mode": "standalone"
+    },
+    "stone_medium": {
+      "id": "stone_medium",
+      "label": "Piattaforma rocciosa media",
+      "atlas": "platforms.png",
+      "index": 5,
+      "row": 1,
+      "col": 1,
+      "source": {
+        "x": 264,
+        "y": 427,
+        "w": 315,
+        "h": 217
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 291,
+        "h": 193
+      },
+      "anchor": {
+        "x": 12,
+        "y": 47
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 15,
+        "y": 0,
+        "w": 261,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 131,
+        "h": 87
+      },
+      "mode": "standalone"
+    },
+    "mobile_wood": {
+      "id": "mobile_wood",
+      "label": "Piattaforma mobile in legno",
+      "atlas": "platforms.png",
+      "index": 10,
+      "row": 2,
+      "col": 2,
+      "source": {
+        "x": 732,
+        "y": 770,
+        "w": 339,
+        "h": 195
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 315,
+        "h": 171
+      },
+      "anchor": {
+        "x": 12,
+        "y": 42
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 19,
+        "y": 0,
+        "w": 283,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 142,
+        "h": 77
+      },
+      "mode": "mobile"
+    },
+    "leaf_platform": {
+      "id": "leaf_platform",
+      "label": "Piattaforma foglia",
+      "atlas": "platforms.png",
+      "index": 11,
+      "row": 2,
+      "col": 3,
+      "source": {
+        "x": 1075,
+        "y": 767,
+        "w": 373,
+        "h": 210
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 349,
+        "h": 186
+      },
+      "anchor": {
+        "x": 12,
+        "y": 31
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 24,
+        "y": 0,
+        "w": 308,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 157,
+        "h": 84
+      },
+      "mode": "mobile"
+    },
+    "root_medium": {
+      "id": "root_medium",
+      "label": "Radice media",
+      "atlas": "platforms.png",
+      "index": 1,
+      "row": 0,
+      "col": 1,
+      "source": {
+        "x": 315,
+        "y": 113,
+        "w": 381,
+        "h": 180
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 357,
+        "h": 156
+      },
+      "anchor": {
+        "x": 12,
+        "y": 42
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 18,
+        "y": 0,
+        "w": 325,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 161,
+        "h": 70
+      },
+      "mode": "standalone"
+    },
+    "root_short": {
+      "id": "root_short",
+      "label": "Radice corta",
+      "atlas": "platforms.png",
+      "index": 0,
+      "row": 0,
+      "col": 0,
+      "source": {
+        "x": 7,
+        "y": 103,
+        "w": 278,
+        "h": 218
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 254,
+        "h": 194
+      },
+      "anchor": {
+        "x": 12,
+        "y": 48
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 18,
+        "y": 0,
+        "w": 226,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 114,
+        "h": 87
+      },
+      "mode": "standalone"
+    },
+    "bridge_short": {
+      "id": "bridge_short",
+      "label": "Ponte corto",
+      "atlas": "platforms.png",
+      "index": 8,
+      "row": 2,
+      "col": 0,
+      "source": {
+        "x": 6,
+        "y": 777,
+        "w": 264,
+        "h": 177
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 240,
+        "h": 153
+      },
+      "anchor": {
+        "x": 12,
+        "y": 87
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 19,
+        "y": 0,
+        "w": 202,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 108,
+        "h": 69
+      },
+      "mode": "standalone"
+    },
+    "stone_small": {
+      "id": "stone_small",
+      "label": "Piattaforma rocciosa piccola",
+      "atlas": "platforms.png",
+      "index": 4,
+      "row": 1,
+      "col": 0,
+      "source": {
+        "x": 19,
+        "y": 466,
+        "w": 215,
+        "h": 144
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 191,
+        "h": 120
+      },
+      "anchor": {
+        "x": 12,
+        "y": 27
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 10,
+        "y": 0,
+        "w": 170,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 86,
+        "h": 54
+      },
+      "mode": "standalone"
+    },
+    "root_thin": {
+      "id": "root_thin",
+      "label": "Ramo sottile",
+      "atlas": "platforms.png",
+      "index": 2,
+      "row": 0,
+      "col": 2,
+      "source": {
+        "x": 707,
+        "y": 139,
+        "w": 365,
+        "h": 122
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 341,
+        "h": 98
+      },
+      "anchor": {
+        "x": 12,
+        "y": 34
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 17,
+        "y": 0,
+        "w": 310,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 153,
+        "h": 44
+      },
+      "mode": "standalone"
+    },
+    "deep_block": {
+      "id": "deep_block",
+      "label": "Scarpata di terra",
+      "atlas": "terrain.png",
+      "index": 7,
+      "row": 1,
+      "col": 3,
+      "source": {
+        "x": 1110,
+        "y": 382,
+        "w": 326,
+        "h": 301
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 302,
+        "h": 277
+      },
+      "anchor": {
+        "x": 12,
+        "y": 25
+      },
+      "collision": {
+        "type": "solid",
+        "x": 12,
+        "y": 0,
+        "w": 278,
+        "h": 264
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 136,
+        "h": 125
+      },
+      "mode": "standalone"
+    },
+    "ground_middle_a": {
+      "id": "ground_middle_a",
+      "label": "Terreno: modulo centrale A",
+      "atlas": "terrain.png",
+      "index": 1,
+      "row": 0,
+      "col": 1,
+      "source": {
+        "x": 365,
+        "y": 111,
+        "w": 360,
+        "h": 194
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 336,
+        "h": 170
+      },
+      "anchor": {
+        "x": 12,
+        "y": 20
+      },
+      "collision": {
+        "type": "solid",
+        "x": 0,
+        "y": 0,
+        "w": 336,
+        "h": 162
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 151,
+        "h": 77
+      },
+      "mode": "middle",
+      "join": {
+        "advanceSource": 335,
+        "overlapSource": 1,
+        "align": "walkableTop",
+        "seamlessVerified": false
+      }
+    },
+    "ground_middle_b": {
+      "id": "ground_middle_b",
+      "label": "Terreno: modulo centrale B",
+      "atlas": "terrain.png",
+      "index": 2,
+      "row": 0,
+      "col": 2,
+      "source": {
+        "x": 725,
+        "y": 110,
+        "w": 359,
+        "h": 195
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 335,
+        "h": 171
+      },
+      "anchor": {
+        "x": 12,
+        "y": 21
+      },
+      "collision": {
+        "type": "solid",
+        "x": 0,
+        "y": 0,
+        "w": 335,
+        "h": 162
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 151,
+        "h": 77
+      },
+      "mode": "middle",
+      "join": {
+        "advanceSource": 334,
+        "overlapSource": 1,
+        "align": "walkableTop",
+        "seamlessVerified": false
+      }
+    },
+    "rock_column": {
+      "id": "rock_column",
+      "label": "Colonna di roccia",
+      "atlas": "terrain.png",
+      "index": 9,
+      "row": 2,
+      "col": 1,
+      "source": {
+        "x": 401,
+        "y": 741,
+        "w": 284,
+        "h": 272
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 260,
+        "h": 248
+      },
+      "anchor": {
+        "x": 12,
+        "y": 24
+      },
+      "collision": {
+        "type": "solid",
+        "x": 31,
+        "y": 0,
+        "w": 203,
+        "h": 236
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 117,
+        "h": 112
+      },
+      "mode": "standalone"
+    },
+    "ground_left_cap": {
+      "id": "ground_left_cap",
+      "label": "Terreno: bordo sinistro",
+      "atlas": "terrain.png",
+      "index": 0,
+      "row": 0,
+      "col": 0,
+      "source": {
+        "x": 9,
+        "y": 111,
+        "w": 357,
+        "h": 194
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 333,
+        "h": 170
+      },
+      "anchor": {
+        "x": 12,
+        "y": 20
+      },
+      "collision": {
+        "type": "solid",
+        "x": 35,
+        "y": 0,
+        "w": 298,
+        "h": 162
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 150,
+        "h": 77
+      },
+      "mode": "left",
+      "join": {
+        "advanceSource": 332,
+        "overlapSource": 1,
+        "align": "walkableTop",
+        "seamlessVerified": false
+      }
+    },
+    "ground_right_cap": {
+      "id": "ground_right_cap",
+      "label": "Terreno: bordo destro",
+      "atlas": "terrain.png",
+      "index": 3,
+      "row": 0,
+      "col": 3,
+      "source": {
+        "x": 1083,
+        "y": 110,
+        "w": 357,
+        "h": 195
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 333,
+        "h": 171
+      },
+      "anchor": {
+        "x": 12,
+        "y": 21
+      },
+      "collision": {
+        "type": "solid",
+        "x": 0,
+        "y": 0,
+        "w": 298,
+        "h": 162
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 150,
+        "h": 77
+      },
+      "mode": "right",
+      "join": {
+        "advanceSource": 332,
+        "overlapSource": 1,
+        "align": "walkableTop",
+        "seamlessVerified": false
+      }
+    },
+    "step_block": {
+      "id": "step_block",
+      "label": "Blocco di terra",
+      "atlas": "terrain.png",
+      "index": 10,
+      "row": 2,
+      "col": 2,
+      "source": {
+        "x": 749,
+        "y": 791,
+        "w": 270,
+        "h": 221
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 246,
+        "h": 197
+      },
+      "anchor": {
+        "x": 12,
+        "y": 26
+      },
+      "collision": {
+        "type": "solid",
+        "x": 15,
+        "y": 0,
+        "w": 216,
+        "h": 183
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 111,
+        "h": 89
+      },
+      "mode": "standalone"
+    },
+    "island_wide": {
+      "id": "island_wide",
+      "label": "Isola di terra larga",
+      "atlas": "terrain.png",
+      "index": 6,
+      "row": 1,
+      "col": 2,
+      "source": {
+        "x": 665,
+        "y": 468,
+        "w": 429,
+        "h": 168
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 405,
+        "h": 144
+      },
+      "anchor": {
+        "x": 12,
+        "y": 24
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 20,
+        "y": 0,
+        "w": 365,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 182,
+        "h": 65
+      },
+      "mode": "standalone"
+    },
+    "rock_low": {
+      "id": "rock_low",
+      "label": "Roccia bassa",
+      "atlas": "terrain.png",
+      "index": 8,
+      "row": 2,
+      "col": 0,
+      "source": {
+        "x": 11,
+        "y": 849,
+        "w": 346,
+        "h": 163
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 322,
+        "h": 139
+      },
+      "anchor": {
+        "x": 12,
+        "y": 27
+      },
+      "collision": {
+        "type": "solid",
+        "x": 52,
+        "y": 0,
+        "w": 235,
+        "h": 124
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 145,
+        "h": 63
+      },
+      "mode": "standalone"
+    },
+    "island_medium": {
+      "id": "island_medium",
+      "label": "Isola di terra media",
+      "atlas": "terrain.png",
+      "index": 5,
+      "row": 1,
+      "col": 1,
+      "source": {
+        "x": 310,
+        "y": 452,
+        "w": 335,
+        "h": 189
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 311,
+        "h": 165
+      },
+      "anchor": {
+        "x": 12,
+        "y": 24
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 19,
+        "y": 0,
+        "w": 273,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 140,
+        "h": 74
+      },
+      "mode": "standalone"
+    },
+    "rock_ledge": {
+      "id": "rock_ledge",
+      "label": "Gradino di roccia",
+      "atlas": "terrain.png",
+      "index": 11,
+      "row": 2,
+      "col": 3,
+      "source": {
+        "x": 1062,
+        "y": 891,
+        "w": 383,
+        "h": 122
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 359,
+        "h": 98
+      },
+      "anchor": {
+        "x": 12,
+        "y": 25
+      },
+      "collision": {
+        "type": "solid",
+        "x": 18,
+        "y": 0,
+        "w": 327,
+        "h": 85
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 162,
+        "h": 44
+      },
+      "mode": "standalone"
+    },
+    "island_small": {
+      "id": "island_small",
+      "label": "Isola di terra piccola",
+      "atlas": "terrain.png",
+      "index": 4,
+      "row": 1,
+      "col": 0,
+      "source": {
+        "x": 45,
+        "y": 453,
+        "w": 227,
+        "h": 182
+      },
+      "bodyBounds": {
+        "x": 12,
+        "y": 12,
+        "w": 203,
+        "h": 158
+      },
+      "anchor": {
+        "x": 12,
+        "y": 24
+      },
+      "collision": {
+        "type": "oneWay",
+        "x": 16,
+        "y": 0,
+        "w": 171,
+        "h": 12
+      },
+      "worldScale": 0.45,
+      "defaultWorldSize": {
+        "w": 91,
+        "h": 71
+      },
+      "mode": "standalone"
+    }
+  }
+}

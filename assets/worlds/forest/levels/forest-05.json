@@ -1,0 +1,1887 @@
+{
+  "schemaVersion": 1,
+  "id": "forest-05",
+  "worldId": "forest",
+  "name": "Il tempio dimenticato",
+  "worldName": "Foresta dei Sussurri",
+  "status": "layout-proposal",
+  "coordinates": {
+    "units": "logical pixels",
+    "worldOrigin": "top-left",
+    "xDirection": "right",
+    "yDirection": "down",
+    "groundEntities": "feet/base anchor",
+    "airEnemiesAndPickups": "center anchor",
+    "platforms": "top-left; width is walkable surface"
+  },
+  "world": {
+    "width": 5580,
+    "height": 900,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "fallResetY": 940
+  },
+  "referencePhysics": {
+    "runSpeed": 230,
+    "gravity": 1150,
+    "jumpImpulse": -460,
+    "maxFallSpeed": 650,
+    "footMargin": 18,
+    "nominalPlayerHalfWidth": 14,
+    "note": "Existing CONFIG values; no overrides."
+  },
+  "spawn": {
+    "x": 120,
+    "y": 680,
+    "anchor": "feet",
+    "supportId": "g01"
+  },
+  "startingEnergy": 50,
+  "backgroundManifest": "assets/worlds/forest/backgrounds/parallax.json",
+  "sections": [
+    {
+      "id": "entry",
+      "title": "L'antico ingresso",
+      "fromX": 0,
+      "toX": 920,
+      "cameraX": 0,
+      "objective": "Impara l'allineamento: sali sulla pietra, guarda a destra, usa C sul sigillo. Primo santuario.",
+      "design": "Dimostrazione senza nemici. Porta sopra il sentiero pedonale; se energia insufficiente, passa sotto."
+    },
+    {
+      "id": "gallery",
+      "title": "La galleria dei sigilli",
+      "fromX": 920,
+      "toX": 2090,
+      "cameraX": 1040,
+      "objective": "Sali le terrazze, colpisci il sigillo B da sinistra e raggiungi il secondo santuario in quota.",
+      "design": "Stesso raggio, nuova quota; percorso alternativo da destra con due gradini permanenti, nessun cancello sul percorso a terra."
+    },
+    {
+      "id": "reverse",
+      "title": "La camera del riflesso",
+      "fromX": 2090,
+      "toX": 3230,
+      "cameraX": 2080,
+      "objective": "Raggiungi il piedistallo di mira a destra e colpisci il sigillo C guardando a sinistra. Terzo santuario nella nicchia.",
+      "design": "Inversione di direzione, parete blocca raggi dal lato sbagliato; scala alternativa a sinistra."
+    },
+    {
+      "id": "combat",
+      "title": "Il passaggio degli antichi custodi",
+      "fromX": 3230,
+      "toX": 4470,
+      "cameraX": 3210,
+      "objective": "Ricaricati, allinea tre nemici terrestri col raggio o usa il percorso superiore.",
+      "design": "100 luce disponibile prima del gruppo, nemici solo dopo riserva, percorso alto opzionale senza attacco."
+    },
+    {
+      "id": "exit",
+      "title": "La sala dell'affresco",
+      "fromX": 4470,
+      "toX": 5580,
+      "cameraX": 4620,
+      "objective": "Accendi l'ultima fiammella e attraversa fisicamente il portale.",
+      "design": "Tratto finale tranquillo, nessun cancello, nessun nemico, nessun boss."
+    }
+  ],
+  "platforms": [
+    {
+      "id": "g01",
+      "x": 0,
+      "y": 680,
+      "width": 920,
+      "height": 220,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g02",
+      "x": 1020,
+      "y": 680,
+      "width": 1070,
+      "height": 220,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g03",
+      "x": 2190,
+      "y": 680,
+      "width": 1040,
+      "height": 220,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g04",
+      "x": 3330,
+      "y": 680,
+      "width": 1140,
+      "height": 220,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "g05",
+      "x": 4580,
+      "y": 680,
+      "width": 1000,
+      "height": 220,
+      "type": "solid",
+      "optional": false,
+      "render": {
+        "kind": "composite",
+        "assetIds": [
+          "ground_left_cap",
+          "ground_middle_a",
+          "ground_middle_b",
+          "ground_right_cap"
+        ],
+        "targetScale": 0.45
+      }
+    },
+    {
+      "id": "aStand",
+      "x": 260,
+      "y": 620,
+      "width": 215,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_wide"
+      }
+    },
+    {
+      "id": "aGate",
+      "x": 510,
+      "y": 620,
+      "width": 200,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_wide"
+      }
+    },
+    {
+      "id": "aReward",
+      "x": 710,
+      "y": 620,
+      "width": 85,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_small"
+      }
+    },
+    {
+      "id": "b01",
+      "x": 1065,
+      "y": 625,
+      "width": 155,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "b02",
+      "x": 1235,
+      "y": 570,
+      "width": 145,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "bStand",
+      "x": 1360,
+      "y": 520,
+      "width": 145,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "bGate",
+      "x": 1520,
+      "y": 520,
+      "width": 180,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_wide"
+      }
+    },
+    {
+      "id": "bReward",
+      "x": 1700,
+      "y": 520,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "bSigilShelf",
+      "x": 1515,
+      "y": 580,
+      "width": 75,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_small"
+      }
+    },
+    {
+      "id": "bRight1",
+      "x": 1890,
+      "y": 625,
+      "width": 160,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "bRight2",
+      "x": 1830,
+      "y": 570,
+      "width": 165,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_wide"
+      }
+    },
+    {
+      "id": "cL1",
+      "x": 2195,
+      "y": 625,
+      "width": 160,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "cL2",
+      "x": 2225,
+      "y": 595,
+      "width": 155,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "cReward",
+      "x": 2315,
+      "y": 550,
+      "width": 185,
+      "height": 12,
+      "type": "oneWay",
+      "optional": false,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_wide"
+      }
+    },
+    {
+      "id": "cGate",
+      "x": 2500,
+      "y": 550,
+      "width": 210,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_wide"
+      }
+    },
+    {
+      "id": "cSigilShelf",
+      "x": 2620,
+      "y": 610,
+      "width": 90,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_small"
+      }
+    },
+    {
+      "id": "cStand",
+      "x": 2740,
+      "y": 550,
+      "width": 170,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "cR2",
+      "x": 2810,
+      "y": 595,
+      "width": 150,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "cR1",
+      "x": 2890,
+      "y": 625,
+      "width": 135,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "d01",
+      "x": 3505,
+      "y": 625,
+      "width": 145,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_medium"
+      }
+    },
+    {
+      "id": "d02",
+      "x": 3665,
+      "y": 600,
+      "width": 175,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_wide"
+      }
+    },
+    {
+      "id": "d03",
+      "x": 3855,
+      "y": 615,
+      "width": 165,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    },
+    {
+      "id": "d04",
+      "x": 4035,
+      "y": 600,
+      "width": 195,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "root_broad"
+      }
+    },
+    {
+      "id": "d05",
+      "x": 4245,
+      "y": 625,
+      "width": 155,
+      "height": 12,
+      "type": "oneWay",
+      "optional": true,
+      "render": {
+        "kind": "sprite",
+        "assetId": "stone_medium"
+      }
+    }
+  ],
+  "interactives": [
+    {
+      "id": "sigilA",
+      "type": "light-sigil",
+      "x": 565,
+      "y": 680,
+      "supportId": "g01",
+      "scale": 0.55,
+      "gateId": "gateA",
+      "scope": "forestInteractives",
+      "optional": true,
+      "activation": "confirmedBeamIntersection",
+      "note": "Disc center from real target ellipse; align using actual beamRect."
+    },
+    {
+      "id": "gateA",
+      "type": "root-gate",
+      "x": 665,
+      "y": 620,
+      "supportId": "aGate",
+      "scale": 0.68,
+      "linkedSigilId": "sigilA",
+      "scope": "forestInteractives",
+      "optional": true,
+      "note": "Gate only on elevated gallery. Ground passage underneath always open."
+    },
+    {
+      "id": "sigilB",
+      "type": "light-sigil",
+      "x": 1545,
+      "y": 580,
+      "supportId": "bSigilShelf",
+      "scale": 0.55,
+      "gateId": "gateB",
+      "scope": "forestInteractives",
+      "optional": true,
+      "activation": "confirmedBeamIntersection",
+      "note": "Disc center from real target ellipse; align using actual beamRect."
+    },
+    {
+      "id": "gateB",
+      "type": "root-gate",
+      "x": 1650,
+      "y": 520,
+      "supportId": "bGate",
+      "scale": 0.68,
+      "linkedSigilId": "sigilB",
+      "scope": "forestInteractives",
+      "optional": true,
+      "note": "Gate only on elevated gallery. Ground passage underneath always open."
+    },
+    {
+      "id": "sigilC",
+      "type": "light-sigil",
+      "x": 2660,
+      "y": 610,
+      "supportId": "cSigilShelf",
+      "scale": 0.55,
+      "gateId": "gateC",
+      "scope": "forestInteractives",
+      "optional": true,
+      "activation": "confirmedBeamIntersection",
+      "note": "Disc center from real target ellipse; align using actual beamRect."
+    },
+    {
+      "id": "gateC",
+      "type": "root-gate",
+      "x": 2550,
+      "y": 550,
+      "supportId": "cGate",
+      "scale": 0.68,
+      "linkedSigilId": "sigilC",
+      "scope": "forestInteractives",
+      "optional": true,
+      "note": "Gate only on elevated gallery. Ground passage underneath always open."
+    }
+  ],
+  "pickups": [
+    {
+      "id": "l01",
+      "x": 185,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "entry",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l02",
+      "x": 230,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "entry",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l03",
+      "x": 325,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "entry",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l04",
+      "x": 490,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "entry",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l05",
+      "x": 775,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "entry",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l06",
+      "x": 885,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g01",
+      "optional": false,
+      "zone": "entry",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l07",
+      "x": 370,
+      "y": 586,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "aStand",
+      "optional": true,
+      "zone": "entry",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l08",
+      "x": 755,
+      "y": 586,
+      "type": "cristallo",
+      "value": 50,
+      "supportId": "aReward",
+      "optional": true,
+      "zone": "entry",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l09",
+      "x": 1050,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l10",
+      "x": 1210,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l11",
+      "x": 1510,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l12",
+      "x": 1880,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l13",
+      "x": 2030,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g02",
+      "optional": false,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l14",
+      "x": 1150,
+      "y": 591,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "b01",
+      "optional": true,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l15",
+      "x": 1300,
+      "y": 536,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "b02",
+      "optional": true,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l16",
+      "x": 1410,
+      "y": 486,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "bStand",
+      "optional": true,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l17",
+      "x": 1820,
+      "y": 486,
+      "type": "cristallo",
+      "value": 50,
+      "supportId": "bReward",
+      "optional": true,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l18",
+      "x": 1960,
+      "y": 591,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "bRight1",
+      "optional": true,
+      "zone": "gallery",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l19",
+      "x": 2230,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l20",
+      "x": 2490,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l21",
+      "x": 2790,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l22",
+      "x": 3045,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l23",
+      "x": 3160,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g03",
+      "optional": false,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l24",
+      "x": 2275,
+      "y": 591,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "cL1",
+      "optional": true,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l25",
+      "x": 2450,
+      "y": 516,
+      "type": "cristallo",
+      "value": 50,
+      "supportId": "cReward",
+      "optional": true,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l26",
+      "x": 2990,
+      "y": 591,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "cR1",
+      "optional": true,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l27",
+      "x": 2900,
+      "y": 561,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "cR2",
+      "optional": true,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l28",
+      "x": 2830,
+      "y": 516,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "cStand",
+      "optional": true,
+      "zone": "reverse",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l29",
+      "x": 3380,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l30",
+      "x": 3440,
+      "y": 646,
+      "type": "cristallo",
+      "value": 50,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l31",
+      "x": 3500,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l32",
+      "x": 3750,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l33",
+      "x": 3940,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l34",
+      "x": 4180,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l35",
+      "x": 4430,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g04",
+      "optional": false,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l36",
+      "x": 3735,
+      "y": 566,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "d02",
+      "optional": true,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l37",
+      "x": 3940,
+      "y": 581,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "d03",
+      "optional": true,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l38",
+      "x": 4165,
+      "y": 566,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "d04",
+      "optional": true,
+      "zone": "combat",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l39",
+      "x": 4620,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l40",
+      "x": 4750,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l41",
+      "x": 5080,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l42",
+      "x": 5230,
+      "y": 646,
+      "type": "nucleo",
+      "value": 25,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    },
+    {
+      "id": "l43",
+      "x": 5370,
+      "y": 646,
+      "type": "scintilla",
+      "value": 10,
+      "supportId": "g05",
+      "optional": false,
+      "zone": "exit",
+      "anchor": "center",
+      "collectOnce": true
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e01",
+      "type": "ombretto",
+      "x": 1095,
+      "y": 680,
+      "patrolMin": 1045,
+      "patrolMax": 1135,
+      "anchor": "feet",
+      "supportId": "g02",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e02",
+      "type": "pipistrello",
+      "x": 1980,
+      "y": 380,
+      "patrolMin": 1950,
+      "patrolMax": 2020,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 13,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e03",
+      "type": "ombretto",
+      "x": 2260,
+      "y": 680,
+      "patrolMin": 2220,
+      "patrolMax": 2300,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e04",
+      "type": "guscio",
+      "x": 3115,
+      "y": 680,
+      "patrolMin": 3060,
+      "patrolMax": 3160,
+      "anchor": "feet",
+      "supportId": "g03",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e05",
+      "type": "pipistrello",
+      "x": 3020,
+      "y": 400,
+      "patrolMin": 2965,
+      "patrolMax": 3075,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 14,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e06",
+      "type": "ombretto",
+      "x": 3650,
+      "y": 680,
+      "patrolMin": 3600,
+      "patrolMax": 3690,
+      "anchor": "feet",
+      "supportId": "g04",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e07",
+      "type": "guscio",
+      "x": 3840,
+      "y": 680,
+      "patrolMin": 3790,
+      "patrolMax": 3885,
+      "anchor": "feet",
+      "supportId": "g04",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e08",
+      "type": "ombretto",
+      "x": 4055,
+      "y": 680,
+      "patrolMin": 4000,
+      "patrolMax": 4100,
+      "anchor": "feet",
+      "supportId": "g04",
+      "pattern": "existingPatrolAI"
+    },
+    {
+      "id": "e09",
+      "type": "spettro",
+      "x": 3960,
+      "y": 500,
+      "patrolMin": 3905,
+      "patrolMax": 4000,
+      "anchor": "center",
+      "supportId": null,
+      "verticalAmplitude": 17,
+      "pattern": "existingFlyingAI"
+    },
+    {
+      "id": "e10",
+      "type": "guscio",
+      "x": 4350,
+      "y": 680,
+      "patrolMin": 4305,
+      "patrolMax": 4400,
+      "anchor": "feet",
+      "supportId": "g04",
+      "pattern": "existingPatrolAI"
+    }
+  ],
+  "flames": [
+    {
+      "id": "flame01",
+      "x": 850,
+      "y": 680,
+      "supportId": "g01",
+      "required": true,
+      "checkpoint": {
+        "x": 817,
+        "y": 680,
+        "anchor": "feet",
+        "safeZone": [
+          800,
+          900
+        ]
+      }
+    },
+    {
+      "id": "flame02",
+      "x": 1790,
+      "y": 520,
+      "supportId": "bReward",
+      "required": true,
+      "checkpoint": {
+        "x": 1752,
+        "y": 520,
+        "anchor": "feet",
+        "safeZone": [
+          1720,
+          1830
+        ]
+      }
+    },
+    {
+      "id": "flame03",
+      "x": 2410,
+      "y": 550,
+      "supportId": "cReward",
+      "required": true,
+      "checkpoint": {
+        "x": 2375,
+        "y": 550,
+        "anchor": "feet",
+        "safeZone": [
+          2340,
+          2465
+        ]
+      }
+    },
+    {
+      "id": "flame04",
+      "x": 4950,
+      "y": 680,
+      "supportId": "g05",
+      "required": true,
+      "checkpoint": {
+        "x": 4880,
+        "y": 680,
+        "anchor": "feet",
+        "safeZone": [
+          4810,
+          5040
+        ]
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "decor-d01",
+      "type": "fern",
+      "x": 65,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0,
+      "decorative": true
+    },
+    {
+      "id": "decor-d02",
+      "type": "fungi",
+      "x": 205,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.37,
+      "decorative": true
+    },
+    {
+      "id": "decor-d03",
+      "type": "lightvine",
+      "x": 810,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.74,
+      "decorative": true
+    },
+    {
+      "id": "decor-d04",
+      "type": "flower",
+      "x": 908,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.11,
+      "decorative": true
+    },
+    {
+      "id": "decor-d05",
+      "type": "fern",
+      "x": 1035,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.48,
+      "decorative": true
+    },
+    {
+      "id": "decor-d06",
+      "type": "fungi",
+      "x": 1200,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.85,
+      "decorative": true
+    },
+    {
+      "id": "decor-d07",
+      "type": "fern",
+      "x": 1570,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.22,
+      "decorative": true
+    },
+    {
+      "id": "decor-d08",
+      "type": "flower",
+      "x": 1880,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.59,
+      "decorative": true
+    },
+    {
+      "id": "decor-d09",
+      "type": "fungi",
+      "x": 2055,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.96,
+      "decorative": true
+    },
+    {
+      "id": "decor-d10",
+      "type": "fern",
+      "x": 2208,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.33,
+      "decorative": true
+    },
+    {
+      "id": "decor-d11",
+      "type": "lightvine",
+      "x": 2475,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.7,
+      "decorative": true
+    },
+    {
+      "id": "decor-d12",
+      "type": "fungi",
+      "x": 2730,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.07,
+      "decorative": true
+    },
+    {
+      "id": "decor-d13",
+      "type": "flower",
+      "x": 3130,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.44,
+      "decorative": true
+    },
+    {
+      "id": "decor-d14",
+      "type": "fungi",
+      "x": 3355,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.81,
+      "decorative": true
+    },
+    {
+      "id": "decor-d15",
+      "type": "fern",
+      "x": 3480,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.18,
+      "decorative": true
+    },
+    {
+      "id": "decor-d16",
+      "type": "flower",
+      "x": 3980,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.55,
+      "decorative": true
+    },
+    {
+      "id": "decor-d17",
+      "type": "fungi",
+      "x": 4420,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.92,
+      "decorative": true
+    },
+    {
+      "id": "decor-d18",
+      "type": "fern",
+      "x": 4610,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.29,
+      "decorative": true
+    },
+    {
+      "id": "decor-d19",
+      "type": "flower",
+      "x": 4800,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.66,
+      "decorative": true
+    },
+    {
+      "id": "decor-d20",
+      "type": "lightvine",
+      "x": 5010,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.03,
+      "decorative": true
+    },
+    {
+      "id": "decor-d21",
+      "type": "fungi",
+      "x": 5300,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.4,
+      "decorative": true
+    },
+    {
+      "id": "decor-d22",
+      "type": "fern",
+      "x": 5500,
+      "y": 680,
+      "anchor": "base",
+      "phaseOffset": 0.77,
+      "decorative": true
+    },
+    {
+      "id": "decor-d23",
+      "type": "hanging_vine",
+      "x": 315,
+      "y": 626,
+      "anchor": "top",
+      "phaseOffset": 0.14,
+      "decorative": true
+    },
+    {
+      "id": "decor-d24",
+      "type": "hanging_vine",
+      "x": 1310,
+      "y": 576,
+      "anchor": "top",
+      "phaseOffset": 0.51,
+      "decorative": true
+    },
+    {
+      "id": "decor-d25",
+      "type": "hanging_vine",
+      "x": 1810,
+      "y": 526,
+      "anchor": "top",
+      "phaseOffset": 0.88,
+      "decorative": true
+    },
+    {
+      "id": "decor-d26",
+      "type": "hanging_vine",
+      "x": 2380,
+      "y": 556,
+      "anchor": "top",
+      "phaseOffset": 0.25,
+      "decorative": true
+    },
+    {
+      "id": "decor-d27",
+      "type": "hanging_vine",
+      "x": 2910,
+      "y": 601,
+      "anchor": "top",
+      "phaseOffset": 0.62,
+      "decorative": true
+    },
+    {
+      "id": "decor-d28",
+      "type": "hanging_vine",
+      "x": 3740,
+      "y": 606,
+      "anchor": "top",
+      "phaseOffset": 0.99,
+      "decorative": true
+    },
+    {
+      "id": "decor-d29",
+      "type": "hanging_vine",
+      "x": 4160,
+      "y": 606,
+      "anchor": "top",
+      "phaseOffset": 0.36,
+      "decorative": true
+    }
+  ],
+  "templeRuins": [
+    {
+      "id": "arch01",
+      "x": 410,
+      "y": 680,
+      "width": 322,
+      "opacity": 0.66,
+      "supportId": "g01"
+    },
+    {
+      "id": "arch02",
+      "x": 1650,
+      "y": 680,
+      "width": 355,
+      "opacity": 0.57,
+      "supportId": "g02",
+      "flip": true
+    },
+    {
+      "id": "arch03",
+      "x": 2570,
+      "y": 680,
+      "width": 365,
+      "opacity": 0.62,
+      "supportId": "g03"
+    },
+    {
+      "id": "arch04",
+      "x": 5060,
+      "y": 680,
+      "width": 340,
+      "opacity": 0.68,
+      "supportId": "g05",
+      "flip": true
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "puzzleA",
+      "title": "Primo allineamento",
+      "sigilId": "sigilA",
+      "gateId": "gateA",
+      "stand": {
+        "supportId": "aStand",
+        "x": 400,
+        "y": 620,
+        "facing": 1
+      },
+      "wrongSide": {
+        "supportId": "aReward",
+        "x": 760,
+        "y": 620,
+        "facing": -1
+      },
+      "rewardSupportId": "aReward",
+      "openRoute": [
+        "aStand",
+        "aGate",
+        "aReward"
+      ],
+      "closedFallback": [
+        "g01"
+      ],
+      "note": "Sigillo sul terreno 60px più basso: usa raggio dalla pedana, non da terra."
+    },
+    {
+      "id": "puzzleB",
+      "title": "La galleria in quota",
+      "sigilId": "sigilB",
+      "gateId": "gateB",
+      "stand": {
+        "supportId": "bStand",
+        "x": 1430,
+        "y": 520,
+        "facing": 1
+      },
+      "wrongSide": {
+        "supportId": "bReward",
+        "x": 1780,
+        "y": 520,
+        "facing": -1
+      },
+      "rewardSupportId": "bReward",
+      "openRoute": [
+        "g02",
+        "b01",
+        "b02",
+        "bStand",
+        "bGate",
+        "bReward"
+      ],
+      "closedFallback": [
+        "g02",
+        "bRight1",
+        "bRight2",
+        "bReward"
+      ],
+      "note": "Due vie verso santuario S2. La porta accorcia il tragitto alto, il ramo da destra rimane aperto."
+    },
+    {
+      "id": "puzzleC",
+      "title": "Il raggio inverso",
+      "sigilId": "sigilC",
+      "gateId": "gateC",
+      "stand": {
+        "supportId": "cStand",
+        "x": 2830,
+        "y": 550,
+        "facing": -1
+      },
+      "wrongSide": {
+        "supportId": "cReward",
+        "x": 2400,
+        "y": 550,
+        "facing": 1
+      },
+      "rewardSupportId": "cReward",
+      "openRoute": [
+        "g03",
+        "cR1",
+        "cR2",
+        "cStand",
+        "cGate",
+        "cReward"
+      ],
+      "closedFallback": [
+        "g03",
+        "cL1",
+        "cL2",
+        "cReward"
+      ],
+      "note": "C verso sinistra colpisce il disco a destra del varco. Senza energia sali da sinistra per S3."
+    }
+  ],
+  "exit": {
+    "id": "exit05",
+    "type": "forest-portal",
+    "x": 5430,
+    "y": 680,
+    "anchor": "base",
+    "supportId": "g05",
+    "scale": 0.74,
+    "requiredFlameIds": [
+      "flame01",
+      "flame02",
+      "flame03",
+      "flame04"
+    ],
+    "requiresAllRequiredFlames": true,
+    "noBoss": true
+  },
+  "routeLinks": [
+    {
+      "from": "g01",
+      "to": "g02",
+      "kind": "main"
+    },
+    {
+      "from": "g02",
+      "to": "g03",
+      "kind": "main"
+    },
+    {
+      "from": "g03",
+      "to": "g04",
+      "kind": "main"
+    },
+    {
+      "from": "g04",
+      "to": "g05",
+      "kind": "main"
+    },
+    {
+      "from": "g01",
+      "to": "aStand",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "aStand",
+      "to": "aGate",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "aGate",
+      "to": "aReward",
+      "kind": "gateA-open",
+      "requiresOpenGate": "gateA"
+    },
+    {
+      "from": "g01",
+      "to": "aReward",
+      "kind": "optional-return"
+    },
+    {
+      "from": "g02",
+      "to": "b01",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "b01",
+      "to": "b02",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "b02",
+      "to": "bStand",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "bStand",
+      "to": "bGate",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "bGate",
+      "to": "bReward",
+      "kind": "gateB-open",
+      "requiresOpenGate": "gateB"
+    },
+    {
+      "from": "bStand",
+      "to": "bSigilShelf",
+      "kind": "optional-return"
+    },
+    {
+      "from": "g02",
+      "to": "bRight1",
+      "kind": "closed-fallback"
+    },
+    {
+      "from": "bRight1",
+      "to": "bRight2",
+      "kind": "closed-fallback"
+    },
+    {
+      "from": "bRight2",
+      "to": "bReward",
+      "kind": "closed-fallback"
+    },
+    {
+      "from": "g03",
+      "to": "cL1",
+      "kind": "closed-fallback"
+    },
+    {
+      "from": "cL1",
+      "to": "cL2",
+      "kind": "closed-fallback"
+    },
+    {
+      "from": "cL2",
+      "to": "cReward",
+      "kind": "closed-fallback"
+    },
+    {
+      "from": "g03",
+      "to": "cR1",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "cR1",
+      "to": "cR2",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "cR2",
+      "to": "cStand",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "cStand",
+      "to": "cGate",
+      "kind": "puzzle-approach"
+    },
+    {
+      "from": "cGate",
+      "to": "cReward",
+      "kind": "gateC-open",
+      "requiresOpenGate": "gateC"
+    },
+    {
+      "from": "cStand",
+      "to": "cSigilShelf",
+      "kind": "optional-return"
+    },
+    {
+      "from": "g04",
+      "to": "d01",
+      "kind": "combat-bypass"
+    },
+    {
+      "from": "d01",
+      "to": "d02",
+      "kind": "combat-bypass"
+    },
+    {
+      "from": "d02",
+      "to": "d03",
+      "kind": "combat-bypass"
+    },
+    {
+      "from": "d03",
+      "to": "d04",
+      "kind": "combat-bypass"
+    },
+    {
+      "from": "d04",
+      "to": "d05",
+      "kind": "combat-bypass"
+    },
+    {
+      "from": "d05",
+      "to": "g04",
+      "kind": "combat-bypass"
+    }
+  ],
+  "staging": {
+    "beamCost": 40,
+    "beamLength": 720,
+    "beamWidth": 28,
+    "combat": {
+      "stand": {
+        "x": 3520,
+        "y": 680,
+        "facing": 1,
+        "supportId": "g04"
+      },
+      "enemyIds": [
+        "e06",
+        "e07",
+        "e08"
+      ],
+      "reserveXs": [
+        3380,
+        3440,
+        3500
+      ],
+      "referenceEnergy": 100,
+      "note": "Ordinary beam hits aligned terrestrial group; alternative static ledges."
+    }
+  },
+  "designRules": [
+    "Tre coppie sigillo/varco esistenti, ognuna indipendente e facoltativa; colpire il disco con raggio reale, blocco da muro, persistenza esistente.",
+    "Due santuari in quota raggiungibili anche con tutti i varchi chiusi; nessun costo obbligatorio per il completamento.",
+    "Tre posizioni di mira su pietre statiche y620/520/550, sigilli 60px più in basso; frecce e suggerimenti non interattivi verificati.",
+    "Rovine decorative dietro geometria, senza collisione, appartenenti alla foresta; non creare portali/cancelli finti.",
+    "No riflessione del raggio, specchi o sequenze arbitrarie; nessun boss, stessa fisica e pack.",
+    "Preservare portale fisico 22.1, mappa viva 22.2, pozze fase23 solo forest-04."
+  ]
+}
